@@ -10,20 +10,25 @@
       - All 11 critical items must exist in the new target directory.
       - The old "$env:USERPROFILE\.workbuddy" must be a REAL directory (not a junction).
       - Defaults to SCAN only. -Confirm plus typing YES is required to act.
-      - Moves to Recycle Bin (recoverable), never permanent delete.
+      - By default moves to Recycle Bin (recoverable); -Permanent permanently deletes.
 
 .PARAMETER Target
     New destination directory. Defaults to WORKBUDDY_CONFIG_DIR from the user
     environment (which is set by migrate.ps1).
 
+.PARAMETER Permanent
+    Permanently delete the old folder instead of moving it to the Recycle Bin.
+    Irreversible; requires an explicit YES confirmation.
+
 .NOTES
-    Version: 1.1 (portable target path)
+    Version: 1.2 (optional permanent deletion)
 #>
 
 param(
     [string]$Source = '',
     [string]$Target = '',
-    [switch]$Confirm
+    [switch]$Confirm,
+    [switch]$Permanent
 )
 
 $ErrorActionPreference = 'Stop'
@@ -89,32 +94,47 @@ Log "Old profile folder: $OldC"
 
 # 5) Show top-level entry count (avoid slow full recursive crawl)
 $topCount = @(Get-ChildItem -LiteralPath $OldC -Force -ErrorAction SilentlyContinue).Count
-Log "Old C: folder top-level entries: $topCount"
+Log "Old source folder top-level entries: $topCount"
 
 if (-not $Confirm) {
-    Log 'SCANMODE: no changes made. Re-run with -Confirm to move this folder to the Recycle Bin.'
+    Log 'SCANMODE: no changes made. Re-run with -Confirm (or -Confirm -Permanent) to clean.'
     exit 0
 }
 
 Write-Host ''
-Write-Host 'WARNING: The folder listed above will be moved to the Recycle Bin.' -ForegroundColor Yellow
-Write-Host 'It is recoverable from the Recycle Bin, but C: space is only freed after you empty it.' -ForegroundColor Yellow
+if ($Permanent) {
+    Write-Host 'WARNING: PERMANENT DELETE - THIS CANNOT BE UNDONE.' -ForegroundColor Red
+    Write-Host "The following folder will be permanently deleted, NOT moved to Recycle Bin: $OldC" -ForegroundColor Red
+} else {
+    Write-Host 'WARNING: The folder listed above will be moved to the Recycle Bin.' -ForegroundColor Yellow
+    Write-Host 'It is recoverable from the Recycle Bin, but C: space is only freed after you empty it.' -ForegroundColor Yellow
+}
 $answer = Read-Host 'Type YES (uppercase) to continue'
 if ($answer -ne 'YES') {
     Log 'Cancelled. Nothing was changed.'
     exit 0
 }
 
-Add-Type -AssemblyName Microsoft.VisualBasic
-try {
-    [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory(
-        $OldC,
-        [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
-        [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin
-    )
-    Log "Moved to Recycle Bin: $OldC"
-} catch {
-    Fail "Failed to move '$OldC' to the Recycle Bin: $($_.Exception.Message)"
+if ($Permanent) {
+    # Guardrail above verified $OldC is a real directory, not a junction
+    try {
+        Remove-Item -LiteralPath $OldC -Recurse -Force -ErrorAction Stop
+        Log "Permanently deleted: $OldC"
+    } catch {
+        Fail "Failed to permanently delete '$OldC': $($_.Exception.Message)"
+    }
+    Log 'Done. Space is reclaimed immediately; this action cannot be undone.'
+} else {
+    Add-Type -AssemblyName Microsoft.VisualBasic
+    try {
+        [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory(
+            $OldC,
+            [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
+            [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin
+        )
+        Log "Moved to Recycle Bin: $OldC"
+    } catch {
+        Fail "Failed to move '$OldC' to the Recycle Bin: $($_.Exception.Message)"
+    }
+    Log 'Done. Empty the Recycle Bin to fully reclaim C: space.'
 }
-
-Log 'Done. Empty the Recycle Bin to fully reclaim C: space.'
