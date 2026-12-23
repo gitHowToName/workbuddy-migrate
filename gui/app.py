@@ -21,6 +21,7 @@ from scanner import DIR_DESCRIPTIONS, DirectoryScanner
 from sidebar import SidebarView
 from theme import Palette, configure_styles
 from views.cleanup_dialog import CleanupChoiceDialog
+from views.cleanup_progress import CleanupProgressView
 from views.console import ConsoleView
 from views.guide import GuideView
 from views.preview import PreviewView
@@ -106,6 +107,7 @@ class WorkBuddyMoverApp:
             "preview": PreviewView(workspace, on_scan=self.start_preview),
             "console": ConsoleView(workspace),
             "guide": GuideView(workspace),
+            "cleanup_progress": CleanupProgressView(workspace),
         }
         self.footer.pack(side="bottom", fill="x")
         for view in self.views.values():
@@ -376,12 +378,14 @@ class WorkBuddyMoverApp:
             return
 
         self._begin_task(task_title)
+        self.views["cleanup_progress"].reset()
+        self.views["cleanup_progress"].set_phase(
+            "准备永久清除" if permanent else "准备移入回收站")
+        self.select_view("cleanup_progress")
 
         def worker():
             try:
-                rc, out, err = self.runner.apply_cleanup(source, permanent=permanent)
-                for line in (out + "\n" + err).splitlines():
-                    self.queue.put(("log", line))
+                rc = self.runner.apply_cleanup_stream(source, permanent, self.queue)
                 self.queue.put(("done", rc))
             except Exception as exc:
                 self.queue.put(("log", "[ERROR] " + str(exc)))
@@ -448,6 +452,8 @@ class WorkBuddyMoverApp:
                     self._render_preview(value)
                 elif kind == "confirm_cleanup":
                     self._confirm_cleanup()
+                elif kind == "cleanup_progress":
+                    self.views["cleanup_progress"].update(value)
                 elif kind == "done":
                     self._end_task(value)
         except queue.Empty:
