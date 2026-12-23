@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-set "SCRIPT=%~dp0gui\workbuddy_migrate_gui.py"
+set "SCRIPT=%~dp0gui\app.py"
 
 if exist "%LOCALAPPDATA%\Python\pythoncore-3.14-64\pythonw.exe" (
     start "" "%LOCALAPPDATA%\Python\pythoncore-3.14-64\pythonw.exe" "%SCRIPT%"
