@@ -20,8 +20,12 @@
     Permanently delete the old folder instead of moving it to the Recycle Bin.
     Irreversible; requires an explicit YES confirmation.
 
+    Progress lines starting with "PROGRESS|" are emitted during cleanup so a
+    graphical front end can render a live progress bar. Format:
+    PROGRESS|phase=<phase>|deleted=<count>|total=<count>|freed=<bytes>|skipped=<count>|name=<file>
+
 .NOTES
-    Version: 1.2 (optional permanent deletion)
+    Version: 1.3 (live progress reporting)
 #>
 
 param(
@@ -46,6 +50,10 @@ function Log([string]$msg) { Write-Host "[cleanup-c] $msg" }
 function Fail([string]$msg) {
     Write-Host "[cleanup-c][ERROR] $msg" -ForegroundColor Red
     exit 1
+}
+function Emit-Progress([string]$Phase, [long]$Deleted, [long]$Total, [long]$Freed, [long]$Skipped, [string]$Name = '') {
+    $safeName = ($Name -replace '[|]', '_')
+    Write-Output ("PROGRESS|phase={0}|deleted={1}|total={2}|freed={3}|skipped={4}|name={5}" -f $Phase, $Deleted, $Total, $Freed, $Skipped, $safeName)
 }
 
 Log '========== Safety guardrails =========='
@@ -130,6 +138,10 @@ if ($Permanent) {
     $freedBytes = 0
     $skipped = New-Object 'System.Collections.Generic.List[string]'
     $allFiles = @(Get-ChildItem -LiteralPath $OldC -Recurse -Force -File -ErrorAction SilentlyContinue)
+    $totalFiles = $allFiles.Count
+    Emit-Progress 'delete' 0 $totalFiles 0 0 ''
+    $lastEmit = [DateTime]::UtcNow
+
     foreach ($file in $allFiles) {
         $done = $false
         for ($attempt = 0; $attempt -lt 4; $attempt++) {
@@ -148,7 +160,14 @@ if ($Permanent) {
         if (-not $done) {
             $skipped.Add($file.FullName)
         }
+        # Throttle progress lines: at most ~4 per second plus every 100 files
+        $now = [DateTime]::UtcNow
+        if (($deletedCount % 100 -eq 0) -or ($skipped.Count -gt 0) -or (($now - $lastEmit).TotalMilliseconds -ge 250)) {
+            Emit-Progress 'delete' ($deletedCount + $skipped.Count) $totalFiles $freedBytes $skipped.Count $file.Name
+            $lastEmit = $now
+        }
     }
+    Emit-Progress 'dirs' $totalFiles $totalFiles $freedBytes $skipped.Count ''
     # Remove empty directories from deepest to shallowest
     $allDirs = @(Get-ChildItem -LiteralPath $OldC -Recurse -Force -Directory -ErrorAction SilentlyContinue |
                  Sort-Object { $_.FullName.Length } -Descending)
@@ -156,6 +175,7 @@ if ($Permanent) {
         try { [System.IO.Directory]::Delete($dir.FullName, $false) } catch {}
     }
     try { [System.IO.Directory]::Delete($OldC, $false) } catch {}
+    Emit-Progress 'done' $totalFiles $totalFiles $freedBytes $skipped.Count ''
 
     Log ("Deleted {0} files ({1:N2} GB)." -f $deletedCount, ($freedBytes / 1GB))
     if ($skipped.Count -gt 0) {
@@ -167,6 +187,7 @@ if ($Permanent) {
         Log 'Done. Space is reclaimed immediately; this action cannot be undone.'
     }
 } else {
+    Emit-Progress 'recycle' 0 0 0 0 ''
     Add-Type -AssemblyName Microsoft.VisualBasic
     try {
         [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory(
@@ -179,5 +200,6 @@ if ($Permanent) {
         $hr = '0x{0:X8}' -f $_.Exception.HResult
         Fail "Failed to move '$OldC' to the Recycle Bin (HResult $hr, $($_.Exception.GetType().Name)). Common causes: a file is still locked, or the Recycle Bin quota is insufficient. Note: moving to Recycle Bin does NOT free system-drive space; if space is tight, use -Confirm -Permanent to reclaim space immediately. Original message: $($_.Exception.Message)"
     }
+    Emit-Progress 'done' 0 0 0 0 ''
     Log 'Done. Empty the Recycle Bin to fully reclaim C: space.'
 }
