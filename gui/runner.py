@@ -53,17 +53,18 @@ class ScriptRunner:
         proc.wait(timeout=3600)
         return proc.returncode
 
-    def migrate(self, target, env_only, msg_queue):
-        extra = ["-Target", target]
+    def migrate(self, source, target, env_only, msg_queue):
+        extra = ["-Source", source, "-Target", target]
         if env_only:
             extra.append("-EnvOnly")
         return self.stream("migrate.ps1", extra, msg_queue)
 
-    def rollback(self, msg_queue):
-        return self.stream("rollback.ps1", [], msg_queue)
+    def rollback(self, source, msg_queue):
+        return self.stream("rollback.ps1", ["-Source", source], msg_queue)
 
-    def scan_cleanup(self):
-        return self.run("cleanup-c-folder.ps1")
+    def scan_cleanup(self, source):
+        return self.run("cleanup-c-folder.ps1", ["-Source", source])
 
-    def apply_cleanup(self):
-        return self.run("cleanup-c-folder.ps1", ["-Confirm"], stdin_text="YES\n")
+    def apply_cleanup(self, source):
+        return self.run("cleanup-c-folder.ps1", ["-Source", source, "-Confirm"],
+                        stdin_text="YES\n")
