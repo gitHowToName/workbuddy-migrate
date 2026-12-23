@@ -32,6 +32,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
 
 $OldC = if ([string]::IsNullOrWhiteSpace($Source)) { Join-Path $env:USERPROFILE '.workbuddy' } else { $Source.TrimEnd('\') }
 $CurrentEnv = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
@@ -121,7 +123,8 @@ if ($Permanent) {
         Remove-Item -LiteralPath $OldC -Recurse -Force -ErrorAction Stop
         Log "Permanently deleted: $OldC"
     } catch {
-        Fail "Failed to permanently delete '$OldC': $($_.Exception.Message)"
+        $hr = '0x{0:X8}' -f $_.Exception.HResult
+        Fail "Failed to permanently delete '$OldC' (HResult $hr, $($_.Exception.GetType().Name)). Original message: $($_.Exception.Message)"
     }
     Log 'Done. Space is reclaimed immediately; this action cannot be undone.'
 } else {
@@ -134,7 +137,8 @@ if ($Permanent) {
         )
         Log "Moved to Recycle Bin: $OldC"
     } catch {
-        Fail "Failed to move '$OldC' to the Recycle Bin: $($_.Exception.Message)"
+        $hr = '0x{0:X8}' -f $_.Exception.HResult
+        Fail "Failed to move '$OldC' to the Recycle Bin (HResult $hr, $($_.Exception.GetType().Name)). Common causes: a file is still locked, or the Recycle Bin quota is insufficient. Note: moving to Recycle Bin does NOT free system-drive space; if space is tight, use -Confirm -Permanent to reclaim space immediately. Original message: $($_.Exception.Message)"
     }
     Log 'Done. Empty the Recycle Bin to fully reclaim C: space.'
 }
