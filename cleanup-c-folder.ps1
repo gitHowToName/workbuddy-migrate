@@ -1,0 +1,119 @@
+<#
+.SYNOPSIS
+    Move the OLD profile WorkBuddy data folder to the Recycle Bin,
+    only after confirming the migration is active and healthy.
+
+.DESCRIPTION
+    SAFETY GUARDRAILS (all must pass before anything is touched):
+      - WorkBuddy must be COMPLETELY closed.
+      - HKCU\Environment\WORKBUDDY_CONFIG_DIR must equal the new target directory.
+      - All 11 critical items must exist in the new target directory.
+      - The old "$env:USERPROFILE\.workbuddy" must be a REAL directory (not a junction).
+      - Defaults to SCAN only. -Confirm plus typing YES is required to act.
+      - Moves to Recycle Bin (recoverable), never permanent delete.
+
+.PARAMETER Target
+    New destination directory. Defaults to WORKBUDDY_CONFIG_DIR from the user
+    environment (which is set by migrate.ps1).
+
+.NOTES
+    Version: 1.1 (portable target path)
+#>
+
+param(
+    [string]$Target = '',
+    [switch]$Confirm
+)
+
+$ErrorActionPreference = 'Stop'
+
+$OldC = Join-Path $env:USERPROFILE '.workbuddy'
+$CurrentEnv = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
+if ([string]::IsNullOrWhiteSpace($Target)) {
+    $Target = $CurrentEnv
+}
+$NewF = $Target.TrimEnd('\')
+
+function Log([string]$msg) { Write-Host "[cleanup-c] $msg" }
+function Fail([string]$msg) {
+    Write-Host "[cleanup-c][ERROR] $msg" -ForegroundColor Red
+    exit 1
+}
+
+Log '========== Safety guardrails =========='
+
+# 1) WorkBuddy must be closed
+$procs = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
+    $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*'
+})
+if ($procs.Count -gt 0) {
+    Fail "WorkBuddy is still running ($($procs.Count) processes). Close it completely and run again."
+}
+Log 'No WorkBuddy process detected. OK.'
+
+# 2) User env var must point to the new target
+if ([string]::IsNullOrWhiteSpace($NewF)) {
+    Fail 'No target specified and WORKBUDDY_CONFIG_DIR is not set. Pass -Target <path>.'
+}
+$envVal = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
+if ($envVal -ne $NewF) {
+    Fail "WORKBUDDY_CONFIG_DIR is '$envVal', expected '$NewF'. Refusing to delete the old profile folder."
+}
+Log "WORKBUDDY_CONFIG_DIR confirmed: $envVal"
+
+# 3) New destination must be healthy
+$critical = @('settings.json', 'workbuddy.db', 'auth', 'skills', 'plugins',
+              'memory', 'sessions', 'projects', 'cache', 'binaries', 'user-state.json')
+$missing = @()
+foreach ($name in $critical) {
+    if (-not (Test-Path -LiteralPath (Join-Path $NewF $name))) {
+        $missing += $name
+    }
+}
+if ($missing.Count -gt 0) {
+    Fail "Destination is missing critical items: $($missing -join ', '). Refusing to delete the old profile folder."
+}
+Log "Destination healthy ($($critical.Count) critical items present)."
+
+# 4) Old profile folder must be a real directory, not a junction
+if (-not (Test-Path -LiteralPath $OldC)) {
+    Log 'Old profile folder no longer exists. Nothing to clean.'
+    exit 0
+}
+$item = Get-Item -LiteralPath $OldC -Force
+if ($item.LinkType) {
+    Fail "'$OldC' is a link ($($item.LinkType)), not the old data folder. Refusing to touch it."
+}
+Log "Old profile folder: $OldC"
+
+# 5) Show top-level entry count (avoid slow full recursive crawl)
+$topCount = @(Get-ChildItem -LiteralPath $OldC -Force -ErrorAction SilentlyContinue).Count
+Log "Old C: folder top-level entries: $topCount"
+
+if (-not $Confirm) {
+    Log 'SCANMODE: no changes made. Re-run with -Confirm to move this folder to the Recycle Bin.'
+    exit 0
+}
+
+Write-Host ''
+Write-Host 'WARNING: The folder listed above will be moved to the Recycle Bin.' -ForegroundColor Yellow
+Write-Host 'It is recoverable from the Recycle Bin, but C: space is only freed after you empty it.' -ForegroundColor Yellow
+$answer = Read-Host 'Type YES (uppercase) to continue'
+if ($answer -ne 'YES') {
+    Log 'Cancelled. Nothing was changed.'
+    exit 0
+}
+
+Add-Type -AssemblyName Microsoft.VisualBasic
+try {
+    [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory(
+        $OldC,
+        [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
+        [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin
+    )
+    Log "Moved to Recycle Bin: $OldC"
+} catch {
+    Fail "Failed to move '$OldC' to the Recycle Bin: $($_.Exception.Message)"
+}
+
+Log 'Done. Empty the Recycle Bin to fully reclaim C: space.'
