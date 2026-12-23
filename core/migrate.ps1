@@ -78,10 +78,16 @@ function Fail([string]$msg) {
 
 function Assert-WorkBuddyStopped([string]$stage) {
     $procs = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
-        $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*' -or $_.ProcessName -like '*browser-extension-native-host*'
+        $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*'
     })
     if ($procs.Count -gt 0) {
-        Fail "[$stage] WorkBuddy is still running ($($procs.Count) processes). Close it completely (tray icon -> Exit, then check Task Manager for WorkBuddy-app) and run this script again."
+        Fail "[$stage] WorkBuddy is still running ($($procs.Count) processes: $(($procs.ProcessName | Select-Object -Unique) -join ', ')). Close it completely (tray icon -> Exit, then check Task Manager for WorkBuddy-app) and run this script again."
+    }
+    $helpers = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
+        $_.ProcessName -like '*browser-extension-native-host*'
+    })
+    if ($helpers.Count -gt 0) {
+        Log "[$stage] WARNING: browser-extension-native-host.exe is still active; it does not write WorkBuddy data and will not block migration."
     }
 }
 
