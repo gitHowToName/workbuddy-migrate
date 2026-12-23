@@ -9,6 +9,7 @@
 import os
 import queue
 import threading
+import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog
 
@@ -220,6 +221,8 @@ class WorkBuddyMoverApp:
             self._set_badge("预检阻断", Palette.DANGER)
             messagebox.showerror(APP_TITLE, "无法自动关闭 WorkBuddy：" + msg + "\n请手动退出后重试。")
             return False
+        # 给系统一点时间释放刚退出进程持有的文件句柄
+        time.sleep(1.5)
         return True
 
     def start_migration(self):
@@ -339,7 +342,9 @@ class WorkBuddyMoverApp:
         self._set_busy(False)
         source = self._source()
         self._set_status("扫描完成，等待选择清理方式。")
-        dialog = CleanupChoiceDialog(self.root, source)
+        disk = DiskHelper.info(source)
+        dialog = CleanupChoiceDialog(self.root, source,
+                                     system_free_gb=disk["free_gb"] if disk else None)
         if dialog.choice == "recycle":
             if not messagebox.askyesno(
                 APP_TITLE,
