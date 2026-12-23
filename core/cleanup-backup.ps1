@@ -33,7 +33,7 @@ function Fail([string]$msg) {
 
 # Preflight: WorkBuddy must be closed
 $procs = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
-    $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*'
+    $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*' -or $_.ProcessName -like '*browser-extension-native-host*'
 })
 if ($procs.Count -gt 0) {
     Fail "WorkBuddy is still running ($($procs.Count) processes). Close it completely and run again."
