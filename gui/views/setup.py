@@ -9,19 +9,19 @@ from theme import Fonts, Palette
 class SetupView(tk.Frame):
     """源目录、目标目录与两种模式的选择界面。"""
 
-    def __init__(self, master, source, target_var, mode_var, on_browse):
+    def __init__(self, master, source_var, target_var, mode_var,
+                 on_browse_source, on_browse_target):
         super().__init__(master, bg=Palette.CANVAS)
-        self.target_var = target_var
-        self._build(source, target_var, mode_var, on_browse)
+        self._build(source_var, target_var, mode_var, on_browse_source, on_browse_target)
 
-    def _build(self, source, target_var, mode_var, on_browse):
+    def _build(self, source_var, target_var, mode_var, on_browse_source, on_browse_target):
         self._title("路径与模式", "确认数据从何处迁往何处，并选择切换方式")
 
         card = self._card()
         tk.Label(card, text="目录设置", bg=Palette.SURFACE, fg=Palette.INK,
                  font=Fonts.H2).pack(anchor="w", padx=16, pady=(12, 6))
-        self._path_row(card, "源目录", source, readonly=True)
-        self._path_row(card, "目标目录", target_var, readonly=False, on_browse=on_browse)
+        self._path_row(card, "源目录", source_var, readonly=False, on_browse=on_browse_source)
+        self._path_row(card, "目标目录", target_var, readonly=False, on_browse=on_browse_target)
 
         bar = tk.Frame(card, bg=Palette.SURFACE)
         bar.pack(fill="x", padx=16, pady=(0, 12))
@@ -43,13 +43,15 @@ class SetupView(tk.Frame):
             box = tk.Frame(card2, bg=Palette.SURFACE, highlightbackground=Palette.BORDER,
                            highlightthickness=1, cursor="hand2")
             box.pack(fill="x", padx=16, pady=(0, 10))
-            tk.Radiobutton(box, variable=mode_var, value=key, bg=Palette.SURFACE,
+            head = tk.Frame(box, bg=Palette.SURFACE)
+            head.pack(fill="x", padx=10, pady=(8, 0))
+            tk.Radiobutton(head, variable=mode_var, value=key, bg=Palette.SURFACE,
                            activebackground=Palette.SURFACE, selectcolor=Palette.SURFACE,
-                           text=title, font=Fonts.H2, fg=Palette.INK).pack(side="left", padx=(10, 0))
-            tk.Label(box, text=tag, bg=Palette.ACCENT_SOFT, fg=Palette.ACCENT,
-                     font=Fonts.SMALL, padx=7, pady=2).pack(side="left", padx=(10, 0), pady=8)
+                           text=title, font=Fonts.H2, fg=Palette.INK).pack(side="left")
+            tk.Label(head, text=tag, bg=Palette.ACCENT_SOFT, fg=Palette.ACCENT,
+                     font=Fonts.SMALL, padx=7, pady=2).pack(side="left", padx=(10, 0))
             tk.Label(box, text=desc, bg=Palette.SURFACE, fg=Palette.MUTED,
-                     font=Fonts.SMALL, padx=14, pady=4).pack(anchor="w")
+                     font=Fonts.SMALL, padx=14, pady=5).pack(anchor="w")
             self.mode_cards[key] = box
 
     def _title(self, title, subtitle):
