@@ -32,13 +32,17 @@ class EnvHelper:
 
 
 class ProcessGuard:
-    """WorkBuddy 及其辅助进程占用检查。"""
+    """区分 WorkBuddy 主进程与浏览器扩展辅助进程。
 
-    # 浏览器扩展原生主机是独立进程，名字不含 WorkBuddy，但会锁定自身 exe
-    KEYWORDS = ("workbuddy", "browser-extension-native-host")
+    主进程会并发写入数据库，必须关闭；辅助进程由浏览器按需重新拉起，
+    只可能锁定自身 exe，不会写数据库，因此只告警、不阻断。
+    """
+
+    CORE_KEYWORDS = ("workbuddy",)
+    HELPER_KEYWORDS = ("browser-extension-native-host",)
 
     @staticmethod
-    def list_workbuddy():
+    def _scan(keywords):
         try:
             proc = subprocess.run(
                 ["tasklist", "/FO", "CSV", "/NH"],
@@ -51,40 +55,66 @@ class ProcessGuard:
                     continue
                 first = line.split('","', 1)[0].strip('"')
                 low = first.lower()
-                if any(key in low for key in ProcessGuard.KEYWORDS):
+                if any(key in low for key in keywords):
                     names.append(first)
             return sorted(set(names))
         except Exception:
             return []
 
+    @staticmethod
+    def list_workbuddy():
+        """返回必须关闭的 WorkBuddy 主进程名。"""
+        return ProcessGuard._scan(ProcessGuard.CORE_KEYWORDS)
+
+    @staticmethod
+    def list_helpers():
+        """返回可能锁定自身文件的辅助进程名（仅告警）。"""
+        return ProcessGuard._scan(ProcessGuard.HELPER_KEYWORDS)
+
 
 class WorkBuddyCloser:
-    """自动结束 WorkBuddy 进程，避免数据库在复制过程中被并发写入。"""
+    """自动结束 WorkBuddy 主进程，并尽力清理辅助进程。"""
 
     @staticmethod
     def close(timeout=20):
-        """先尝试温和关闭，超时后强制结束进程树。返回 (是否成功, 说明)。"""
-        names = ProcessGuard.list_workbuddy()
-        if not names:
+        """先温和关闭，超时后强制结束进程树。仅主进程未清零才算失败。"""
+        core = ProcessGuard.list_workbuddy()
+        helpers = ProcessGuard.list_helpers()
+        if not core and not helpers:
             return True, "WorkBuddy 未运行"
-        for name in names:
-            subprocess.run(["taskkill", "/IM", name], capture_output=True,
-                           creationflags=NO_WINDOW)
-        deadline = time.time() + min(6, timeout)
-        while time.time() < deadline:
-            if not ProcessGuard.list_workbuddy():
-                return True, "已关闭 WorkBuddy"
+
+        def _stop(names, force):
+            for name in names:
+                cmd = ["taskkill", "/F", "/T", "/IM", name] if force else ["taskkill", "/IM", name]
+                subprocess.run(cmd, capture_output=True, creationflags=NO_WINDOW)
+
+        if core:
+            _stop(core, False)
+            deadline = time.time() + min(6, timeout)
+            while time.time() < deadline:
+                if not ProcessGuard.list_workbuddy():
+                    break
+                time.sleep(0.3)
+            else:
+                _stop(core, True)
+                deadline = time.time() + timeout
+                while time.time() < deadline:
+                    if not ProcessGuard.list_workbuddy():
+                        break
+                    time.sleep(0.3)
+            remain = ProcessGuard.list_workbuddy()
+            if remain:
+                return False, "仍有主进程未退出：" + ", ".join(remain)
+
+        # 辅助进程尽力关闭一次；若被浏览器立即重新拉起，不阻断流程
+        if helpers:
+            _stop(helpers, True)
             time.sleep(0.3)
-        for name in names:
-            subprocess.run(["taskkill", "/F", "/T", "/IM", name], capture_output=True,
-                           creationflags=NO_WINDOW)
-        deadline = time.time() + timeout
-        while time.time() < deadline:
-            if not ProcessGuard.list_workbuddy():
-                return True, "已结束 WorkBuddy 进程树"
-            time.sleep(0.3)
-        remain = ProcessGuard.list_workbuddy()
-        return False, "仍有进程未退出：" + ", ".join(remain)
+        still_helpers = ProcessGuard.list_helpers()
+        if still_helpers:
+            return True, ("已结束 WorkBuddy 主进程；辅助进程 %s 仍由浏览器占用，"
+                          "清理时会自动跳过其锁定的文件" % ", ".join(still_helpers))
+        return True, "已结束 WorkBuddy 及辅助进程"
 
 
 class DiskHelper:
