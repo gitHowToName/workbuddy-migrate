@@ -27,8 +27,8 @@ WORKBUDDY_CONFIG_DIR  ->  CODEBUDDY_CONFIG_DIR  ->  %USERPROFILE%\.workbuddy
 
 | 文件 | 用途 |
 |---|---|
-| `RUN-SWITCH-ENV.cmd` | **推荐**：仅切换环境变量模式（不重命名、不建联接，绕过目录占用） |
-| `RUN-MIGRATE.cmd` | 完整迁移：同步数据 → 轻量校验 → 备份原目录 → 建 Junction → 改环境变量 |
+| `RUN-SWITCH-ENV.cmd` | **推荐**：环境变量模式（复制数据 + 改环境变量；不重命名、不建联接） |
+| `RUN-MIGRATE.cmd` | 完整模式：同步数据 → 轻量校验 → 备份原目录 → 建 Junction → 改环境变量 |
 | `RUN-ROLLBACK.cmd` | 回滚：移除 Junction、还原原目录名、清除环境变量 |
 | `RUN-CLEANUP-C.cmd` | 清理旧的系统盘数据目录（默认只扫描，需 `-Confirm` 才移入回收站） |
 | `RUN-CLEANUP.cmd` | 清理 `.bak-*` 备份目录（默认只扫描，需 `-Confirm` 才移入回收站） |
@@ -37,11 +37,36 @@ WORKBUDDY_CONFIG_DIR  ->  CODEBUDDY_CONFIG_DIR  ->  %USERPROFILE%\.workbuddy
 | `cleanup-c-folder.ps1` | 旧目录清理逻辑（带多重安全护栏） |
 | `cleanup-backup.ps1` | 备份目录清理逻辑 |
 
+## 两种模式的区别
+
+两种模式**都不是「剪切/移动」目录**：它们都会把数据完整复制到新位置，并**都会设置用户级环境变量**来切换 WorkBuddy 的读取指向。迁移过程中原始目录的内容始终不会被删除。
+
+共同的执行流程：
+
+```
+完全退出 WorkBuddy  →  robocopy 复制/增量同步  →  轻量校验  →  设置环境变量指向新目录
+```
+
+**唯一的差别在于原路径（`%USERPROFILE%\.workbuddy`）如何处理：**
+
+| 对比项 | 环境变量模式（`-EnvOnly`，推荐） | 完整模式（含 Junction） |
+|---|---|---|
+| 原路径处理 | 保持原样，仍是普通文件夹 | 改名为 `.workbuddy.bak-<时间戳>` 保留，并在原路径建 Junction 指向新目录 |
+| 环境变量 | 设置（两种模式都设置） | 设置（两种模式都设置） |
+| 数据复制 | 完整复制 / 增量同步 | 完整复制 / 增量同步 |
+| 不读环境变量的组件 | 可能继续访问旧路径 | 按旧路径访问时会被 Junction 透明重定向到新目录 |
+| 原位置空间回收 | 旧目录仍占空间，需运行 `RUN-CLEANUP-C.cmd` 清理 | 旧目录已改名 `.bak-*`，用 `RUN-CLEANUP.cmd` 清理 |
+| 失败风险 | 不重命名文件夹，不受目录占用影响 | 重命名步骤可能被 Explorer / 杀毒软件 / 索引服务占用而失败 |
+
+**为什么默认推荐环境变量模式**：`WORKBUDDY_CONFIG_DIR` 是 WorkBuddy 定位全局数据目录的主开关，Junction 只是为少数不读环境变量的组件提供的兜底层。为避免重命名被占用带来的失败风险，通常先用环境变量模式即可。若迁移后发现确有组件仍往旧路径写入，可重启系统后在登录第一时间改跑完整模式，或手动创建 Junction。
+
+**如何验证是否真的切过去了**：重启并打开 WorkBuddy 后，观察新目录中 `workbuddy.db-wal`、`cache`、`clipboard-images` 等文件的修改时间是否持续更新；同时可查看旧目录的文件修改时间是否停留在迁移之前。
+
 ## 快速开始
 
 ### 1. 推荐方式：环境变量模式（`-EnvOnly`）
 
-适合绝大多数情况，不会因为原目录被 Explorer / 杀毒软件占用而失败。
+复制数据并设置环境变量，适合绝大多数情况；不重命名原目录，因此不会因 Explorer / 杀毒软件占用而卡在重命名步骤。
 
 1. **完全退出 WorkBuddy**（托盘退出后，在任务管理器确认没有 `WorkBuddy-app` 进程残留）。
 2. 双击 `RUN-SWITCH-ENV.cmd`。
