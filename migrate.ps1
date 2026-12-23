@@ -4,23 +4,20 @@
 
 .DESCRIPTION
     IMPORTANT: Run this script ONLY after WorkBuddy is COMPLETELY closed.
-    Running it from inside WorkBuddy is unsafe and will be refused.
 
     What it does, in order:
-      1. Preflight checks (process stopped, paths valid, target drive available)
+      1. Preflight checks (process stopped, paths valid, target drive available,
+         optional lock probe by temporarily renaming and restoring the source)
       2. robocopy the data to the destination (source is NOT touched;
          if destination already exists, does a fast incremental sync)
-      3. Lightweight verification (critical files + top-level entries;
-         avoids a full recursive crawl which is extremely slow here)
-      4. Full mode: rename the original directory to ".workbuddy.bak-<timestamp>"
-         (NOT deleted), then create a directory junction at the original path
+      3. Lightweight verification (critical files + top-level entries)
+      4. Full mode: rename original to ".workbuddy.bak-<timestamp>" (NOT deleted),
+         then create a directory junction at the original path;
          -EnvOnly mode: skip rename and junction, only set environment variables
-      5. Set user-level env vars WORKBUDDY_CONFIG_DIR / CODEBUDDY_CONFIG_DIR -> destination
+      5. Write probe, set user-level env vars, broadcast WM_SETTINGCHANGE,
+         and save a small JSON state record for rollback
 
     Because the original is never deleted, rollback is always possible.
-    Use rollback.cmd to undo, and cleanup-backup.cmd / cleanup-c-folder.cmd to
-    reclaim space after verifying.
-
     A log is written to %TEMP%\workbuddy-migrate.log for troubleshooting.
 
 .PARAMETER Target
@@ -29,10 +26,9 @@
 
 .PARAMETER EnvOnly
     Skip folder rename and junction creation; only sync data and set env vars.
-    Useful when the source folder is locked by another process.
 
 .NOTES
-    Version: 2.2 (portable target path)
+    Version: 2.3 (lock probe, write probe, env broadcast, state record)
 #>
 
 param(
@@ -55,7 +51,9 @@ if ([string]::IsNullOrWhiteSpace($Target)) {
 $Dst  = $Target.TrimEnd('\')
 $Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $BakName = ".workbuddy.bak-$Stamp"
+$BakFull = Join-Path $env:USERPROFILE $BakName
 $LogFile = Join-Path $env:TEMP 'workbuddy-migrate.log'
+$StateFile = Join-Path $env:TEMP 'workbuddy-migrate-state.json'
 
 Set-Content -LiteralPath $LogFile -Value "=== WorkBuddy migration started $(Get-Date) ===" -Encoding UTF8
 
@@ -79,6 +77,36 @@ function Assert-WorkBuddyStopped([string]$stage) {
     if ($procs.Count -gt 0) {
         Fail "[$stage] WorkBuddy is still running ($($procs.Count) processes). Close it completely (tray icon -> Exit, then check Task Manager for WorkBuddy-app) and run this script again."
     }
+}
+
+function Test-DirectoryLock([string]$path, [string]$tag) {
+    $probeName = ".workbuddy.lockprobe-$tag"
+    $probePath = Join-Path $env:USERPROFILE $probeName
+    try {
+        Rename-Item -LiteralPath $path -NewName $probeName -ErrorAction Stop
+    } catch {
+        return $false
+    }
+    try {
+        Rename-Item -LiteralPath $probePath -NewName '.workbuddy' -ErrorAction Stop
+        return $true
+    } catch {
+        try {
+            Rename-Item -LiteralPath $probePath -NewName '.workbuddy' -ErrorAction SilentlyContinue
+        } catch {}
+        return $false
+    }
+}
+
+function Broadcast-EnvironmentChange {
+    if (-not ('Win32WB.EnvBroadcast' -as [type])) {
+        Add-Type -Namespace Win32WB -Name EnvBroadcast -MemberDefinition @'
+[DllImport("user32.dll", SetLastError=true, CharSet=CharSet.Auto)]
+public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, IntPtr wParam, string lParam, uint fuFlags, uint uTimeout, out IntPtr lpdwResult);
+'@
+    }
+    $res = [IntPtr]::Zero
+    [void][Win32WB.EnvBroadcast]::SendMessageTimeout([IntPtr]0xFFFF, 0x001A, [IntPtr]::Zero, 'Environment', 0x0002, 3000, [ref]$res)
 }
 
 Log '========== Preflight =========='
@@ -107,6 +135,19 @@ Log ("Target drive $driveRoot free space before copy: {0:N1} GB" -f ($freeTarget
 if ($freeTarget -lt 2GB) {
     Fail "Target drive $driveRoot has less than 2 GB free. Free up space first."
 }
+
+# Lock probe: detect a locked source folder BEFORE copying gigabytes of data
+Log 'Probing whether the source directory is locked...'
+$lockOk = Test-DirectoryLock -path $Src -tag $Stamp
+if ($lockOk) {
+    Log 'Lock probe OK: source directory can be renamed and restored.'
+} elseif ($EnvOnly) {
+    Log 'WARNING: source directory is locked; continuing anyway because EnvOnly mode does not rename it.'
+    Log 'WARNING: some components may still hold files open; make sure WorkBuddy is fully closed.'
+} else {
+    Fail 'Lock probe failed: the source directory is held by another process (Explorer, antivirus, indexer, or a background service). Full mode requires renaming this folder. Use RUN-SWITCH-ENV.cmd (-EnvOnly) instead, or restart Windows and retry immediately after login.'
+}
+
 if (Test-Path -LiteralPath $Dst) {
     Log "Destination already exists, will run a FAST INCREMENTAL sync: $Dst"
 } else {
@@ -141,7 +182,6 @@ Log "All $($critical.Count) critical items present in destination."
 $srcTop = @(Get-ChildItem -LiteralPath $Src -Force -ErrorAction SilentlyContinue).Count
 $dstTop = @(Get-ChildItem -LiteralPath $Dst -Force -ErrorAction SilentlyContinue).Count
 Log "Top-level entries: source=$srcTop, destination=$dstTop"
-# Allow a small difference for runtime-created temp files on the source
 if ($dstTop -lt ($srcTop - 10)) {
     Fail "Verification failed: destination has too few top-level entries. Original untouched, nothing renamed."
 }
@@ -158,9 +198,9 @@ if ($EnvOnly) {
     try {
         Rename-Item -LiteralPath $Src -NewName $BakName -ErrorAction Stop
     } catch {
-        Fail "Rename failed: $($_.Exception.Message). The folder is likely locked by another process (Explorer, antivirus, indexer, or a background service). Options: (1) restart Windows and run RUN-MIGRATE.cmd immediately after login; (2) use RUN-SWITCH-ENV.cmd (-EnvOnly mode) which needs no rename. Original directory is untouched and data on F: is intact."
+        Fail "Rename failed: $($_.Exception.Message). Original directory is untouched. Consider EnvOnly mode (RUN-SWITCH-ENV.cmd)."
     }
-    if (-not (Test-Path -LiteralPath (Join-Path $env:USERPROFILE $BakName))) {
+    if (-not (Test-Path -LiteralPath $BakFull)) {
         Fail "Rename did not produce the expected backup folder. Stopping."
     }
     Log 'Original renamed to backup (kept, not deleted).'
@@ -169,9 +209,30 @@ if ($EnvOnly) {
     try {
         New-Item -ItemType Junction -Path $Src -Target $Dst -ErrorAction Stop | Out-Null
     } catch {
-        Fail "Junction creation failed: $($_.Exception.Message). Restore the backup folder name manually or run rollback.cmd."
+        Log 'Junction failed; attempting to restore the original folder name...'
+        try {
+            Rename-Item -LiteralPath $BakFull -NewName '.workbuddy' -ErrorAction Stop
+            Log 'Original folder name restored.'
+        } catch {
+            Log "WARNING: could not automatically restore '$BakFull'. Rename it back to '.workbuddy' manually."
+        }
+        Fail "Junction creation failed: $($_.Exception.Message)."
     }
     Log 'Junction created at the original path.'
+}
+
+# Write probe: confirm the destination is actually writable
+Log 'Running destination write probe...'
+$probeFile = Join-Path $Dst ".migrate-probe-$Stamp.txt"
+try {
+    Set-Content -LiteralPath $probeFile -Value 'ok' -Encoding ASCII -ErrorAction Stop
+    if (-not (Test-Path -LiteralPath $probeFile)) {
+        throw 'probe file was not found after writing'
+    }
+    Remove-Item -LiteralPath $probeFile -Force -ErrorAction Stop
+    Log 'Write probe OK: destination is writable.'
+} catch {
+    Fail "Write probe failed: $($_.Exception.Message). Destination may not be writable."
 }
 
 Log 'Setting user environment variables...'
@@ -180,14 +241,38 @@ Log 'Setting user environment variables...'
 Log "WORKBUDDY_CONFIG_DIR = $Dst"
 Log "CODEBUDDY_CONFIG_DIR = $Dst"
 
+try {
+    Broadcast-EnvironmentChange
+    Log 'WM_SETTINGCHANGE broadcast sent.'
+} catch {
+    Log 'WM_SETTINGCHANGE broadcast skipped (restart Windows to apply env vars).'
+}
+
+# Save state record for GUI / rollback reference
+try {
+    $state = [ordered]@{
+        version   = '1.0'
+        timestamp = (Get-Date).ToString('o')
+        mode      = $(if ($EnvOnly) { 'EnvOnly' } else { 'Full' })
+        source    = $Src
+        target    = $Dst
+        backup    = $(if ($EnvOnly) { $null } else { $BakFull })
+        log       = $LogFile
+    }
+    $state | ConvertTo-Json | Set-Content -LiteralPath $StateFile -Encoding UTF8
+    Log "State record saved: $StateFile"
+} catch {
+    Log "WARNING: could not save state record: $($_.Exception.Message) (migration itself succeeded)."
+}
+
 Log '========== Done =========='
 Write-Host ''
 Write-Host 'Migration finished successfully.' -ForegroundColor Green
 if ($EnvOnly) {
-    Write-Host "Mode               : EnvOnly (C: folder left in place, no junction)"
-    Write-Host "Original C: folder : $Src (still present; delete manually after confirming F: works)"
+    Write-Host "Mode               : EnvOnly (source folder left in place, no junction)"
+    Write-Host "Original folder    : $Src (still present; clean up after confirming the new location works)"
 } else {
-    Write-Host "Original data kept at : $(Join-Path $env:USERPROFILE $BakName)"
+    Write-Host "Original data kept at : $BakFull"
 }
 Write-Host "New data location    : $Dst"
 Write-Host "Log file             : $LogFile"
@@ -195,9 +280,9 @@ Write-Host ''
 Write-Host 'Next steps:'
 Write-Host '  1. Restart Windows (or Explorer) so the new user environment variables take effect.'
 Write-Host '  2. Start WorkBuddy again. Check that history, skills and plugins are intact.'
-Write-Host '  3. Confirm the app writes to F: (check recent file timestamps under the new path).'
+Write-Host '  3. Confirm the app writes to the new location (check recent file timestamps there).'
 if (-not $EnvOnly) {
-    Write-Host '  4. After a few days of stable use, run cleanup-backup.cmd to free C: space.'
+    Write-Host '  4. After a few days of stable use, run cleanup-backup.cmd to reclaim space.'
     Write-Host '     (This moves the .bak copy to Recycle Bin; make sure everything works first.)'
     Write-Host ''
     Write-Host 'If anything looks wrong, run rollback.cmd right away to restore the original state.'
