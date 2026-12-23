@@ -52,7 +52,7 @@ Log '========== Safety guardrails =========='
 
 # 1) WorkBuddy must be closed
 $procs = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
-    $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*'
+    $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*' -or $_.ProcessName -like '*browser-extension-native-host*'
 })
 if ($procs.Count -gt 0) {
     Fail "WorkBuddy is still running ($($procs.Count) processes). Close it completely and run again."
@@ -118,15 +118,48 @@ if ($answer -ne 'YES') {
 }
 
 if ($Permanent) {
-    # Guardrail above verified $OldC is a real directory, not a junction
-    try {
-        Remove-Item -LiteralPath $OldC -Recurse -Force -ErrorAction Stop
-        Log "Permanently deleted: $OldC"
-    } catch {
-        $hr = '0x{0:X8}' -f $_.Exception.HResult
-        Fail "Failed to permanently delete '$OldC' (HResult $hr, $($_.Exception.GetType().Name)). Original message: $($_.Exception.Message)"
+    # Guardrail above verified $OldC is a real directory, not a junction.
+    # Delete file by file with short retries: a single locked file must not abort the whole cleanup.
+    $deletedCount = 0
+    $freedBytes = 0
+    $skipped = New-Object 'System.Collections.Generic.List[string]'
+    $allFiles = @(Get-ChildItem -LiteralPath $OldC -Recurse -Force -File -ErrorAction SilentlyContinue)
+    foreach ($file in $allFiles) {
+        $done = $false
+        for ($attempt = 0; $attempt -lt 4; $attempt++) {
+            try {
+                if ($file.IsReadOnly) { $file.IsReadOnly = $false }
+                $len = $file.Length
+                [System.IO.File]::Delete($file.FullName)
+                $deletedCount++
+                $freedBytes += $len
+                $done = $true
+                break
+            } catch {
+                Start-Sleep -Milliseconds 250
+            }
+        }
+        if (-not $done) {
+            $skipped.Add($file.FullName)
+        }
     }
-    Log 'Done. Space is reclaimed immediately; this action cannot be undone.'
+    # Remove empty directories from deepest to shallowest
+    $allDirs = @(Get-ChildItem -LiteralPath $OldC -Recurse -Force -Directory -ErrorAction SilentlyContinue |
+                 Sort-Object { $_.FullName.Length } -Descending)
+    foreach ($dir in $allDirs) {
+        try { [System.IO.Directory]::Delete($dir.FullName, $false) } catch {}
+    }
+    try { [System.IO.Directory]::Delete($OldC, $false) } catch {}
+
+    Log ("Deleted {0} files ({1:N2} GB)." -f $deletedCount, ($freedBytes / 1GB))
+    if ($skipped.Count -gt 0) {
+        Log "Skipped $($skipped.Count) locked file(s); reboot and run cleanup again to remove leftovers:"
+        $skipped | Select-Object -First 20 | ForEach-Object { Log "  SKIPPED: $_" }
+        Write-Host 'WARNING: Some files remained locked. Reboot Windows and run cleanup again.' -ForegroundColor Yellow
+    } else {
+        Log "Permanently deleted: $OldC"
+        Log 'Done. Space is reclaimed immediately; this action cannot be undone.'
+    }
 } else {
     Add-Type -AssemblyName Microsoft.VisualBasic
     try {
