@@ -29,21 +29,21 @@ WORKBUDDY_CONFIG_DIR  ->  CODEBUDDY_CONFIG_DIR  ->  %USERPROFILE%\.workbuddy
 
 | 文件 | 用途 |
 |---|---|
-| `RUN-GUI.cmd` | **图形界面入口**：自动查找 Python 并启动窗口 |
-| `workbuddy_migrate_gui.py` | 图形界面程序（仅用 Python 标准库，复用下方 PowerShell 引擎） |
-| `RUN-SWITCH-ENV.cmd` | 命令行·环境变量模式（复制数据 + 改环境变量；不重命名、不建联接） |
-| `RUN-MIGRATE.cmd` | 命令行·完整模式（同步 → 校验 → 备份原目录 → 建 Junction → 改环境变量） |
-| `RUN-ROLLBACK.cmd` | 回滚：移除 Junction、还原原目录名、清除环境变量 |
-| `RUN-CLEANUP-C.cmd` | 清理旧的系统盘数据目录（默认只扫描，需 `-Confirm` 才移入回收站） |
-| `RUN-CLEANUP.cmd` | 清理 `.bak-*` 备份目录（默认只扫描，需 `-Confirm` 才移入回收站） |
-| `migrate.ps1` | 迁移主逻辑（支持 `-Target`、`-EnvOnly`） |
-| `rollback.ps1` | 回滚逻辑 |
-| `cleanup-c-folder.ps1` | 旧目录清理逻辑（带多重安全护栏） |
-| `cleanup-backup.ps1` | 备份目录清理逻辑 |
+| `gui/RUN-GUI.cmd` | **图形界面入口**：自动查找 Python 并启动窗口 |
+| `gui/workbuddy_migrate_gui.py` | 图形界面程序（仅用 Python 标准库，复用 `core/` 下的 PowerShell 引擎） |
+| `scripts/RUN-SWITCH-ENV.cmd` | 命令行·环境变量模式（复制数据 + 改环境变量；不重命名、不建联接） |
+| `scripts/RUN-MIGRATE.cmd` | 命令行·完整模式（同步 → 校验 → 备份原目录 → 建 Junction → 改环境变量） |
+| `scripts/RUN-ROLLBACK.cmd` | 回滚：移除 Junction、还原原目录名、清除环境变量 |
+| `scripts/RUN-CLEANUP-C.cmd` | 清理旧的系统盘数据目录（默认只扫描，需 `-Confirm` 才移入回收站） |
+| `scripts/RUN-CLEANUP.cmd` | 清理 `.bak-*` 备份目录（默认只扫描，需 `-Confirm` 才移入回收站） |
+| `core/migrate.ps1` | 迁移主逻辑（支持 `-Target`、`-EnvOnly`） |
+| `core/rollback.ps1` | 回滚逻辑 |
+| `core/cleanup-c-folder.ps1` | 旧目录清理逻辑（带多重安全护栏） |
+| `core/cleanup-backup.ps1` | 备份目录清理逻辑 |
 
 ## 图形界面
 
-双击 `RUN-GUI.cmd` 即可打开。界面把整个流程组织为五步：
+双击 `gui/RUN-GUI.cmd` 即可打开。界面把整个流程组织为五步：
 
 1. **路径设置**：显示源目录、可编辑/浏览选择目标目录，并列出各盘可用空间。
 2. **迁移模式**：单选「环境变量模式（推荐）」或「完整模式（含 Junction）」。
@@ -51,7 +51,7 @@ WORKBUDDY_CONFIG_DIR  ->  CODEBUDDY_CONFIG_DIR  ->  %USERPROFILE%\.workbuddy
 4. **操作按钮**：`开始迁移`、`验证落盘`、`一键回滚`、`清理旧目录`、`关于与致谢`。
 5. **执行日志**：实时滚动显示后台脚本输出，状态栏显示当前进度。
 
-图形界面只是前端，实际迁移、回滚、清理均调用同目录下的 PowerShell 脚本，因此与命令行模式行为完全一致。长耗时操作在后台线程执行，不会卡住窗口。
+图形界面只是前端，实际迁移、回滚、清理均调用 `core/` 目录下的 PowerShell 脚本，因此与命令行模式行为完全一致。长耗时操作在后台线程执行，不会卡住窗口。
 
 > 提示：`目录占用探测`会在预检时短暂把源目录改名再立即还原，用来在复制几 GB 数据之前就发现 Explorer / 杀毒软件 / 索引服务造成的目录锁。若探测失败，环境变量模式会给出警告并继续（它不依赖改名），完整模式则会直接阻断。
 
@@ -73,7 +73,7 @@ WORKBUDDY_CONFIG_DIR  ->  CODEBUDDY_CONFIG_DIR  ->  %USERPROFILE%\.workbuddy
 | 环境变量 | 设置（两种模式都设置） | 设置（两种模式都设置） |
 | 数据复制 | 完整复制 / 增量同步 | 完整复制 / 增量同步 |
 | 不读环境变量的组件 | 可能继续访问旧路径 | 按旧路径访问时会被 Junction 透明重定向到新目录 |
-| 原位置空间回收 | 旧目录仍占空间，需运行 `RUN-CLEANUP-C.cmd` 清理 | 旧目录已改名 `.bak-*`，用 `RUN-CLEANUP.cmd` 清理 |
+| 原位置空间回收 | 旧目录仍占空间，需运行 `scripts\RUN-CLEANUP-C.cmd` 清理 | 旧目录已改名 `.bak-*`，用 `scripts\RUN-CLEANUP.cmd` 清理 |
 | 失败风险 | 不重命名文件夹，不受目录占用影响 | 重命名步骤可能被 Explorer / 杀毒软件 / 索引服务占用而失败 |
 
 **为什么默认推荐环境变量模式**：`WORKBUDDY_CONFIG_DIR` 是 WorkBuddy 定位全局数据目录的主开关，Junction 只是为少数不读环境变量的组件提供的兜底层。为避免重命名被占用带来的失败风险，通常先用环境变量模式即可。若迁移后发现确有组件仍往旧路径写入，可重启系统后在登录第一时间改跑完整模式，或手动创建 Junction。
@@ -85,7 +85,7 @@ WORKBUDDY_CONFIG_DIR  ->  CODEBUDDY_CONFIG_DIR  ->  %USERPROFILE%\.workbuddy
 ### 图形界面（推荐）
 
 1. **完全退出 WorkBuddy**（托盘退出后，在任务管理器确认没有 `WorkBuddy-app` 进程残留）。
-2. 双击 `RUN-GUI.cmd`。
+2. 双击 `gui\RUN-GUI.cmd`。
 3. 确认目标目录与模式，点「运行预检」，核对逐项结果。
 4. 勾选「我已完全退出 WorkBuddy……」，点「开始迁移」。
 5. 看到成功后，点「验证落盘」；**重启 Windows 或资源管理器**（已运行的 explorer 持有旧环境变量副本），再打开 WorkBuddy 确认历史对话、技能、插件正常。
@@ -96,14 +96,14 @@ WORKBUDDY_CONFIG_DIR  ->  CODEBUDDY_CONFIG_DIR  ->  %USERPROFILE%\.workbuddy
 #### 1. 环境变量模式（`-EnvOnly`）
 
 1. 完全退出 WorkBuddy。
-2. 双击 `RUN-SWITCH-ENV.cmd`。
+2. 双击 `scripts\RUN-SWITCH-ENV.cmd`。
 3. 看到 `Migration finished successfully.` 后，**重启 Windows 或重启资源管理器**。
 4. 重新打开 WorkBuddy，确认历史对话、技能、插件正常，并检查新目录里文件时间戳是否持续更新。
 
 #### 2. 完整模式（含 Junction 兜底）
 
 1. 完全退出 WorkBuddy。
-2. 双击 `RUN-MIGRATE.cmd`。
+2. 双击 `scripts\RUN-MIGRATE.cmd`。
 3. 脚本会执行占用预检、同步数据、轻量校验、备份原目录、建立 Junction、写入探针、设置环境变量并保存状态记录。
 4. 重启 Windows / 资源管理器，再启动 WorkBuddy 验证。
 
@@ -112,7 +112,7 @@ WORKBUDDY_CONFIG_DIR  ->  CODEBUDDY_CONFIG_DIR  ->  %USERPROFILE%\.workbuddy
 默认目标为 `D:\WorkBuddyData\.workbuddy`；如果 `WORKBUDDY_CONFIG_DIR` 已经指向用户目录之外，脚本会自动沿用该值。也可显式指定：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\migrate.ps1" -EnvOnly -Target "E:\WorkBuddyData\.workbuddy"
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\migrate.ps1" -EnvOnly -Target "E:\WorkBuddyData\.workbuddy"
 ```
 
 或在双击的 `.cmd` 后附带参数（启动器已透传 `%*`）。
@@ -122,16 +122,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\migrate.ps1" -EnvOnly -Ta
 迁移成功后，原位置的旧数据目录仍占着系统盘空间。确认 WorkBuddy 稳定运行几天、历史与插件都正常后：
 
 1. 完全退出 WorkBuddy。
-2. 双击 `RUN-CLEANUP-C.cmd`（**默认仅扫描**，列出目标路径与条目数，不做任何改动）。
+2. 双击 `scripts\RUN-CLEANUP-C.cmd`（**默认仅扫描**，列出目标路径与条目数，不做任何改动）。
 3. 确认无误后，在 PowerShell 中执行：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\cleanup-c-folder.ps1" -Confirm
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\cleanup-c-folder.ps1" -Confirm
 ```
 
 按提示输入 `YES`，旧目录会被**移入回收站**（可恢复）；清空回收站后空间才真正释放。
 
-若使用的是完整模式，也可用 `RUN-CLEANUP.cmd` / `cleanup-backup.ps1 -Confirm` 清理 `.workbuddy.bak-*` 备份目录。
+若使用的是完整模式，也可用 `scripts\RUN-CLEANUP.cmd` / `powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\cleanup-backup.ps1" -Confirm` 清理 `.workbuddy.bak-*` 备份目录。
 
 ## 安全设计
 
@@ -143,7 +143,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\cleanup-c-folder.ps1" -Co
 - **失败自动还原**：完整模式若 Junction 创建失败，会尝试把 `.bak` 目录名改回原名，不留半成品。
 - **状态记录**：迁移完成后在 `%TEMP%\workbuddy-migrate-state.json` 写入模式、源、目标与备份路径，便于排查与回滚；回滚时自动清除。
 - **清理阶段多重护栏**：必须 WorkBuddy 已退出、环境变量确指新目录、新目录关键项齐全、旧目录为真实目录（非 Junction），默认只扫描，且仅移入回收站。
-- **可回滚**：`RUN-ROLLBACK.cmd` 可撤销环境变量与 Junction 改动；`-EnvOnly` 模式下无 `.bak` 目录也能安全清除环境变量。
+- **可回滚**：`scripts\RUN-ROLLBACK.cmd` 可撤销环境变量与 Junction 改动；`-EnvOnly` 模式下无 `.bak` 目录也能安全清除环境变量。
 - **日志可追溯**：每步写入 `%TEMP%\workbuddy-migrate.log`，出错时可直接定位。
 
 ## 常见问题
@@ -152,7 +152,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\cleanup-c-folder.ps1" -Co
 A：环境变量生效后界面会显示新路径；若使用了 Junction 兜底，部分组件可能仍显示逻辑路径。请以新目录里文件时间戳是否更新、以及 `%TEMP%\workbuddy-migrate.log` 为准。修改环境变量后务必重启 Windows 或资源管理器。
 
 **Q：运行完整模式时出现红色的 `Rename-Item` 报错或预检提示目录被占用？**
-A：原目录被 Explorer、杀毒软件或索引服务占用。改用环境变量模式（`RUN-SWITCH-ENV.cmd` 或图形界面选择「环境变量模式」），它不重命名任何文件夹；或重启电脑后登录第一时间再试完整模式。
+A：原目录被 Explorer、杀毒软件或索引服务占用。改用环境变量模式（`scripts\RUN-SWITCH-ENV.cmd` 或图形界面选择「环境变量模式」），它不重命名任何文件夹；或重启电脑后登录第一时间再试完整模式。
 
 **Q：图形界面启动失败，提示找不到 Python？**
 A：请安装 Python 3.7 及以上版本并确保勾选 `tkinter` / `Tkinter` 组件；也可直接使用命令行脚本，命令行模式不需要 Python。
@@ -161,15 +161,18 @@ A：请安装 Python 3.7 及以上版本并确保勾选 `tkinter` / `Tkinter` �
 A：`%TEMP%\workbuddy-migrate.log`。
 
 **Q：如何回滚？**
-A：完全退出 WorkBuddy 后双击 `RUN-ROLLBACK.cmd`，或在图形界面点「一键回滚」，然后重启 Windows / 资源管理器。新位置的数据会被保留，不会丢失。
+A：完全退出 WorkBuddy 后双击 `scripts\RUN-ROLLBACK.cmd`，或在图形界面点「一键回滚」，然后重启 Windows / 资源管理器。新位置的数据会被保留，不会丢失。
 
 ## 致谢
 
-本工具的设计与实现参考了以下开源项目的思路（安全预检、目录占用探测、写入探针与回滚保护等），在此表示感谢：
+做这个工具时参考了社区里两个很扎实的开源项目，从它们身上学到不少安全预检、目录占用探测与回滚保护的做法，真心感谢：
 
 - [qzrsa/workbuddy-data-mover](https://github.com/qzrsa/workbuddy-data-mover)
 - [simonking-ws/workbuddy-migrator](https://github.com/simonking-ws/workbuddy-migrator)
-- WorkBuddy（AI 助手）—— 本工具的设计与实现
+
+本工具由 **Hy4flash** 借助 **WorkBuddy 平台** 设计与实现。
+
+也谢谢那位一路陪着反复实测、把脚本从「能跑」磨到「好用」的朋友（逃）—— 没有这些真实反馈，就不会有现在这个带图形界面的版本。
 
 ## 许可证
 
