@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""WorkBuddy 数据目录迁移工具 - 图形界面入口。
+
+职责：组装侧边导航与各步骤视图，调度后台扫描与核心脚本，
+并通过队列把结果安全地回传至 Tk 主线程。
+"""
+
+import os
+import queue
+import threading
+import tkinter as tk
+from tkinter import filedialog, messagebox
+
+from about import show_about
+from core_utils import DiskHelper, EnvHelper, LockProbe, PathHelper
+from footer import FooterView
+from runner import ScriptRunner
+from scanner import DIR_DESCRIPTIONS, DirectoryScanner
+from sidebar import SidebarView
+from theme import Palette, configure_styles
+from views.console import ConsoleView
+from views.guide import GuideView
+from views.preview import PreviewView
+from views.setup import SetupView
+
+VERSION = "4.0"
+APP_TITLE = "WorkBuddy 数据目录迁移工具"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSETS = os.path.join(ROOT, "assets")
+CORE = os.path.join(ROOT, "core")
+SOURCE = os.path.join(os.path.expanduser("~"), ".workbuddy")
+CRITICAL = (
+    "settings.json", "workbuddy.db", "auth", "skills", "plugins",
+    "memory", "sessions", "projects", "cache", "binaries", "user-state.json",
+)
+
+
+class WorkBuddyMoverApp:
+    """主应用类：视图组合与任务调度。"""
+
+    def __init__(self, root):
+        self.root = root
+        self.queue = queue.Queue()
+        self.busy = False
+        self.runner = ScriptRunner(CORE)
+        self.target_var = tk.StringVar(value=PathHelper.default_target(SOURCE))
+        self.mode_var = tk.StringVar(value="env")
+        self.icon = self._load_icon()
+        self._setup_window()
+        self._build_layout()
+        configure_styles()
+        self._refresh_disks()
+        self.root.bind("<F5>", lambda _e: self.start_preview())
+        self.target_var.trace_add("write", lambda *_a: self._refresh_disks())
+        self.root.after(100, self._poll_queue)
+
+    def _load_icon(self):
+        ico = os.path.join(ASSETS, "app.ico")
+        png = os.path.join(ASSETS, "app.png")
+        try:
+            if os.path.isfile(ico):
+                self.root.iconbitmap(ico)
+            if os.path.isfile(png):
+                return tk.PhotoImage(file=png).subsample(7, 7)
+        except Exception:
+            pass
+        return None
+
+    def _setup_window(self):
+        self.root.title(APP_TITLE)
+        self.root.geometry("1040x760")
+        self.root.minsize(920, 680)
+        self.root.configure(bg=Palette.CANVAS)
+        self.root.update_idletasks()
+        x = max(0, (self.root.winfo_screenwidth() - 1040) // 2)
+        y = max(0, (self.root.winfo_screenheight() - 760) // 2)
+        self.root.geometry("1040x760+%d+%d" % (x, y))
+
+    def _build_layout(self):
+        self.sidebar = SidebarView(
+            self.root, on_select=self.select_view,
+            on_about=lambda: show_about(self.root, VERSION), icon=self.icon,
+        )
+        self.sidebar.pack(side="left", fill="y")
+
+        workspace = tk.Frame(self.root, bg=Palette.CANVAS)
+        workspace.pack(side="left", fill="both", expand=True)
+
+        self.footer = FooterView(workspace, callbacks={
+            "preview": self.start_preview,
+            "start": self.start_migration,
+            "verify": self.verify_landing,
+            "rollback": self.start_rollback,
+            "cleanup": self.start_cleanup,
+        })
+
+        self.views = {
+            "setup": SetupView(workspace, SOURCE, self.target_var, self.mode_var,
+                               on_browse=self._browse_target),
+            "preview": PreviewView(workspace, on_scan=self.start_preview),
+            "console": ConsoleView(workspace),
+            "guide": GuideView(workspace),
+        }
+        self.footer.pack(side="bottom", fill="x")
+        for view in self.views.values():
+            view.pack(fill="both", expand=True)
+        self.select_view("setup")
+
+    def select_view(self, key):
+        for name, view in self.views.items():
+            if name == key:
+                view.tkraise()
+            else:
+                view.pack_forget()
+        self.views[key].pack(fill="both", expand=True)
+        self.sidebar.set_active(key)
+
+    def _target(self):
+        return self.target_var.get().strip().rstrip("\\/")
+
+    def _browse_target(self):
+        chosen = filedialog.askdirectory(title="选择数据存放目录", mustexist=False)
+        if chosen:
+            if os.path.basename(chosen.rstrip("\\/")).lower() != ".workbuddy":
+                chosen = os.path.join(chosen, ".workbuddy")
+            self.target_var.set(chosen)
+            self._refresh_disks()
+
+    def _refresh_disks(self):
+        system = DiskHelper.info(os.path.expanduser("~"))
+        target = DiskHelper.info(self._target())
+        self.sidebar.update_disks(system, target)
+        return target
+
+    def _log(self, line):
+        self.views["console"].append(line)
+
+    def _set_badge(self, text, color):
+        self.sidebar.set_status(text, color)
+
+    def _set_phase(self, text, pct=None):
+        self.footer.set_phase(text, pct)
+
+    def _set_status(self, text):
+        self.footer.set_status(text)
+
+    def _set_busy(self, busy):
+        self.busy = busy
+        self.footer.set_busy(busy)
+
+    def _preflight(self, with_lock_probe=True):
+        """运行完整预检，返回阻断数量。"""
+        blocking, checks = PathHelper.preflight(SOURCE, self._target())
+        for ok, text in checks:
+            self._log(("[OK] " if ok else "[BLOCK] ") + text)
+        if with_lock_probe and os.path.isdir(SOURCE) and not PathHelper.is_reparse_point(SOURCE):
+            ok, detail = LockProbe.check(SOURCE)
+            if self.mode_var.get() == "full":
+                self._log(("[OK] " if ok else "[BLOCK] ") + "目录占用探测：" + detail)
+                if not ok:
+                    blocking += 1
+            else:
+                self._log("[OK] 目录占用探测：" + detail + "（环境变量模式不依赖改名）")
+        return blocking
+
+    def start_preview(self):
+        if self.busy:
+            return
+        self.select_view("preview")
+        self.views["preview"].set_scanning()
+        self._set_phase("扫描源目录体积分布", 5)
+        self._set_status("只读扫描中……")
+
+        def worker():
+            try:
+                result = DirectoryScanner(SOURCE, DIR_DESCRIPTIONS).scan()
+            except Exception as exc:
+                self.queue.put(("log", "[ERROR] 扫描失败：" + str(exc)))
+                result = None
+            self.queue.put(("scan_done", result))
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _render_preview(self, result):
+        target = self._target()
+        disk = DiskHelper.info(target)
+        self.views["preview"].render(result, target, disk)
+        if result is None:
+            self._set_phase("待命", 0)
+            self._set_status("扫描失败")
+            return
+        forecast = DirectoryScanner.forecast(result, target, disk)
+        self._set_phase("预演完成，等待确认", 100)
+        self._set_status(forecast)
+        self._set_badge("已预演", Palette.SUCCESS)
+        blocking = self._preflight()
+        self._log("[INFO] 预演完成，预检阻断项：%d" % blocking)
+
+    def start_migration(self):
+        if self.busy:
+            return
+        if not self.footer.acknowledged:
+            messagebox.showwarning(APP_TITLE, "请先勾选「我已完全退出 WorkBuddy 及后台进程」。")
+            return
+        self.select_view("console")
+        blocking = self._preflight()
+        if blocking:
+            self._set_status("预检发现 %d 项阻断，已阻止迁移。" % blocking)
+            self._set_badge("预检阻断", Palette.DANGER)
+            messagebox.showerror(APP_TITLE, "预检发现 %d 项阻断，请先处理。详见执行日志。" % blocking)
+            return
+        env_only = self.mode_var.get() == "env"
+        mode_name = "环境变量模式" if env_only else "完整模式（含 Junction）"
+        hint = ("将复制数据并设置环境变量到：\n%s\n\n原目录保持不动。" % self._target()
+                if env_only else
+                "将复制数据、备份原目录、建立 Junction 并设置环境变量到：\n%s\n\n原始目录不会删除。" % self._target())
+        if not messagebox.askyesno(APP_TITLE, "即将执行" + mode_name + "。\n\n" + hint + "\n\n确认继续？"):
+            return
+        self._begin_task("正在迁移数据……")
+        threading.Thread(
+            target=lambda: self._finish(self.runner.migrate(self._target(), env_only, self.queue)),
+            daemon=True,
+        ).start()
+
+    def verify_landing(self):
+        if self.busy:
+            return
+        target = self._target()
+        if not os.path.isdir(target):
+            messagebox.showerror(APP_TITLE, "目标目录尚不存在：" + target)
+            return
+        missing = [n for n in CRITICAL if not os.path.exists(os.path.join(target, n))]
+        env_now = EnvHelper.config_dir()
+        env_ok = os.path.normcase(os.path.normpath(env_now or "")) == os.path.normcase(os.path.normpath(target))
+        probe = os.path.join(target, ".gui-probe.txt")
+        write_ok = False
+        try:
+            with open(probe, "w", encoding="ascii") as fp:
+                fp.write("ok")
+            write_ok = os.path.isfile(probe)
+            if write_ok:
+                os.remove(probe)
+        except OSError:
+            write_ok = False
+        self.select_view("console")
+        self._log("[INFO] 目标目录：" + target)
+        self._log(("[OK] 关键项齐全：%d 项" % len(CRITICAL)) if not missing
+                  else ("[ERROR] 缺少关键项：" + ", ".join(missing)))
+        self._log("[OK] 环境变量指向目标" if env_ok else "[WARN] 环境变量未指向目标：" + (env_now or "<未设置>"))
+        self._log("[OK] 目标可写探针通过" if write_ok else "[ERROR] 目标可写探针失败")
+        if not missing and env_ok and write_ok:
+            self._set_badge("验证通过", Palette.SUCCESS)
+            self._set_status("验证通过：数据、环境变量与写入探针均正常。")
+            messagebox.showinfo(APP_TITLE, "验证通过：关键数据、环境变量与写入探针均正常。")
+        else:
+            self._set_badge("验证异常", Palette.WARNING)
+            self._set_status("验证发现异常，请查看执行日志。")
+            messagebox.showwarning(APP_TITLE, "验证未完全通过，请查看执行日志明细。")
+
+    def start_rollback(self):
+        if self.busy:
+            return
+        if not messagebox.askyesno(
+            APP_TITLE,
+            "回滚将移除环境变量与 Junction、还原原目录名（备份仍保留）。\n"
+            "请先完全退出 WorkBuddy。确认继续？",
+        ):
+            return
+        self._begin_task("正在回滚……")
+        threading.Thread(target=lambda: self._finish(self.runner.rollback(self.queue)),
+                         daemon=True).start()
+
+    def start_cleanup(self):
+        if self.busy:
+            return
+        if not messagebox.askyesno(
+            APP_TITLE,
+            "清理旧目录前会先做安全校验并列出扫描结果。\n"
+            "请先完全退出 WorkBuddy。是否先执行扫描？",
+        ):
+            return
+        self._begin_task("正在扫描可清理的旧目录……")
+
+        def worker():
+            try:
+                rc, out, err = self.runner.scan_cleanup()
+                for line in (out + "\n" + err).splitlines():
+                    self.queue.put(("log", line))
+                if rc != 0:
+                    self.queue.put(("done", rc))
+                else:
+                    self.queue.put(("confirm_cleanup", None))
+            except Exception as exc:
+                self.queue.put(("log", "[ERROR] " + str(exc)))
+                self.queue.put(("done", 1))
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _confirm_cleanup(self):
+        self._set_busy(False)
+        self._set_status("扫描完成，等待确认是否移入回收站。")
+        if not messagebox.askyesno(
+            APP_TITLE,
+            "确认把扫描出的旧目录移入回收站？\n\n"
+            "· 可从回收站恢复，清空回收站后才会真正释放空间\n"
+            "· 脚本会再次校验环境变量与新目录完整性\n\n确认继续？",
+        ):
+            return
+        self._begin_task("正在移入回收站……")
+
+        def worker():
+            try:
+                rc, out, err = self.runner.apply_cleanup()
+                for line in (out + "\n" + err).splitlines():
+                    self.queue.put(("log", line))
+                self.queue.put(("done", rc))
+            except Exception as exc:
+                self.queue.put(("log", "[ERROR] " + str(exc)))
+                self.queue.put(("done", 1))
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _begin_task(self, title):
+        self._set_busy(True)
+        self.select_view("console")
+        self._set_badge("运行中", Palette.ACCENT)
+        self._set_status(title)
+        self._set_phase(title, 3)
+
+    def _finish(self, rc):
+        self.queue.put(("done", rc))
+
+    def _end_task(self, rc):
+        self._set_busy(False)
+        if rc == 0:
+            self._set_badge("已完成", Palette.SUCCESS)
+            self._set_status("操作成功完成。")
+            if self.footer.progress["value"] < 100:
+                self._set_phase("全部完成", 100)
+            self._refresh_disks()
+        else:
+            self._set_badge("失败", Palette.DANGER)
+            self._set_status("操作未成功（退出码 %s），请查看执行日志。" % rc)
+            self._log("[ERROR] 失败，详见 %%TEMP%%\\workbuddy-migrate.log")
+
+    @staticmethod
+    def _phase_from_line(line):
+        low = line.lower()
+        if "========== preflight" in low:
+            return ("预检中 · 检查进程与路径", 8)
+        if "========== copy" in low:
+            return ("复制数据中 · robocopy", 15)
+        if "robocopy finished" in low:
+            return ("数据复制完成", 62)
+        if "========== verify" in low:
+            return ("校验关键文件与目录数", 72)
+        if "========== switch over" in low:
+            return ("切换读取指向", 84)
+        if "write probe" in low:
+            return ("验证目标可写", 92)
+        if "setting user environment" in low:
+            return ("写入环境变量并广播", 96)
+        if "========== done" in low:
+            return ("全部完成", 100)
+        return None
+
+    def _poll_queue(self):
+        try:
+            while True:
+                kind, value = self.queue.get_nowait()
+                if kind == "log":
+                    text = str(value)
+                    self._log(text)
+                    if self.busy:
+                        phase = self._phase_from_line(text)
+                        if phase:
+                            self._set_phase(*phase)
+                elif kind == "scan_done":
+                    self._render_preview(value)
+                elif kind == "confirm_cleanup":
+                    self._confirm_cleanup()
+                elif kind == "done":
+                    self._end_task(value)
+        except queue.Empty:
+            pass
+        self.root.after(100, self._poll_queue)
+
+
+def main():
+    root = tk.Tk()
+    WorkBuddyMoverApp(root)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
