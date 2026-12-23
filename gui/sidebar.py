@@ -10,6 +10,7 @@ STEPS = (
     ("preview", "02  预演与预测"),
     ("console", "03  执行与日志"),
     ("guide", "04  使用说明"),
+    ("cleanup_progress", "05  清理进度"),
 )
 
 
