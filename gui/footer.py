@@ -14,7 +14,6 @@ class FooterView(tk.Frame):
         super().__init__(master, bg=Palette.SURFACE, highlightbackground=Palette.BORDER,
                          highlightthickness=1)
         self.callbacks = callbacks
-        self.ack_var = tk.BooleanVar(value=False)
         self._build()
 
     def _build(self):
@@ -30,10 +29,8 @@ class FooterView(tk.Frame):
 
         row = tk.Frame(inner, bg=Palette.SURFACE)
         row.pack(fill="x")
-        tk.Checkbutton(row, variable=self.ack_var, bg=Palette.SURFACE,
-                       activebackground=Palette.SURFACE, selectcolor=Palette.SURFACE,
-                       fg=Palette.INK, font=Fonts.BODY,
-                       text="我已完全退出 WorkBuddy 及后台进程").pack(side="left")
+        tk.Label(row, text="执行时将自动关闭 WorkBuddy 并等待进程退出，确保数据一致性",
+                 bg=Palette.SURFACE, fg=Palette.MUTED, font=Fonts.SMALL).pack(side="left")
 
         actions = (
             ("开始迁移", Palette.SUCCESS, "start"),
@@ -65,7 +62,3 @@ class FooterView(tk.Frame):
 
     def set_busy(self, busy):
         self.start_btn.configure(state="disabled" if busy else "normal")
-
-    @property
-    def acknowledged(self):
-        return self.ack_var.get()
