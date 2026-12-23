@@ -65,6 +65,8 @@ class ScriptRunner:
     def scan_cleanup(self, source):
         return self.run("cleanup-c-folder.ps1", ["-Source", source])
 
-    def apply_cleanup(self, source):
-        return self.run("cleanup-c-folder.ps1", ["-Source", source, "-Confirm"],
-                        stdin_text="YES\n")
+    def apply_cleanup(self, source, permanent=False):
+        extra = ["-Source", source, "-Confirm"]
+        if permanent:
+            extra.append("-Permanent")
+        return self.run("cleanup-c-folder.ps1", extra, stdin_text="YES\n")
