@@ -32,7 +32,10 @@ class EnvHelper:
 
 
 class ProcessGuard:
-    """WorkBuddy 进程占用检查。"""
+    """WorkBuddy 及其辅助进程占用检查。"""
+
+    # 浏览器扩展原生主机是独立进程，名字不含 WorkBuddy，但会锁定自身 exe
+    KEYWORDS = ("workbuddy", "browser-extension-native-host")
 
     @staticmethod
     def list_workbuddy():
@@ -47,7 +50,8 @@ class ProcessGuard:
                 if not line.strip():
                     continue
                 first = line.split('","', 1)[0].strip('"')
-                if "workbuddy" in first.lower():
+                low = first.lower()
+                if any(key in low for key in ProcessGuard.KEYWORDS):
                     names.append(first)
             return sorted(set(names))
         except Exception:
