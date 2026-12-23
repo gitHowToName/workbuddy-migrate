@@ -13,7 +13,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox
 
 from about import show_about
-from core_utils import DiskHelper, EnvHelper, LockProbe, PathHelper
+from core_utils import DiskHelper, EnvHelper, LockProbe, PathHelper, WorkBuddyCloser
 from footer import FooterView
 from runner import ScriptRunner
 from scanner import DIR_DESCRIPTIONS, DirectoryScanner
@@ -30,7 +30,7 @@ APP_TITLE = "WorkBuddy 数据目录迁移工具"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
 CORE = os.path.join(ROOT, "core")
-SOURCE = os.path.join(os.path.expanduser("~"), ".workbuddy")
+DEFAULT_SOURCE = os.path.join(os.path.expanduser("~"), ".workbuddy")
 CRITICAL = (
     "settings.json", "workbuddy.db", "auth", "skills", "plugins",
     "memory", "sessions", "projects", "cache", "binaries", "user-state.json",
@@ -45,7 +45,8 @@ class WorkBuddyMoverApp:
         self.queue = queue.Queue()
         self.busy = False
         self.runner = ScriptRunner(CORE)
-        self.target_var = tk.StringVar(value=PathHelper.default_target(SOURCE))
+        self.source_var = tk.StringVar(value=DEFAULT_SOURCE)
+        self.target_var = tk.StringVar(value=PathHelper.default_target(DEFAULT_SOURCE))
         self.mode_var = tk.StringVar(value="env")
         self.icon = self._load_icon()
         self._setup_window()
@@ -97,8 +98,9 @@ class WorkBuddyMoverApp:
         })
 
         self.views = {
-            "setup": SetupView(workspace, SOURCE, self.target_var, self.mode_var,
-                               on_browse=self._browse_target),
+            "setup": SetupView(workspace, self.source_var, self.target_var, self.mode_var,
+                               on_browse_source=self._browse_source,
+                               on_browse_target=self._browse_target),
             "preview": PreviewView(workspace, on_scan=self.start_preview),
             "console": ConsoleView(workspace),
             "guide": GuideView(workspace),
@@ -117,8 +119,16 @@ class WorkBuddyMoverApp:
         self.views[key].pack(fill="both", expand=True)
         self.sidebar.set_active(key)
 
+    def _source(self):
+        return self.source_var.get().strip().rstrip("\\/")
+
     def _target(self):
         return self.target_var.get().strip().rstrip("\\/")
+
+    def _browse_source(self):
+        chosen = filedialog.askdirectory(title="选择源数据目录", mustexist=True)
+        if chosen:
+            self.source_var.set(chosen)
 
     def _browse_target(self):
         chosen = filedialog.askdirectory(title="选择数据存放目录", mustexist=False)
@@ -152,11 +162,11 @@ class WorkBuddyMoverApp:
 
     def _preflight(self, with_lock_probe=True):
         """运行完整预检，返回阻断数量。"""
-        blocking, checks = PathHelper.preflight(SOURCE, self._target())
+        blocking, checks = PathHelper.preflight(self._source(), self._target())
         for ok, text in checks:
             self._log(("[OK] " if ok else "[BLOCK] ") + text)
-        if with_lock_probe and os.path.isdir(SOURCE) and not PathHelper.is_reparse_point(SOURCE):
-            ok, detail = LockProbe.check(SOURCE)
+        if with_lock_probe and os.path.isdir(self._source()) and not PathHelper.is_reparse_point(self._source()):
+            ok, detail = LockProbe.check(self._source())
             if self.mode_var.get() == "full":
                 self._log(("[OK] " if ok else "[BLOCK] ") + "目录占用探测：" + detail)
                 if not ok:
@@ -173,9 +183,11 @@ class WorkBuddyMoverApp:
         self._set_phase("扫描源目录体积分布", 5)
         self._set_status("只读扫描中……")
 
+        source = self._source()
+
         def worker():
             try:
-                result = DirectoryScanner(SOURCE, DIR_DESCRIPTIONS).scan()
+                result = DirectoryScanner(source, DIR_DESCRIPTIONS).scan()
             except Exception as exc:
                 self.queue.put(("log", "[ERROR] 扫描失败：" + str(exc)))
                 result = None
@@ -198,29 +210,47 @@ class WorkBuddyMoverApp:
         blocking = self._preflight()
         self._log("[INFO] 预演完成，预检阻断项：%d" % blocking)
 
+    def _close_workbuddy(self):
+        """自动结束 WorkBuddy 进程，返回是否可继续执行。"""
+        ok, msg = WorkBuddyCloser.close()
+        self._log("[INFO] " + msg)
+        if not ok:
+            self._set_status("自动关闭 WorkBuddy 失败：" + msg)
+            self._set_badge("预检阻断", Palette.DANGER)
+            messagebox.showerror(APP_TITLE, "无法自动关闭 WorkBuddy：" + msg + "\n请手动退出后重试。")
+            return False
+        return True
+
     def start_migration(self):
         if self.busy:
             return
-        if not self.footer.acknowledged:
-            messagebox.showwarning(APP_TITLE, "请先勾选「我已完全退出 WorkBuddy 及后台进程」。")
+        env_only = self.mode_var.get() == "env"
+        mode_name = "环境变量模式" if env_only else "完整模式（含 Junction）"
+        hint = ("源目录：%s\n目标目录：%s\n\n将复制数据并设置环境变量，原目录保持不动。"
+                % (self._source(), self._target())
+                if env_only else
+                "源目录：%s\n目标目录：%s\n\n将复制数据、备份原目录、建立 Junction 并设置环境变量，原始目录不会删除。"
+                % (self._source(), self._target()))
+        if not messagebox.askyesno(
+            APP_TITLE,
+            "即将执行" + mode_name + "。\n\n" + hint
+            + "\n\n将自动关闭 WorkBuddy 及其后台进程（当前对话会中断，未保存内容可能丢失）。\n确认继续？",
+        ):
             return
         self.select_view("console")
+        if not self._close_workbuddy():
+            return
         blocking = self._preflight()
         if blocking:
             self._set_status("预检发现 %d 项阻断，已阻止迁移。" % blocking)
             self._set_badge("预检阻断", Palette.DANGER)
             messagebox.showerror(APP_TITLE, "预检发现 %d 项阻断，请先处理。详见执行日志。" % blocking)
             return
-        env_only = self.mode_var.get() == "env"
-        mode_name = "环境变量模式" if env_only else "完整模式（含 Junction）"
-        hint = ("将复制数据并设置环境变量到：\n%s\n\n原目录保持不动。" % self._target()
-                if env_only else
-                "将复制数据、备份原目录、建立 Junction 并设置环境变量到：\n%s\n\n原始目录不会删除。" % self._target())
-        if not messagebox.askyesno(APP_TITLE, "即将执行" + mode_name + "。\n\n" + hint + "\n\n确认继续？"):
-            return
         self._begin_task("正在迁移数据……")
+        source, target = self._source(), self._target()
         threading.Thread(
-            target=lambda: self._finish(self.runner.migrate(self._target(), env_only, self.queue)),
+            target=lambda: self._finish(
+                self.runner.migrate(source, target, env_only, self.queue)),
             daemon=True,
         ).start()
 
@@ -265,11 +295,14 @@ class WorkBuddyMoverApp:
         if not messagebox.askyesno(
             APP_TITLE,
             "回滚将移除环境变量与 Junction、还原原目录名（备份仍保留）。\n"
-            "请先完全退出 WorkBuddy。确认继续？",
+            "将自动关闭 WorkBuddy 及其后台进程（当前对话会中断）。\n确认继续？",
         ):
             return
+        if not self._close_workbuddy():
+            return
         self._begin_task("正在回滚……")
-        threading.Thread(target=lambda: self._finish(self.runner.rollback(self.queue)),
+        source = self._source()
+        threading.Thread(target=lambda: self._finish(self.runner.rollback(source, self.queue)),
                          daemon=True).start()
 
     def start_cleanup(self):
@@ -278,14 +311,17 @@ class WorkBuddyMoverApp:
         if not messagebox.askyesno(
             APP_TITLE,
             "清理旧目录前会先做安全校验并列出扫描结果。\n"
-            "请先完全退出 WorkBuddy。是否先执行扫描？",
+            "将自动关闭 WorkBuddy 及其后台进程（当前对话会中断）。\n是否先执行扫描？",
         ):
             return
+        if not self._close_workbuddy():
+            return
         self._begin_task("正在扫描可清理的旧目录……")
+        source = self._source()
 
         def worker():
             try:
-                rc, out, err = self.runner.scan_cleanup()
+                rc, out, err = self.runner.scan_cleanup(source)
                 for line in (out + "\n" + err).splitlines():
                     self.queue.put(("log", line))
                 if rc != 0:
@@ -309,10 +345,11 @@ class WorkBuddyMoverApp:
         ):
             return
         self._begin_task("正在移入回收站……")
+        source = self._source()
 
         def worker():
             try:
-                rc, out, err = self.runner.apply_cleanup()
+                rc, out, err = self.runner.apply_cleanup(source)
                 for line in (out + "\n" + err).splitlines():
                     self.queue.put(("log", line))
                 self.queue.put(("done", rc))
