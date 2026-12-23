@@ -20,6 +20,9 @@
     Because the original is never deleted, rollback is always possible.
     A log is written to %TEMP%\workbuddy-migrate.log for troubleshooting.
 
+.PARAMETER Source
+    Source directory. Defaults to %USERPROFILE%\.workbuddy.
+
 .PARAMETER Target
     Destination directory. Defaults to WORKBUDDY_CONFIG_DIR if it already points
     outside the user profile; otherwise falls back to D:\WorkBuddyData\.workbuddy.
@@ -32,14 +35,17 @@
 #>
 
 param(
+    [string]$Source = '',
     [string]$Target = '',
     [switch]$EnvOnly
 )
 
 $ErrorActionPreference = 'Stop'
 
-$Src  = Join-Path $env:USERPROFILE '.workbuddy'
 $HomeCfg = Join-Path $env:USERPROFILE '.workbuddy'
+$Src = if ([string]::IsNullOrWhiteSpace($Source)) { $HomeCfg } else { $Source.TrimEnd('\') }
+$srcParent = Split-Path -Parent $Src
+$srcLeaf = Split-Path -Leaf $Src
 $CurrentEnv = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
 if ([string]::IsNullOrWhiteSpace($Target)) {
     if (-not [string]::IsNullOrWhiteSpace($CurrentEnv) -and $CurrentEnv -ne $HomeCfg) {
@@ -50,8 +56,8 @@ if ([string]::IsNullOrWhiteSpace($Target)) {
 }
 $Dst  = $Target.TrimEnd('\')
 $Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$BakName = ".workbuddy.bak-$Stamp"
-$BakFull = Join-Path $env:USERPROFILE $BakName
+$BakName = "$srcLeaf.bak-$Stamp"
+$BakFull = Join-Path $srcParent $BakName
 $LogFile = Join-Path $env:TEMP 'workbuddy-migrate.log'
 $StateFile = Join-Path $env:TEMP 'workbuddy-migrate-state.json'
 
@@ -80,19 +86,19 @@ function Assert-WorkBuddyStopped([string]$stage) {
 }
 
 function Test-DirectoryLock([string]$path, [string]$tag) {
-    $probeName = ".workbuddy.lockprobe-$tag"
-    $probePath = Join-Path $env:USERPROFILE $probeName
+    $probeName = "$srcLeaf.lockprobe-$tag"
+    $probePath = Join-Path $srcParent $probeName
     try {
         Rename-Item -LiteralPath $path -NewName $probeName -ErrorAction Stop
     } catch {
         return $false
     }
     try {
-        Rename-Item -LiteralPath $probePath -NewName '.workbuddy' -ErrorAction Stop
+        Rename-Item -LiteralPath $probePath -NewName $srcLeaf -ErrorAction Stop
         return $true
     } catch {
         try {
-            Rename-Item -LiteralPath $probePath -NewName '.workbuddy' -ErrorAction SilentlyContinue
+            Rename-Item -LiteralPath $probePath -NewName $srcLeaf -ErrorAction SilentlyContinue
         } catch {}
         return $false
     }
@@ -211,7 +217,7 @@ if ($EnvOnly) {
     } catch {
         Log 'Junction failed; attempting to restore the original folder name...'
         try {
-            Rename-Item -LiteralPath $BakFull -NewName '.workbuddy' -ErrorAction Stop
+            Rename-Item -LiteralPath $BakFull -NewName $srcLeaf -ErrorAction Stop
             Log 'Original folder name restored.'
         } catch {
             Log "WARNING: could not automatically restore '$BakFull'. Rename it back to '.workbuddy' manually."
