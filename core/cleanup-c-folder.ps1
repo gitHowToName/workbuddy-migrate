@@ -50,14 +50,20 @@ function Fail([string]$msg) {
 
 Log '========== Safety guardrails =========='
 
-# 1) WorkBuddy must be closed
+# 1) WorkBuddy core must be closed; browser extension helper is advisory only
 $procs = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
-    $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*' -or $_.ProcessName -like '*browser-extension-native-host*'
+    $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*'
 })
 if ($procs.Count -gt 0) {
-    Fail "WorkBuddy is still running ($($procs.Count) processes). Close it completely and run again."
+    Fail "WorkBuddy is still running ($($procs.Count) processes: $(($procs.ProcessName | Select-Object -Unique) -join ', ')). Close it completely and run again."
 }
-Log 'No WorkBuddy process detected. OK.'
+$helpers = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
+    $_.ProcessName -like '*browser-extension-native-host*'
+})
+if ($helpers.Count -gt 0) {
+    Log 'WARNING: browser-extension-native-host.exe is still active; any locked file will be skipped and reported.'
+}
+Log 'No WorkBuddy core process detected. OK.'
 
 # 2) User env var must point to the new target
 if ([string]::IsNullOrWhiteSpace($NewF)) {
