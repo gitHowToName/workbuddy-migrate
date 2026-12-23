@@ -70,3 +70,53 @@ class ScriptRunner:
         if permanent:
             extra.append("-Permanent")
         return self.run("cleanup-c-folder.ps1", extra, stdin_text="YES\n")
+
+    @staticmethod
+    def parse_progress(line):
+        """解析 core/cleanup-c-folder.ps1 的 PROGRESS| 行，返回 dict 或 None。"""
+        if not line.startswith("PROGRESS|"):
+            return None
+        info = {}
+        for part in line.split("|")[1:]:
+            if "=" not in part:
+                continue
+            key, value = part.split("=", 1)
+            if key in ("deleted", "total", "freed", "skipped"):
+                try:
+                    info[key] = int(value)
+                except ValueError:
+                    info[key] = 0
+            else:
+                info[key] = value
+        return info if "phase" in info else None
+
+    def apply_cleanup_stream(self, source, permanent, msg_queue):
+        """流式清理：逐行推送日志，并把 PROGRESS| 行解析为 ("cleanup_progress", info)。"""
+        cmd = self._base_cmd(self.path("cleanup-c-folder.ps1")) + ["-Source", source, "-Confirm"]
+        if permanent:
+            cmd.append("-Permanent")
+        proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, encoding="utf-8", errors="replace", bufsize=1,
+            creationflags=NO_WINDOW,
+        )
+        try:
+            proc.stdin.write("YES\n")
+            proc.stdin.flush()
+        except OSError:
+            pass
+        finally:
+            try:
+                proc.stdin.close()
+            except OSError:
+                pass
+        for line in proc.stdout:
+            text = line.rstrip("\r\n")
+            info = self.parse_progress(text)
+            if info is not None:
+                msg_queue.put(("cleanup_progress", info))
+            elif text.strip():
+                msg_queue.put(("log", text))
+        proc.wait(timeout=3600)
+        return proc.returncode
