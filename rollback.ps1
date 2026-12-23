@@ -68,6 +68,27 @@ Log 'Removing user environment variables...'
 [Environment]::SetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', $null, 'User')
 [Environment]::SetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', $null, 'User')
 
+# 4) Broadcast environment change
+try {
+    if (-not ('Win32WB.RollbackBroadcast' -as [type])) {
+        Add-Type -Namespace Win32WB -Name RollbackBroadcast -MemberDefinition @'
+[DllImport("user32.dll", SetLastError=true, CharSet=CharSet.Auto)]
+public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, IntPtr wParam, string lParam, uint fuFlags, uint uTimeout, out IntPtr lpdwResult);
+'@
+    }
+    $res = [IntPtr]::Zero
+    [void][Win32WB.RollbackBroadcast]::SendMessageTimeout([IntPtr]0xFFFF, 0x001A, [IntPtr]::Zero, 'Environment', 0x0002, 3000, [ref]$res)
+    Log 'WM_SETTINGCHANGE broadcast sent.'
+} catch {
+    Log 'WM_SETTINGCHANGE broadcast skipped (restart Windows to apply).'
+}
+
+# 5) Remove state record so a stale record is not misread
+$stateFile = Join-Path $env:TEMP 'workbuddy-migrate-state.json'
+if (Test-Path -LiteralPath $stateFile) {
+    Remove-Item -LiteralPath $stateFile -Force -ErrorAction SilentlyContinue
+}
+
 Log '========== DONE =========='
-Write-Host 'Rollback finished. On next launch WorkBuddy will read from C: again.'
-Write-Host 'The copied data on F: was left untouched on purpose. Delete it yourself once confirmed.'
+Write-Host 'Rollback finished. On next launch WorkBuddy will read from the default profile location again.'
+Write-Host 'The copied data on the destination drive was left untouched on purpose. Delete it yourself once confirmed.'
