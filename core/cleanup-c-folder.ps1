@@ -21,13 +21,14 @@
 #>
 
 param(
+    [string]$Source = '',
     [string]$Target = '',
     [switch]$Confirm
 )
 
 $ErrorActionPreference = 'Stop'
 
-$OldC = Join-Path $env:USERPROFILE '.workbuddy'
+$OldC = if ([string]::IsNullOrWhiteSpace($Source)) { Join-Path $env:USERPROFILE '.workbuddy' } else { $Source.TrimEnd('\') }
 $CurrentEnv = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
 if ([string]::IsNullOrWhiteSpace($Target)) {
     $Target = $CurrentEnv
