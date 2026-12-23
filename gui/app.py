@@ -10,7 +10,7 @@ import os
 import queue
 import threading
 import tkinter as tk
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, simpledialog
 
 from about import show_about
 from core_utils import DiskHelper, EnvHelper, LockProbe, PathHelper, WorkBuddyCloser
@@ -19,6 +19,7 @@ from runner import ScriptRunner
 from scanner import DIR_DESCRIPTIONS, DirectoryScanner
 from sidebar import SidebarView
 from theme import Palette, configure_styles
+from views.cleanup_dialog import CleanupChoiceDialog
 from views.console import ConsoleView
 from views.guide import GuideView
 from views.preview import PreviewView
@@ -336,20 +337,44 @@ class WorkBuddyMoverApp:
 
     def _confirm_cleanup(self):
         self._set_busy(False)
-        self._set_status("扫描完成，等待确认是否移入回收站。")
-        if not messagebox.askyesno(
-            APP_TITLE,
-            "确认把扫描出的旧目录移入回收站？\n\n"
-            "· 可从回收站恢复，清空回收站后才会真正释放空间\n"
-            "· 脚本会再次校验环境变量与新目录完整性\n\n确认继续？",
-        ):
-            return
-        self._begin_task("正在移入回收站……")
         source = self._source()
+        self._set_status("扫描完成，等待选择清理方式。")
+        dialog = CleanupChoiceDialog(self.root, source)
+        if dialog.choice == "recycle":
+            if not messagebox.askyesno(
+                APP_TITLE,
+                "确认把旧目录移入回收站？\n\n"
+                "· 可从回收站恢复，清空回收站后才会真正释放空间\n"
+                "· 脚本会再次校验环境变量与新目录完整性\n\n确认继续？",
+                parent=self.root,
+            ):
+                return
+            permanent = False
+            task_title = "正在移入回收站……"
+        elif dialog.choice == "permanent":
+            warning = (
+                "⚠️ 此操作非常危险，可能导致不可逆的数据丢失！\n\n"
+                "即将彻底永久删除以下目录（不经过回收站，无法恢复）：\n"
+                + source +
+                "\n\n请确认新目录已稳定可用、且不再需要回滚。\n"
+                "如确定继续，请输入 YES（大写）："
+            )
+            answer = simpledialog.askstring("永久清除警告", warning, parent=self.root)
+            if answer != "YES":
+                self._log("[INFO] 已取消永久清除。")
+                self._set_status("已取消永久清除。")
+                return
+            permanent = True
+            task_title = "正在永久清除旧目录……"
+        else:
+            self._set_status("已取消清理。")
+            return
+
+        self._begin_task(task_title)
 
         def worker():
             try:
-                rc, out, err = self.runner.apply_cleanup(source)
+                rc, out, err = self.runner.apply_cleanup(source, permanent=permanent)
                 for line in (out + "\n" + err).splitlines():
                     self.queue.put(("log", line))
                 self.queue.put(("done", rc))
