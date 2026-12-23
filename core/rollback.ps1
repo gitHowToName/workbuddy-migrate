@@ -18,9 +18,15 @@
     Version: 1.0
 #>
 
+param(
+    [string]$Source = ''
+)
+
 $ErrorActionPreference = 'Stop'
 
-$Src = Join-Path $env:USERPROFILE '.workbuddy'
+$Src = if ([string]::IsNullOrWhiteSpace($Source)) { Join-Path $env:USERPROFILE '.workbuddy' } else { $Source.TrimEnd('\') }
+$srcParent = Split-Path -Parent $Src
+$srcLeaf = Split-Path -Leaf $Src
 
 function Log([string]$msg) { Write-Host "[rollback] $msg" }
 function Fail([string]$msg) {
@@ -39,10 +45,10 @@ if ($procs.Count -gt 0) {
 Log 'No WorkBuddy process detected. OK.'
 
 # Find the newest backup folder (absent in EnvOnly mode)
-$baks = @(Get-ChildItem -LiteralPath $env:USERPROFILE -Directory -Force -Filter '.workbuddy.bak-*' -ErrorAction SilentlyContinue | Sort-Object Name -Descending)
+$baks = @(Get-ChildItem -LiteralPath $srcParent -Directory -Force -Filter "$srcLeaf.bak-*" -ErrorAction SilentlyContinue | Sort-Object Name -Descending)
 if ($baks.Count -eq 0) {
-    Log 'No .workbuddy.bak-* backup folder found (EnvOnly mode or nothing to restore).'
-    Log 'Only the user environment variables will be removed; C: folder is left untouched.'
+    Log "No $srcLeaf.bak-* backup folder found (EnvOnly mode or nothing to restore)."
+    Log 'Only the user environment variables will be removed; source folder is left untouched.'
 } else {
     $Bak = $baks[0]
     Log "Backup folder to restore: $($Bak.FullName)"
@@ -60,7 +66,7 @@ if ($baks.Count -eq 0) {
 
     # 2) Restore the backup folder name
     Log "Restoring backup to: $Src"
-    Rename-Item -LiteralPath $Bak.FullName -NewName '.workbuddy'
+    Rename-Item -LiteralPath $Bak.FullName -NewName $srcLeaf
 }
 
 # 3) Remove env vars
