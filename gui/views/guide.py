@@ -8,11 +8,13 @@ from theme import Fonts, Palette
 
 GUIDE_TEXT = """操作流程
 
-1. 完全退出 WorkBuddy（托盘退出，并在任务管理器确认没有 WorkBuddy-app 残留进程）。
-2. 在「路径与模式」确认目标目录与切换方式，一般选用推荐的环境变量模式。
-3. 在「预演与预测」执行只读扫描，核对各目录体积、预计写入量与迁移后剩余空间。
-4. 勾选底部确认框，点「开始迁移」，在「执行与日志」观察阶段进度与输出。
-5. 点「验证落盘」，重启 Windows 或资源管理器，再打开 WorkBuddy 检查历史与插件。
+1. 在「路径与模式」确认源目录与目标目录（均可手动输入或浏览选择），
+   并选择切换方式，一般选用推荐的环境变量模式。
+2. 在「预演与预测」执行只读扫描，核对各目录体积、预计写入量与迁移后剩余空间。
+3. 点「开始迁移」并在确认框中继续：工具会自动关闭 WorkBuddy 及其后台进程，
+   等待进程退出后再执行预检与迁移；当前对话会中断，请先保存未保存的内容。
+4. 在「执行与日志」观察阶段进度与输出，完成后点「验证落盘」。
+5. 重启 Windows 或资源管理器，再打开 WorkBuddy 检查历史、技能与插件。
 6. 稳定运行数日后，点「清理旧目录」释放源盘空间（默认先扫描，确认后才移入回收站）。
 
 两种模式的区别
@@ -56,9 +58,10 @@ class GuideView(tk.Frame):
         card = tk.Frame(self, bg=Palette.SURFACE, highlightbackground=Palette.BORDER,
                         highlightthickness=1)
         card.pack(fill="both", expand=True, padx=20, pady=(0, 14))
-        text = tk.Text(card, wrap="word", state="disabled", bg=Palette.SURFACE, fg=Palette.INK,
+        text = tk.Text(card, wrap="word", bg=Palette.SURFACE, fg=Palette.INK,
                        font=Fonts.BODY, padx=16, pady=12, height=12)
         text.insert("1.0", GUIDE_TEXT)
+        text.configure(state="disabled")
         sb = ttk.Scrollbar(card, orient="vertical", command=text.yview)
         text.configure(yscrollcommand=sb.set)
         text.pack(side="left", fill="both", expand=True, padx=(1, 0), pady=1)
