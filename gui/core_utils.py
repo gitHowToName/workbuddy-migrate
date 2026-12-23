@@ -8,6 +8,7 @@ import ctypes
 import os
 import shutil
 import subprocess
+import time
 
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
@@ -51,6 +52,35 @@ class ProcessGuard:
             return sorted(set(names))
         except Exception:
             return []
+
+
+class WorkBuddyCloser:
+    """自动结束 WorkBuddy 进程，避免数据库在复制过程中被并发写入。"""
+
+    @staticmethod
+    def close(timeout=20):
+        """先尝试温和关闭，超时后强制结束进程树。返回 (是否成功, 说明)。"""
+        names = ProcessGuard.list_workbuddy()
+        if not names:
+            return True, "WorkBuddy 未运行"
+        for name in names:
+            subprocess.run(["taskkill", "/IM", name], capture_output=True,
+                           creationflags=NO_WINDOW)
+        deadline = time.time() + min(6, timeout)
+        while time.time() < deadline:
+            if not ProcessGuard.list_workbuddy():
+                return True, "已关闭 WorkBuddy"
+            time.sleep(0.3)
+        for name in names:
+            subprocess.run(["taskkill", "/F", "/T", "/IM", name], capture_output=True,
+                           creationflags=NO_WINDOW)
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            if not ProcessGuard.list_workbuddy():
+                return True, "已结束 WorkBuddy 进程树"
+            time.sleep(0.3)
+        remain = ProcessGuard.list_workbuddy()
+        return False, "仍有进程未退出：" + ", ".join(remain)
 
 
 class DiskHelper:
