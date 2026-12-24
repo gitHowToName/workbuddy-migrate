@@ -30,6 +30,9 @@ GUIDE_TEXT = """操作流程
 · 完整模式：额外把原目录改名为 .bak 并在原路径建立 NTFS 目录联接（Junction），
   使不读环境变量的组件按旧路径访问时也能透明跳转到新位置。
 · 两种模式都会复制数据、都会设置环境变量，都不会删除原始数据。
+· 重要：环境变量模式无法覆盖硬编码 %USERPROFILE%\\.workbuddy 的组件。若迁移后旧路径
+  重新出现并持续写入（常见于 logs、local-models、browser-runtime），说明需要 Junction
+  兜底；请到「06 工具箱 → Junction 兜底」点「补齐 Junction 兜底」，不要直接清理旧目录。
 
 工具箱（06 工具箱）
 
@@ -59,6 +62,7 @@ GUIDE_TEXT = """操作流程
 排障
 
 · 若提示目录被占用，请彻底退出 WorkBuddy 或改用环境变量模式。
+· 若「清理旧目录」提示旧目录仍有活跃写入，请先补齐 Junction 兜底，确认稳定后再清理备份。
 · 详细日志位于 %TEMP%\\workbuddy-migrate.log。
 """
 
