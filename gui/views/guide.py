@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""步骤 04：使用说明。"""
+"""步骤 06：使用说明。"""
 
 import tkinter as tk
 from tkinter import ttk
@@ -18,7 +18,7 @@ GUIDE_TEXT = """操作流程
 5. 重启 Windows 或资源管理器，再打开 WorkBuddy 检查历史、技能与插件。
 6. 稳定运行数日后，点底部「清理旧目录」释放源盘空间。工具会先扫描，
    完成后可选择「移动到回收站」或「彻底永久清除」；选择永久清除时会弹出
-   不可逆警告，需输入 YES 确认后才会执行。执行期间会自动切到「05 清理进度」，
+   不可逆警告，需输入 YES 确认后才会执行。执行期间会自动切到「04 清理进度」，
    实时显示已处理文件数、释放空间与当前路径。
    注意：移动到回收站不会释放系统盘空间，且受回收站配额与文件占用影响；
    若目的是腾出系统盘空间，建议选择「彻底永久清除」。
@@ -32,7 +32,7 @@ GUIDE_TEXT = """操作流程
 · 两种模式都会复制数据、都会设置环境变量，都不会删除原始数据。
 · 重要：环境变量模式无法覆盖硬编码 %USERPROFILE%\\.workbuddy 的组件。若迁移后旧路径
   重新出现并持续写入（常见于 logs、local-models、browser-runtime），说明需要 Junction
-  兜底；请到「06 工具箱 → Junction 兜底」点「补齐 Junction 兜底」，不要直接清理旧目录。
+  兜底；请到「05 工具箱 → Junction 兜底」点「补齐 Junction 兜底」，不要直接清理旧目录。
 
 执行项目（01 路径与模式）
 
@@ -44,7 +44,7 @@ GUIDE_TEXT = """操作流程
 · 若同时取消两个环境变量写入且未建立 Junction，WorkBuddy 不会切换到新目录，
   工具会在确认框中明确提示。
 
-工具箱（06 工具箱）
+工具箱（05 工具箱）
 
 · 部分迁移：按顶层目录分级勾选（缓存 / 可重下 / 有状态 / 核心禁止），
   逐目录复制、校验、改名 .bak 并建立独立 Junction；支持一键撤销。
@@ -97,6 +97,7 @@ class GuideView(tk.Frame):
         card.pack(fill="both", expand=True, padx=20, pady=(0, 14))
         text = tk.Text(card, wrap="word", bg=Palette.SURFACE, fg=Palette.INK,
                        font=Fonts.BODY, padx=16, pady=12, height=12)
+        text._scroll_target = text
         text.insert("1.0", GUIDE_TEXT)
         text.configure(state="disabled")
         sb = ttk.Scrollbar(card, orient="vertical", command=text.yview)
