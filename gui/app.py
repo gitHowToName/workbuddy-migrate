@@ -58,9 +58,28 @@ class WorkBuddyMoverApp:
         self._build_layout()
         configure_styles()
         self._refresh_disks()
+        self._bind_mousewheel()
         self.root.bind("<F5>", lambda _e: self.start_preview())
         self.target_var.trace_add("write", lambda *_a: self._refresh_disks())
         self.root.after(100, self._poll_queue)
+
+    def _bind_mousewheel(self):
+        """让可滚动内容区（含其中的子控件）支持鼠标滚轮。"""
+        self.root.bind_all("<MouseWheel>", self._on_mousewheel)
+        self.root.bind_all("<Button-4>", lambda e: self._on_mousewheel(e, step=-3))
+        self.root.bind_all("<Button-5>", lambda e: self._on_mousewheel(e, step=3))
+
+    @staticmethod
+    def _on_mousewheel(event, step=None):
+        widget = event.widget
+        while widget is not None:
+            target = getattr(widget, "_scroll_target", None)
+            if target is not None:
+                lines = step if step is not None else (-3 if event.delta > 0 else 3)
+                target.yview_scroll(lines, "units")
+                return "break"
+            widget = getattr(widget, "master", None)
+        return None
 
     def _load_icon(self):
         ico = os.path.join(ASSETS, "app.ico")
@@ -637,7 +656,7 @@ class WorkBuddyMoverApp:
                         "检测到旧目录在迁移后仍有新文件写入（日志、本地模型或浏览器运行时等）。\n"
                         "这说明部分 WorkBuddy 组件不读环境变量，硬编码使用默认路径。\n\n"
                         "此时直接清理旧目录会导致数据分裂，且很快又被重新写入。\n"
-                        "请先退出 WorkBuddy，再运行 scripts\\RUN-ENABLE-JUNCTION.cmd（或点击「06 工具箱 →\n"
+                        "请先退出 WorkBuddy，再运行 scripts\\RUN-ENABLE-JUNCTION.cmd（或点击「05 工具箱 →\n"
                         "Junction 兜底 → 补齐 Junction 兜底」）建立目录联接，确认稳定后再执行清理。",
                         parent=self.root)
                 elif kind == "confirm_cleanup":
