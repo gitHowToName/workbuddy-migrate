@@ -410,9 +410,14 @@ class WorkBuddyMoverApp:
                                     + desc + "\n将自动关闭 WorkBuddy（当前对话会中断）。确认继续？")
 
     def start_restore_default(self):
+        active = EnvHelper.config_dir()
+        if not active:
+            messagebox.showerror(APP_TITLE, "尚未检测到生效的 WORKBUDDY_CONFIG_DIR / CODEBUDDY_CONFIG_DIR，"
+                                            "请先完成迁移再使用「搬回默认位置」。")
+            return
         self._run_tool("正在搬回默认位置……",
-                       lambda q: self.runner.restore_default(self._source(), "", q),
-                       confirm_text="将当前生效的数据目录搬回 %USERPROFILE%\\.workbuddy。\n"
+                       lambda q: self.runner.restore_default(active, "", q),
+                       confirm_text="将当前生效的数据目录\n  " + active + "\n搬回 %USERPROFILE%\\.workbuddy。\n"
                                     "采用同盘中转 + 原子改名，失败自动退回原状；新盘副本保留不删。\n"
                                     "将自动关闭 WorkBuddy（当前对话会中断）。确认继续？")
 
@@ -491,6 +496,7 @@ class WorkBuddyMoverApp:
                 "· 脚本会再次校验环境变量与新目录完整性\n\n确认继续？",
                 parent=self.root,
             ):
+                self._set_phase("已取消清理", 0)
                 return
             permanent = False
             task_title = "正在移入回收站……"
@@ -506,15 +512,17 @@ class WorkBuddyMoverApp:
             if answer != "YES":
                 self._log("[INFO] 已取消永久清除。")
                 self._set_status("已取消永久清除。")
+                self._set_phase("已取消清理", 0)
                 return
             permanent = True
             task_title = "正在永久清除旧目录……"
         else:
             self._set_status("已取消清理。")
+            self._set_phase("已取消清理", 0)
             return
 
         self._begin_task(task_title)
-        self.views["cleanup_progress"].reset()
+        self.views["cleanup_progress"].reset("permanent" if permanent else "recycle")
         self.views["cleanup_progress"].set_phase(
             "准备永久清除" if permanent else "准备移入回收站")
         self.select_view("cleanup_progress")
@@ -562,7 +570,7 @@ class WorkBuddyMoverApp:
         if "robocopy finished" in low:
             return ("数据复制完成", 62)
         if "========== verify" in low:
-            return ("校验关键文件与目录数", 72)
+            return ("严格逐文件校验中", 72)
         if "========== switch over" in low:
             return ("切换读取指向", 84)
         if "write probe" in low:
