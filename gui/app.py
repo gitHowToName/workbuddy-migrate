@@ -183,6 +183,14 @@ class WorkBuddyMoverApp:
     def _set_busy(self, busy):
         self.busy = busy
         self.footer.set_busy(busy)
+        # 同步禁用/恢复各视图内的操作按钮，避免运行中点击无反应
+        for view in self.views.values():
+            stack = [view]
+            while stack:
+                widget = stack.pop()
+                stack.extend(widget.winfo_children())
+                if isinstance(widget, tk.Button):
+                    widget.configure(state="normal" if not busy else "disabled")
 
     def _preflight(self, with_lock_probe=True, required_gb=0.0):
         """运行完整预检，返回阻断数量。"""
@@ -301,6 +309,7 @@ class WorkBuddyMoverApp:
             return
         self.select_view("console")
         self._log("[INFO] 目标目录：" + target)
+        self.views["tools"].clear_check()
         verify_script = os.path.join(CORE, "verify-links.ps1")
         if os.path.isfile(verify_script):
             rc, out, err = self.runner.verify_links(self._source(), target)
@@ -356,16 +365,15 @@ class WorkBuddyMoverApp:
     def _tool_check_line(self, line):
         self.views["tools"].append_check(line)
 
-    def _run_tool(self, title, worker_fn, confirm_text=None, close_app=True):
+    def _run_tool(self, title, worker_fn, confirm_text=None, close_app=True, view="console"):
         """工具任务的统一入口：确认、自动关闭 WorkBuddy、后台调度。"""
         if self.busy:
             return
         if confirm_text and not messagebox.askyesno(APP_TITLE, confirm_text):
             return
-        self.select_view("console")
         if close_app and not self._close_workbuddy():
             return
-        self._begin_task(title)
+        self._begin_task(title, view=view)
         threading.Thread(target=lambda: self._finish(worker_fn(self.queue)), daemon=True).start()
 
     def start_partial_migration(self, selected):
@@ -422,11 +430,7 @@ class WorkBuddyMoverApp:
                                     "将自动关闭 WorkBuddy（当前对话会中断）。确认继续？")
 
     def start_verify_links(self):
-        if self.busy:
-            return
-        self.select_view("console")
-        self._set_status("正在验证链接与落盘状态……")
-
+        """结果留在工具箱「自检与验证」面板，同时写入执行日志。"""
         def worker(msg_queue):
             rc, out, err = self.runner.verify_links(self._source(), self._target())
             for line in (out + "\n" + err).splitlines():
@@ -435,22 +439,21 @@ class WorkBuddyMoverApp:
                     msg_queue.put(("check_line", line))
             return rc
 
-        self._run_tool("正在验证链接与落盘……", worker, close_app=False)
+        self._run_tool("正在验证链接与落盘……", worker, close_app=False,
+                       view="tools_check")
 
     def start_selftest(self):
-        if self.busy:
-            return
-        self.select_view("console")
-        self._log("[INFO] 启动沙箱自检（不触碰真实数据目录）……")
-
+        """结果留在工具箱「自检与验证」面板，同时写入执行日志。"""
         def worker(msg_queue):
             rc, out, err = self.runner.self_test(msg_queue)
             for line in (out + "\n" + err).splitlines():
                 if line.strip():
+                    msg_queue.put(("log", line))
                     msg_queue.put(("check_line", line))
             return rc
 
-        self._run_tool("正在运行沙箱自检……", worker, close_app=False)
+        self._run_tool("正在运行沙箱自检……", worker, close_app=False,
+                       view="tools_check")
 
     def start_cleanup(self):
         if self.busy:
@@ -521,11 +524,10 @@ class WorkBuddyMoverApp:
             self._set_phase("已取消清理", 0)
             return
 
-        self._begin_task(task_title)
         self.views["cleanup_progress"].reset("permanent" if permanent else "recycle")
         self.views["cleanup_progress"].set_phase(
             "准备永久清除" if permanent else "准备移入回收站")
-        self.select_view("cleanup_progress")
+        self._begin_task(task_title, view="cleanup_progress")
 
         def worker():
             try:
@@ -537,9 +539,14 @@ class WorkBuddyMoverApp:
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def _begin_task(self, title):
+    def _begin_task(self, title, view="console"):
         self._set_busy(True)
-        self.select_view("console")
+        if view == "tools_check":
+            self.select_view("tools")
+            self.views["tools"].select_check_tab()
+            self.views["tools"].clear_check()
+        else:
+            self.select_view(view)
         self._set_badge("运行中", Palette.ACCENT)
         self._set_status(title)
         self._set_phase(title, 3)
@@ -598,6 +605,11 @@ class WorkBuddyMoverApp:
                     self._confirm_cleanup()
                 elif kind == "cleanup_progress":
                     self.views["cleanup_progress"].update(value)
+                    # 底部阶段条与独立清理进度条保持一致，避免一个停在 3% 一个已到 100%
+                    done = int(value.get("deleted", 0))
+                    total = int(value.get("total", 0))
+                    pct = 100.0 * done / total if total > 0 else 0.0
+                    self._set_phase("清理中 · %.1f%%" % pct if total > 0 else "清理中……", pct)
                 elif kind == "tool_progress":
                     phase = value.get("phase", "")
                     done = int(value.get("deleted", 0))
