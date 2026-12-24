@@ -62,11 +62,11 @@ class ToolsView(tk.Frame):
         self.check_vars = {}
         self._build()
 
-    def _head(self, parent, title, subtitle):
+    def _head(self, parent, title, subtitle, major=False):
         box = tk.Frame(parent, bg=Palette.CANVAS)
-        box.pack(fill="x", padx=20, pady=(14, 8))
+        box.pack(fill="x", padx=20, pady=(14 if major else 10, 8))
         tk.Label(box, text=title, bg=Palette.CANVAS, fg=Palette.INK,
-                 font=Fonts.H1).pack(anchor="w")
+                 font=Fonts.H1 if major else Fonts.H2).pack(anchor="w")
         tk.Label(box, text=subtitle, bg=Palette.CANVAS, fg=Palette.MUTED,
                  font=Fonts.SMALL).pack(anchor="w", pady=(2, 0))
 
@@ -77,7 +77,7 @@ class ToolsView(tk.Frame):
         return card
 
     def _build(self):
-        self._head(self, "工具箱", "部分迁移、归档备份、搬回默认位置与环境自检")
+        self._head(self, "工具箱", "部分迁移、归档备份、搬回默认位置与环境自检", major=True)
         self.notebook = ttk.Notebook(self)
         self.notebook.pack(fill="both", expand=True, padx=20, pady=(0, 14))
         self.tab_partial = tk.Frame(self.notebook, bg=Palette.CANVAS)
@@ -147,7 +147,11 @@ class ToolsView(tk.Frame):
         for child in self.partial_rows.winfo_children():
             child.destroy()
         self.check_vars.clear()
-        source = self.source_var.get().strip().rstrip("\\/")
+        source = self.source_var.get().strip().strip('"')
+        if re.match(r"^[A-Za-z]:[\\/]$", source):
+            source = source[0] + ":\\"
+        else:
+            source = source.rstrip("\\/")
         try:
             names = sorted(e.name for e in os.scandir(source)
                            if e.is_dir(follow_symlinks=False))
@@ -211,14 +215,21 @@ class ToolsView(tk.Frame):
         opts.pack(fill="x", padx=16, pady=(10, 0))
         self.delete_backup_var = tk.BooleanVar(value=False)
         self.permanent_var = tk.BooleanVar(value=False)
-        tk.Checkbutton(opts, text="校验通过后删除原备份（默认移入回收站）",
-                       variable=self.delete_backup_var, bg=Palette.SURFACE,
-                       activebackground=Palette.SURFACE, font=Fonts.BODY,
-                       anchor="w").pack(anchor="w", pady=2)
-        tk.Checkbutton(opts, text="永久删除原备份（不可恢复，需二次确认）",
-                       variable=self.permanent_var, bg=Palette.SURFACE,
-                       activebackground=Palette.SURFACE, font=Fonts.BODY,
-                       fg=Palette.DANGER, anchor="w").pack(anchor="w", pady=2)
+        self.delete_backup_var.trace_add("write", lambda *_a: self._sync_delete_options())
+        self.permanent_var.trace_add("write", lambda *_a: self._sync_delete_options())
+        self.delete_cb = tk.Checkbutton(
+            opts, text="校验通过后删除原备份（默认移入回收站）",
+            variable=self.delete_backup_var, bg=Palette.SURFACE,
+            activebackground=Palette.SURFACE, font=Fonts.BODY,
+            anchor="w")
+        self.delete_cb.pack(anchor="w", pady=2)
+        self.permanent_cb = tk.Checkbutton(
+            opts, text="永久删除原备份（不可恢复，需二次确认）",
+            variable=self.permanent_var, bg=Palette.SURFACE,
+            activebackground=Palette.SURFACE, font=Fonts.BODY,
+            fg=Palette.DANGER, anchor="w")
+        self.permanent_cb.pack(anchor="w", pady=2)
+        self._sync_delete_options()
         tk.Button(card, text="创建归档", command=self._on_archive,
                   bg=Palette.ACCENT, fg=Palette.SURFACE, relief="flat",
                   cursor="hand2", font=Fonts.BUTTON, padx=14, pady=7).pack(anchor="w", padx=16, pady=14)
@@ -227,6 +238,19 @@ class ToolsView(tk.Frame):
                       "删除原备份前会再次校验新目录关键项与环境变量。",
                  bg=Palette.WARNING_SOFT, fg="#9A3412", font=Fonts.SMALL,
                  wraplength=720, justify="left", padx=10, pady=8).pack(fill="x", padx=16, pady=(0, 14))
+
+    def _sync_delete_options(self):
+        """让「永久删除」与「删除原备份」联动，保证界面与实际执行一致。"""
+        permanent = self.permanent_var.get()
+        delete = self.delete_backup_var.get()
+        if permanent and not delete:
+            self.delete_backup_var.set(True)
+            return
+        if not delete and permanent:
+            self.permanent_var.set(False)
+            return
+        self.delete_cb.configure(state="disabled" if permanent else "normal")
+        self.permanent_cb.configure(state="normal" if delete else "disabled")
 
     def _browse_archive(self):
         path = filedialog.asksaveasfilename(
@@ -278,8 +302,22 @@ class ToolsView(tk.Frame):
         sb.pack(side="left", fill="y", pady=(0, 14))
         self.check_text = text
 
+    def select_check_tab(self):
+        """切到「自检与验证」标签页。"""
+        self.notebook.select(self.tab_check)
+
+    def clear_check(self):
+        """开始新一轮验证或自检前清空旧结果。"""
+        self.check_text.configure(state="normal")
+        self.check_text.delete("1.0", "end")
+        self.check_text.configure(state="disabled")
+
     def append_check(self, line):
         self.check_text.configure(state="normal")
         self.check_text.insert("end", line + "\n")
+        total = int(self.check_text.index("end-1c").split(".")[0])
+        if total > 3000:
+            self.check_text.delete("1.0", "501.0")
+            self.check_text.insert("1.0", "... [已折叠前 500 行]\n")
         self.check_text.see("end")
         self.check_text.configure(state="disabled")
