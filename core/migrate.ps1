@@ -37,15 +37,31 @@
     Skip strict per-file verification (critical items + top-level count only).
     Not recommended; strict verification is enabled by default.
 
+.PARAMETER SkipEnv
+    Do not write WORKBUDDY_CONFIG_DIR (user registry environment).
+
+.PARAMETER SkipCodeBuddyEnv
+    Do not write CODEBUDDY_CONFIG_DIR (user registry environment).
+
+.PARAMETER SkipBroadcast
+    Do not broadcast WM_SETTINGCHANGE after changing environment variables.
+
+.PARAMETER SkipLockProbe
+    Skip the pre-copy directory rename lock probe.
+
 .NOTES
-    Version: 3.0 (strict verification, long-path safe snapshot, /XO merge)
+    Version: 3.1 (selectable migration steps, strict verification, long-path snapshot)
 #>
 
 param(
     [string]$Source = '',
     [string]$Target = '',
     [switch]$EnvOnly,
-    [switch]$FastVerify
+    [switch]$FastVerify,
+    [switch]$SkipEnv,
+    [switch]$SkipCodeBuddyEnv,
+    [switch]$SkipBroadcast,
+    [switch]$SkipLockProbe
 )
 
 $ErrorActionPreference = 'Stop'
@@ -128,30 +144,32 @@ function Assert-WorkBuddyStopped([string]$stage, [string]$walRoot = '') {
 }
 
 function Test-DirectoryLock([string]$path, [string]$tag) {
-    $probeName = "$srcLeaf.lockprobe-$tag"
-    $probePath = Join-Path $srcParent $probeName
+    $parent = Split-Path -Parent $path
+    $leaf = Split-Path -Leaf $path
+    $probeName = "$leaf.lockprobe-$tag"
+    $probePath = Join-Path $parent $probeName
     try {
         Rename-Item -LiteralPath $path -NewName $probeName -ErrorAction Stop
     } catch {
         return $false
     }
     try {
-        Rename-Item -LiteralPath $probePath -NewName $srcLeaf -ErrorAction Stop
+        Rename-Item -LiteralPath $probePath -NewName $leaf -ErrorAction Stop
         return $true
     } catch {
         try {
-            Rename-Item -LiteralPath $probePath -NewName $srcLeaf -ErrorAction SilentlyContinue
+            Rename-Item -LiteralPath $probePath -NewName $leaf -ErrorAction SilentlyContinue
         } catch {}
         return $false
     }
 }
 
 function Get-TreeSnapshot([string]$root) {
-    """Enumerate a directory tree without following reparse points.
+    <# Enumerate a directory tree without following reparse points.
 
-    Any unreadable directory or file is recorded as an error instead of being
-    silently skipped; a failed source scan must abort the whole migration.
-    """
+       Any unreadable directory or file is recorded as an error instead of being
+       silently skipped; a failed source scan must abort the whole migration.
+    #>
     $longRoot = To-LongPath $root
     $prefix = $longRoot.TrimEnd('\') + '\'
     $files = @{}
@@ -273,12 +291,15 @@ if (-not $psDrive -or $psDrive.Provider.Name -ne 'FileSystem') {
 $freeTarget = [long]$psDrive.Free
 Log ("Target drive $driveRoot free space before copy: {0:N1} GB" -f ($freeTarget / 1GB))
 
-# Env conflict: a third-party config dir would remain active after migration
+# Env conflict: only check the variables this run is about to write
 $env1 = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
 $env2 = [Environment]::GetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', 'User')
 $srcNorm = [System.IO.Path]::GetFullPath($Src)
 $dstNorm = [System.IO.Path]::GetFullPath($Dst)
-foreach ($pair in @(@('WORKBUDDY_CONFIG_DIR', $env1), @('CODEBUDDY_CONFIG_DIR', $env2))) {
+$envChecks = New-Object 'System.Collections.Generic.List[object]'
+if (-not $SkipEnv) { $envChecks.Add(@('WORKBUDDY_CONFIG_DIR', $env1)) }
+if (-not $SkipCodeBuddyEnv) { $envChecks.Add(@('CODEBUDDY_CONFIG_DIR', $env2)) }
+foreach ($pair in $envChecks) {
     if (-not [string]::IsNullOrWhiteSpace($pair[1])) {
         $envNorm = [System.IO.Path]::GetFullPath($pair[1].Trim().Trim('"'))
         if (-not [string]::Equals($envNorm, $srcNorm, [StringComparison]::OrdinalIgnoreCase) -and
@@ -289,14 +310,18 @@ foreach ($pair in @(@('WORKBUDDY_CONFIG_DIR', $env1), @('CODEBUDDY_CONFIG_DIR', 
 }
 
 # Lock probe: detect a locked source folder BEFORE copying gigabytes of data
-Log 'Probing whether the source directory is locked...'
-$lockOk = Test-DirectoryLock -path $Src -tag $Stamp
-if ($lockOk) {
-    Log 'Lock probe OK: source directory can be renamed and restored.'
-} elseif ($EnvOnly) {
-    Log 'WARNING: source directory is locked; continuing because EnvOnly mode does not rename it.'
+if ($SkipLockProbe) {
+    Log 'Lock probe skipped by -SkipLockProbe.'
 } else {
-    Fail 'Lock probe failed: the source directory is held by another process (Explorer, antivirus, indexer, or a background service). Full mode requires renaming this folder. Use RUN-SWITCH-ENV.cmd (-EnvOnly) instead, or restart Windows and retry immediately after login.'
+    Log 'Probing whether the source directory is locked...'
+    $lockOk = Test-DirectoryLock -path $Src -tag $Stamp
+    if ($lockOk) {
+        Log 'Lock probe OK: source directory can be renamed and restored.'
+    } elseif ($EnvOnly) {
+        Log 'WARNING: source directory is locked; continuing because EnvOnly mode does not rename it.'
+    } else {
+        Fail 'Lock probe failed: the source directory is held by another process (Explorer, antivirus, indexer, or a background service). Full mode requires renaming this folder. Use RUN-SWITCH-ENV.cmd (-EnvOnly) instead, or restart Windows and retry immediately after login.'
+    }
 }
 
 # Snapshot source before writing anything: unreadable entries MUST abort migration
@@ -460,25 +485,54 @@ try {
     Fail "Write probe failed: $($_.Exception.Message). Destination may not be writable."
 }
 
-Log 'Setting user environment variables...'
-[Environment]::SetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', $Dst, 'User')
-[Environment]::SetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', $Dst, 'User')
-Log "WORKBUDDY_CONFIG_DIR = $Dst"
-Log "CODEBUDDY_CONFIG_DIR = $Dst"
+$envChanged = $false
+if ($SkipEnv -and $SkipCodeBuddyEnv) {
+    Log 'Skipping user environment variables (-SkipEnv and -SkipCodeBuddyEnv).'
+} else {
+    Log 'Setting user environment variables...'
+    if ($SkipEnv) {
+        Log 'WORKBUDDY_CONFIG_DIR unchanged (-SkipEnv).'
+    } else {
+        [Environment]::SetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', $Dst, 'User')
+        Log "WORKBUDDY_CONFIG_DIR = $Dst"
+        $envChanged = $true
+    }
+    if ($SkipCodeBuddyEnv) {
+        Log 'CODEBUDDY_CONFIG_DIR unchanged (-SkipCodeBuddyEnv).'
+    } else {
+        [Environment]::SetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', $Dst, 'User')
+        Log "CODEBUDDY_CONFIG_DIR = $Dst"
+        $envChanged = $true
+    }
+}
 
-try {
-    Broadcast-EnvironmentChange
-    Log 'WM_SETTINGCHANGE broadcast sent.'
-} catch {
-    Log 'WM_SETTINGCHANGE broadcast skipped (restart Windows to apply env vars).'
+if ($SkipBroadcast) {
+    Log 'WM_SETTINGCHANGE broadcast skipped by -SkipBroadcast.'
+} elseif ($envChanged) {
+    try {
+        Broadcast-EnvironmentChange
+        Log 'WM_SETTINGCHANGE broadcast sent.'
+    } catch {
+        Log 'WM_SETTINGCHANGE broadcast skipped (restart Windows to apply env vars).'
+    }
+} else {
+    Log 'WM_SETTINGCHANGE broadcast skipped (no environment variable changed).'
 }
 
 # Save state record for GUI / rollback reference
 try {
+    $optionList = New-Object 'System.Collections.Generic.List[string]'
+    if ($EnvOnly) { $optionList.Add('EnvOnly') } else { $optionList.Add('Full') }
+    if ($FastVerify) { $optionList.Add('FastVerify') }
+    if ($SkipEnv) { $optionList.Add('SkipEnv') }
+    if ($SkipCodeBuddyEnv) { $optionList.Add('SkipCodeBuddyEnv') }
+    if ($SkipBroadcast) { $optionList.Add('SkipBroadcast') }
+    if ($SkipLockProbe) { $optionList.Add('SkipLockProbe') }
     $state = [ordered]@{
         version   = '1.0'
         timestamp = (Get-Date).ToString('o')
         mode      = $(if ($EnvOnly) { 'EnvOnly' } else { 'Full' })
+        options   = ($optionList -join ',')
         source    = $Src
         target    = $Dst
         backup    = $(if ($EnvOnly) { $null } else { $BakFull })
@@ -503,9 +557,14 @@ Write-Host "New data location    : $Dst"
 Write-Host "Log file             : $LogFile"
 Write-Host ''
 Write-Host 'Next steps:'
-Write-Host '  1. Restart Windows (or Explorer) so the new user environment variables take effect.'
+if ($envChanged) {
+    Write-Host '  1. Restart Windows (or Explorer) so the new user environment variables take effect.'
+} else {
+    Write-Host '  1. No environment variable was changed; WorkBuddy will keep using its current setting.'
+}
 Write-Host '  2. Start WorkBuddy again. Check that history, skills and plugins are intact.'
-Write-Host '  3. Confirm the app writes to the new location (check recent file timestamps there).'
+Write-Host '  3. Confirm the app writes to the new location (check recent file timestamps there),'
+Write-Host '     and run core\verify-links.ps1 to inspect the legacy path for active writes.'
 if (-not $EnvOnly) {
     Write-Host '  4. After a few days of stable use, run scripts\RUN-CLEANUP.cmd to reclaim space.'
     Write-Host '     (This moves the .bak copy to Recycle Bin; make sure everything works first.)'
