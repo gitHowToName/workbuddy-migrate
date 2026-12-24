@@ -82,8 +82,9 @@ class CleanupProgressView(tk.Frame):
         tk.Label(detail, textvariable=self.note_var, bg=Palette.SURFACE, fg=Palette.MUTED,
                  font=Fonts.SMALL, wraplength=740, justify="left").pack(anchor="w", padx=14, pady=(0, 10))
 
-    def reset(self):
-        """重置为待命状态。"""
+    def reset(self, mode="recycle"):
+        """重置为待命状态；mode 为 'recycle' 或 'permanent'。"""
+        self.mode = mode
         self.phase_var.set("待命 · 尚未开始清理")
         self.pct_var.set("0%")
         self.progress["value"] = 0
@@ -91,6 +92,8 @@ class CleanupProgressView(tk.Frame):
         for var in self.metric_vars.values():
             var.set("—")
         self.current_var.set("—")
+        self.note_var.set(
+            "点击底部「清理旧目录」后会自动切换到此页；永久清除可立即释放系统盘空间。")
 
     def set_phase(self, text):
         self.phase_var.set(text)
@@ -129,5 +132,7 @@ class CleanupProgressView(tk.Frame):
         if phase == "done":
             if skipped > 0:
                 self.note_var.set("清理已完成，有 %d 个被锁定的文件残留；重启 Windows 后再运行一次清理即可。" % skipped)
+            elif getattr(self, "mode", "recycle") == "permanent":
+                self.note_var.set("清理已完成，旧目录已永久删除，系统盘空间已立即释放。")
             else:
-                self.note_var.set("清理已完成，旧目录已全部移除，系统盘空间已释放。")
+                self.note_var.set("清理已完成，旧目录已移入回收站；需清空回收站后系统盘空间才会真正释放。")
