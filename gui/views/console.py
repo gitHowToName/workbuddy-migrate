@@ -48,9 +48,17 @@ class ConsoleView(tk.Frame):
             return "ok"
         return "info"
 
+    MAX_LINES = 3000
+    TRIM_LINES = 500
+
     def append(self, line):
         tag = self._detect_tag(line)
         self.text.configure(state="normal")
         self.text.insert("end", line + "\n", tag)
+        # 限制日志行上限，避免长时间清理任务造成内存无限增长
+        total = int(self.text.index("end-1c").split(".")[0])
+        if total > self.MAX_LINES:
+            self.text.delete("1.0", "%d.0" % self.TRIM_LINES)
+            self.text.insert("1.0", "... [已折叠前 %d 行日志]\n" % self.TRIM_LINES, "info")
         self.text.see("end")
         self.text.configure(state="disabled")
