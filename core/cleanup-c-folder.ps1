@@ -10,6 +10,8 @@
         must equal the new target directory.
       - All 11 critical items must exist in the new target directory.
       - The old folder must be a REAL directory (not a junction).
+      - Detects post-migration active writes in the old folder; blocks cleaning
+        unless -AllowActiveLegacy is passed (add a Junction fallback instead).
       - Defaults to SCAN only. -Confirm plus typing YES is required to act.
       - Both Recycle Bin and Permanent modes emit live PROGRESS| lines.
 
@@ -24,7 +26,8 @@ param(
     [string]$Source = '',
     [string]$Target = '',
     [switch]$Confirm,
-    [switch]$Permanent
+    [switch]$Permanent,
+    [switch]$AllowActiveLegacy
 )
 
 $ErrorActionPreference = 'Stop'
@@ -111,8 +114,37 @@ if ($item.LinkType) {
 Log "Old profile folder: $OldC"
 
 # 5) Show top-level entry count (avoid slow full recursive crawl in scan mode)
-$topCount = @(Get-ChildItem -LiteralPath $OldC -Force -ErrorAction SilentlyContinue).Count
+$topEntries = @(Get-ChildItem -LiteralPath $OldC -Force -ErrorAction SilentlyContinue)
+$topCount = $topEntries.Count
 Log "Old source folder top-level entries: $topCount"
+
+# 5.5) Detect active writes after migration (components ignoring env vars)
+$activeCutoff = (Get-Date).AddDays(-7)
+$recentTop = @($topEntries | Where-Object { $_.LastWriteTime -ge $activeCutoff })
+$recentFiles = @()
+if ($recentTop.Count -gt 0) {
+    $recentFiles = @(
+        foreach ($entry in $recentTop) {
+            if ($entry.PSIsContainer) {
+                Get-ChildItem -LiteralPath $entry.FullName -Recurse -Force -File -ErrorAction SilentlyContinue |
+                    Where-Object { $_.LastWriteTime -ge $activeCutoff }
+            } else {
+                $entry
+            }
+        } | Sort-Object LastWriteTime -Descending | Select-Object -First 10
+    )
+}
+if ($recentFiles.Count -gt 0) {
+    Write-Host "[cleanup-c][ACTIVE_LEGACY] Old folder has $($recentFiles.Count)+ file(s) modified within the last 7 days:" -ForegroundColor Yellow
+    foreach ($f in $recentFiles) {
+        Write-Host ("[cleanup-c][ACTIVE_LEGACY]   {0}  ({1})" -f $f.FullName, $f.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'))
+    }
+    Write-Host '[cleanup-c][ACTIVE_LEGACY] Some WorkBuddy components ignore config env vars and hardcode %USERPROFILE%\.workbuddy.' -ForegroundColor Yellow
+    Write-Host '[cleanup-c][ACTIVE_LEGACY] Run scripts\RUN-ENABLE-JUNCTION.cmd to add a Junction fallback before cleaning.' -ForegroundColor Yellow
+    if ($Confirm -and -not $AllowActiveLegacy) {
+        Fail 'Active writes detected in the old folder. Add a Junction fallback first (scripts\RUN-ENABLE-JUNCTION.cmd), or pass -AllowActiveLegacy if you deliberately want to delete these files.'
+    }
+}
 
 if (-not $Confirm) {
     Log 'SCANMODE: no changes made. Re-run with -Confirm (or -Confirm -Permanent) to clean.'
