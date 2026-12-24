@@ -63,33 +63,54 @@ if ($helpers.Count -gt 0) {
     Log 'WARNING: browser-extension-native-host.exe is still active; any locked file will be skipped and reported.'
 }
 
-$active = Get-ActiveConfigDir
-if ([string]::IsNullOrWhiteSpace($active)) {
-    Fail 'No active config environment variable found. Refusing to delete backups while migration is not active.'
-}
-$critical = @('settings.json', 'workbuddy.db', 'auth', 'skills', 'plugins',
-              'memory', 'sessions', 'projects', 'cache', 'binaries', 'user-state.json')
-$missing = @()
-foreach ($name in $critical) {
-    if (-not (Test-Path -LiteralPath (Join-Path $active $name))) {
-        $missing += $name
-    }
-}
-if ($missing.Count -gt 0) {
-    Fail "Active data directory '$active' is missing critical items: $($missing -join ', '). Refusing to delete backups."
-}
-$same = [System.IO.Path]::GetFullPath($active) -eq [System.IO.Path]::GetFullPath($Src)
-if (-not $same) {
-    Fail "Active config env var '$active' does not match source '$Src'. Refusing to delete backups."
-}
-Log "Active data directory healthy: $active"
-
 $targets = @(Get-ChildItem -LiteralPath $srcParent -Directory -Force -Filter "$srcLeaf.bak-*" -ErrorAction SilentlyContinue |
              Where-Object { -not $_.LinkType })
 if ($targets.Count -eq 0) {
     Log "No $srcLeaf.bak-* backup folders found. Nothing to clean."
     exit 0
 }
+
+$active = Get-ActiveConfigDir
+if ([string]::IsNullOrWhiteSpace($active)) {
+    Fail 'No active config environment variable found. Refusing to delete backups while migration is not active.'
+}
+$activeFull = [System.IO.Path]::GetFullPath($active)
+$srcFull = [System.IO.Path]::GetFullPath($Src)
+if ($activeFull -eq $srcFull) {
+    Fail "Active config env var points to '$Src' itself; migration does not appear active. Refusing to delete backups."
+}
+$critical = @('settings.json', 'workbuddy.db', 'auth', 'skills', 'plugins',
+              'memory', 'sessions', 'projects', 'cache', 'binaries', 'user-state.json')
+$missing = @()
+foreach ($name in $critical) {
+    if (-not (Test-Path -LiteralPath (Join-Path $activeFull $name))) {
+        $missing += $name
+    }
+}
+if ($missing.Count -gt 0) {
+    Fail "Active data directory '$activeFull' is missing critical items: $($missing -join ', '). Refusing to delete backups."
+}
+foreach ($bak in $targets) {
+    $bakFull = [System.IO.Path]::GetFullPath($bak.FullName)
+    if ($activeFull -eq $bakFull -or $activeFull.StartsWith(($bakFull + '\'), [StringComparison]::OrdinalIgnoreCase)) {
+        Fail "Active config env var points inside a backup folder '$bakFull'. Refusing to delete backups."
+    }
+}
+if (Test-Path -LiteralPath $Src) {
+    $srcItem = Get-Item -LiteralPath $Src -Force
+    if (-not $srcItem.LinkType) {
+        Fail "A real directory still exists at '$Src'. Refusing to delete backups until the junction switch-over is confirmed."
+    }
+    if ($srcItem.LinkType -ne 'Junction') {
+        Fail "'$Src' is a $($srcItem.LinkType), not a Junction. Refusing to delete backups."
+    }
+    $linkTarget = @($srcItem.Target)[0]
+    if ([string]::IsNullOrWhiteSpace($linkTarget) -or
+        [System.IO.Path]::GetFullPath($linkTarget) -ne $activeFull) {
+        Fail "Junction at '$Src' points to '$linkTarget', not to the active data directory '$activeFull'. Refusing to delete backups."
+    }
+}
+Log "Active data directory healthy: $activeFull"
 
 Log 'Found the following backup folders:'
 $totalBytes = [long]0
@@ -127,7 +148,8 @@ $totalFiles = $allFiles.Count
 $deletedCount = 0
 $freedBytes = [long]0
 $skipped = New-Object 'System.Collections.Generic.List[string]'
-Emit-Progress 'delete' 0 $totalFiles 0 0 ''
+$progressPhase = if ($Permanent) { 'delete' } else { 'recycle' }
+Emit-Progress $progressPhase 0 $totalFiles 0 0 ''
 $lastEmit = [DateTime]::UtcNow
 
 foreach ($file in $allFiles) {
@@ -156,7 +178,7 @@ foreach ($file in $allFiles) {
     if (-not $done) { $skipped.Add($file.FullName) }
     $now = [DateTime]::UtcNow
     if (($deletedCount % 100 -eq 0) -or ($skipped.Count -gt 0) -or (($now - $lastEmit).TotalMilliseconds -ge 250)) {
-        Emit-Progress 'delete' ($deletedCount + $skipped.Count) $totalFiles $freedBytes $skipped.Count $file.Name
+        Emit-Progress $progressPhase ($deletedCount + $skipped.Count) $totalFiles $freedBytes $skipped.Count $file.Name
         $lastEmit = $now
     }
 }
