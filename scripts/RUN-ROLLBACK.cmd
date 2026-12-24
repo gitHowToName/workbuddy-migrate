@@ -6,6 +6,6 @@ echo  Make sure WorkBuddy is COMPLETELY closed before continuing.
 echo ============================================================
 echo.
 pause
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\core\rollback.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\core\rollback.ps1" %*
 echo.
 pause
