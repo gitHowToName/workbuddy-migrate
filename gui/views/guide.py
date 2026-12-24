@@ -25,7 +25,7 @@ GUIDE_TEXT = """操作流程
 
 两种模式的区别
 
-· 环境变量模式：复制数据 + 设置 WORKBUDDY_CONFIG_DIR；原目录保持不动，不重命名，
+· 环境变量模式：复制数据 + 设置 WORKBUDDY_CONFIG_DIR / CODEBUDDY_CONFIG_DIR；原目录保持不动，不重命名，
   因此不受 Explorer、杀毒软件或索引服务造成的目录锁影响。
 · 完整模式：额外把原目录改名为 .bak 并在原路径建立 NTFS 目录联接（Junction），
   使不读环境变量的组件按旧路径访问时也能透明跳转到新位置。
