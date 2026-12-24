@@ -1,0 +1,365 @@
+<#
+.SYNOPSIS
+    Migrate selected top-level subdirectories of the WorkBuddy data folder.
+
+.DESCRIPTION
+    Absorbs the "partial migration" capability of the two reference projects:
+      - A tier table classifies top-level directories by the cost of losing them
+        (cache / re-downloadable / stateful / core / unknown).
+      - Core directories (credentials, sessions DB, memory, settings) are NEVER
+        eligible; unknown directories are excluded by default.
+      - Every selected subdirectory is copied with robocopy /XJ /XO, verified
+        per file, renamed to "<name>.bak-<timestamp>" (NOT deleted), and replaced
+        by an NTFS junction pointing to the destination copy.
+      - Per-item failure isolation: a failed item is skipped and reported;
+        a failed junction creation restores the .bak folder name automatically.
+
+    Unlike whole-directory migration, partial migration uses junctions per
+    subdirectory so the application sees the exact same paths.
+
+.PARAMETER Source
+    Logical data directory. Defaults to %USERPROFILE%\.workbuddy.
+
+.PARAMETER Target
+    Root directory on the destination drive. Defaults to D:\WorkBuddyData\.workbuddy
+    (or the active config env var when it points outside the user profile).
+
+.PARAMETER Selected
+    Comma-separated list of top-level directory names to migrate. When omitted,
+    the default tier selection (cache + re-downloadable) is used.
+
+.PARAMETER Preset
+    One of: cache | recommended | large | none. Overrides default selection
+    when -Selected is not supplied.
+
+.PARAMETER List
+    Only print the classification of the current source directory; no changes.
+
+.PARAMETER Confirm
+    Required to actually perform migration (default is scan only).
+
+.PARAMETER Rollback
+    Restore junctions and .bak folders recorded in the partial state file.
+
+.NOTES
+    Version: 1.0
+#>
+
+param(
+    [string]$Source = '',
+    [string]$Target = '',
+    [string]$Selected = '',
+    [ValidateSet('cache', 'recommended', 'large', 'none')]
+    [string]$Preset = 'recommended',
+    [switch]$List,
+    [switch]$Confirm,
+    [switch]$Rollback
+)
+
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
+$StateFile = Join-Path $env:TEMP 'workbuddy-partial-state.json'
+$LogFile = Join-Path $env:TEMP 'workbuddy-migrate.log'
+$Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+
+# Tier classification by directory name
+$CacheNames = @('cache', 'blobs', 'file-tree-manifests', 'clipboard-images',
+                'artifact-index', 'changes-detail', 'changes-index', 'file-history',
+                'tmp', 'temp', 'thumbnails', 'crash-dumps')
+$RedownloadNames = @('binaries', 'vendor', 'app', 'native-runtimes', 'ima-file-viewer',
+                     'connectors-marketplace', 'logs', 'traces', 'audit-log', 'telemetry')
+$StatefulNames = @('workspace', 'sessions', 'projects', 'plugins', 'skills', 'mcp-cache')
+$CoreNames = @('auth', 'security', 'memory', 'settings', 'config', 'device-id', 'keyblob')
+
+function Log([string]$msg) {
+    $line = "[partial] $msg"
+    Write-Host $line
+    Add-Content -LiteralPath $LogFile -Value $line -Encoding UTF8
+}
+function Fail([string]$msg) {
+    $line = "[partial][ERROR] $msg"
+    Write-Host $line -ForegroundColor Red
+    Add-Content -LiteralPath $LogFile -Value $line -Encoding UTF8
+    exit 1
+}
+function Emit-Progress([string]$Phase, [long]$Done, [long]$Total, [string]$Name = '') {
+    $safeName = ($Name -replace '[|]', '_')
+    Write-Output ("PROGRESS|phase={0}|deleted={1}|total={2}|freed=0|skipped=0|name={3}" -f $Phase, $Done, $Total, $safeName)
+}
+function Normalize-DirPath([string]$path) {
+    $raw = $path.Trim().Trim('"')
+    $full = [System.IO.Path]::GetFullPath($raw)
+    if ($full -match '^[A-Za-z]:$') { $full += '\' }
+    return $full.TrimEnd('\') -replace '^([A-Za-z]:)$', '$1\'
+}
+function Get-Tier([string]$name) {
+    if ($CoreNames -contains $name) { return 'core' }
+    if ($CacheNames -contains $name) { return 'cache' }
+    if ($RedownloadNames -contains $name) { return 'redownload' }
+    if ($StatefulNames -contains $name) { return 'stateful' }
+    if ($name -match '^[0-9a-fA-F-]{36}$' -or $name -match '^user-[0-9a-fA-F-]{36}-personal$' -or $name -like '*-tmp') {
+        return 'cache'
+    }
+    return 'unknown'
+}
+function Assert-WorkBuddyStopped {
+    $procs = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
+        $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*'
+    })
+    if ($procs.Count -gt 0) {
+        Fail "WorkBuddy is still running ($($procs.ProcessName -join ', ')). Close it completely and run again."
+    }
+}
+function Test-DirectoryLock([string]$path, [string]$parent, [string]$leaf, [string]$tag) {
+    $probeName = "$leaf.lockprobe-$tag"
+    $probePath = Join-Path $parent $probeName
+    try { Rename-Item -LiteralPath $path -NewName $probeName -ErrorAction Stop } catch { return $false }
+    try {
+        Rename-Item -LiteralPath $probePath -NewName $leaf -ErrorAction Stop
+        return $true
+    } catch {
+        try { Rename-Item -LiteralPath $probePath -NewName $leaf -ErrorAction SilentlyContinue } catch {}
+        return $false
+    }
+}
+function Test-TreeMatch([string]$src, [string]$dst) {
+    """Compare relative file paths and lengths, skipping reparse points."""
+    $srcFiles = @{}
+    $dstFiles = @{}
+    foreach ($pair in @(@($src, $srcFiles), @($dst, $dstFiles))) {
+        $root = (To-LongPath $pair[0]).TrimEnd('\') + '\'
+        $stack = New-Object 'System.Collections.Generic.Stack[string]'
+        $stack.Push($root.TrimEnd('\'))
+        while ($stack.Count -gt 0) {
+            $cur = $stack.Pop()
+            try {
+                foreach ($child in [System.IO.Directory]::EnumerateFileSystemEntries($cur)) {
+                    try {
+                        $attrs = [System.IO.File]::GetAttributes($child)
+                        if ($attrs -band 0x400) { continue }
+                        if ($attrs -band 0x10) {
+                            $stack.Push($child)
+                        } else {
+                            $fi = New-Object System.IO.FileInfo($child)
+                            $pair[1][$child.Substring($root.Length)] = @{
+                                Len   = [long]$fi.Length
+                                Mtime = [long]$fi.LastWriteTimeUtc.Ticks
+                            }
+                        }
+                    } catch { return $false }
+                }
+            } catch { return $false }
+        }
+    }
+    $tolerance = [long]20000000
+    foreach ($entry in $srcFiles.GetEnumerator()) {
+        if (-not $dstFiles.ContainsKey($entry.Key)) { return $false }
+        $s = $entry.Value
+        $d = $dstFiles[$entry.Key]
+        if ($d.Len -ne $s.Len -and ($d.Mtime - $s.Mtime) -le $tolerance) { return $false }
+        if ($d.Len -eq $s.Len -and [Math]::Abs($d.Mtime - $s.Mtime) -gt $tolerance -and
+            ($d.Mtime - $s.Mtime) -le $tolerance) { return $false }
+    }
+    return $true
+}
+function To-LongPath([string]$path) {
+    $full = [System.IO.Path]::GetFullPath($path)
+    if ($full.StartsWith('\\')) { return '\\?\UNC\' + $full.Substring(2) }
+    return '\\?\' + $full
+}
+function Get-ActiveConfigDir {
+    $v1 = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
+    if (-not [string]::IsNullOrWhiteSpace($v1)) { return $v1 }
+    return [Environment]::GetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', 'User')
+}
+
+$Src = Normalize-DirPath $(if ([string]::IsNullOrWhiteSpace($Source)) { Join-Path $env:USERPROFILE '.workbuddy' } else { $Source })
+$srcParent = Split-Path -Parent $Src
+$srcLeaf = Split-Path -Leaf $Src
+
+if ($Rollback) {
+    Assert-WorkBuddyStopped
+    if (-not (Test-Path -LiteralPath $StateFile)) {
+        Fail "No partial migration state file found: $StateFile"
+    }
+    $state = Get-Content -LiteralPath $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    $okCount = 0
+    foreach ($entry in $state.items) {
+        try {
+            if (Test-Path -LiteralPath $entry.path) {
+                $item = Get-Item -LiteralPath $entry.path -Force
+                if ($item.LinkType -eq 'Junction') {
+                    [System.IO.Directory]::Delete($entry.path, $false)
+                } else {
+                    Log "WARNING: '$($entry.path)' is not a junction; skipping."
+                    continue
+                }
+            }
+            if ($entry.backup -and (Test-Path -LiteralPath $entry.backup)) {
+                Rename-Item -LiteralPath $entry.backup -NewName $entry.name -ErrorAction Stop
+            }
+            $okCount++
+            Log "Restored: $($entry.name)"
+        } catch {
+            Log "ERROR: failed to restore '$($entry.name)': $($_.Exception.Message)"
+        }
+    }
+    Remove-Item -LiteralPath $StateFile -Force -ErrorAction SilentlyContinue
+    Log "Partial rollback finished: $okCount item(s) restored. Destination copies are kept."
+    exit 0
+}
+
+if (-not (Test-Path -LiteralPath $Src -PathType Container)) {
+    Fail "Source directory not found: $Src"
+}
+$srcItem = Get-Item -LiteralPath $Src -Force
+if ($srcItem.LinkType) {
+    Fail "Source is already a link ($($srcItem.LinkType)); partial migration operates on the real source directory."
+}
+
+$topDirs = @(Get-ChildItem -LiteralPath $Src -Directory -Force -ErrorAction SilentlyContinue |
+             Where-Object { -not $_.LinkType } | Sort-Object Name)
+Log "Top-level directories: $($topDirs.Count)"
+
+if ($List) {
+    Write-Host ''
+    Write-Host ("{0,-34} {1,-12} {2}" -f 'Name', 'Tier', 'Default')
+    foreach ($dir in $topDirs) {
+        $tier = Get-Tier $dir.Name
+        $default = if ($tier -in @('cache', 'redownload')) { 'SELECTED' } elseif ($tier -eq 'core') { 'FORBIDDEN' } else { 'no' }
+        Write-Host ("{0,-34} {1,-12} {2}" -f $dir.Name, $tier, $default)
+    }
+    exit 0
+}
+
+Assert-WorkBuddyStopped
+
+$envNow = Get-ActiveConfigDir
+if ([string]::IsNullOrWhiteSpace($Target)) {
+    if (-not [string]::IsNullOrWhiteSpace($envNow) -and
+        [System.IO.Path]::GetFullPath($envNow) -ne [System.IO.Path]::GetFullPath((Join-Path $env:USERPROFILE '.workbuddy'))) {
+        $Target = $envNow
+    } else {
+        $Target = 'D:\WorkBuddyData\.workbuddy'
+    }
+}
+$Dst = Normalize-DirPath $Target
+if ($Dst -eq $Src -or $Dst.StartsWith(($Src + '\'), [StringComparison]::OrdinalIgnoreCase)) {
+    Fail "Destination must not be the source or inside it: $Dst"
+}
+if ($Dst.StartsWith('\\')) { Fail 'UNC destinations are not supported.' }
+
+# Determine selection
+$requested = @()
+if (-not [string]::IsNullOrWhiteSpace($Selected)) {
+    $requested = @($Selected.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+} else {
+    foreach ($dir in $topDirs) {
+        $tier = Get-Tier $dir.Name
+        $pick = switch ($Preset) {
+            'cache'       { $tier -eq 'cache' }
+            'recommended' { $tier -in @('cache', 'redownload') }
+            'large'       { ($tier -in @('cache', 'redownload', 'stateful')) -and $dir.Name -ne 'workspace' }
+            'none'        { $false }
+        }
+        if ($pick) { $requested += $dir.Name }
+    }
+}
+$chosen = @()
+foreach ($name in $requested) {
+    $tier = Get-Tier $name
+    if ($tier -eq 'core') {
+        Log "SKIP '$name': core data is never eligible for partial migration."
+        continue
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Src $name) -PathType Container)) {
+        Log "SKIP '$name': directory not found."
+        continue
+    }
+    $chosen += $name
+}
+$chosen = @($chosen | Select-Object -Unique)
+
+Log "Selected $($chosen.Count) directory(ies): $($chosen -join ', ')"
+if (-not $Confirm) {
+    Log 'SCANMODE: no changes made. Re-run with -Confirm to migrate selected directories.'
+    exit 0
+}
+
+$drive = (Split-Path -Qualifier $Dst).TrimEnd(':')
+$freeBytes = [long](Get-PSDrive -Name $drive).Free
+$estimated = [long]0
+foreach ($name in $chosen) {
+    $bytes = (Get-ChildItem -LiteralPath (Join-Path $Src $name) -Recurse -Force -File -ErrorAction SilentlyContinue |
+              Measure-Object -Property Length -Sum).Sum
+    if ($bytes) { $estimated += [long]$bytes }
+}
+if ($freeBytes -lt ($estimated + 64MB)) {
+    Fail ("Target drive has {0:N2} GB free, need at least {1:N2} GB." -f ($freeBytes / 1GB), (($estimated + 64MB) / 1GB))
+}
+New-Item -ItemType Directory -Path $Dst -Force | Out-Null
+
+$stateItems = New-Object 'System.Collections.Generic.List[object]'
+$failed = 0
+$total = $chosen.Count
+for ($i = 0; $i -lt $total; $i++) {
+    $name = $chosen[$i]
+    $srcDir = Join-Path $Src $name
+    $dstDir = Join-Path $Dst $name
+    $bakDir = Join-Path $srcParent "$name.bak-$Stamp"
+    Emit-Progress 'migrate' $i $total $name
+    try {
+        $cur = Get-Item -LiteralPath $srcDir -Force
+        if ($cur.LinkType -eq 'Junction') {
+            Log "SKIP '$name': already a junction (already migrated or managed elsewhere)."
+            continue
+        }
+        if (-not (Test-DirectoryLock $srcDir $srcParent $name $Stamp)) {
+            throw 'directory is locked by another process'
+        }
+        New-Item -ItemType Directory -Path $dstDir -Force | Out-Null
+        & robocopy $srcDir $dstDir /E /COPY:DAT /DCOPY:DAT /XJ /XO /R:1 /W:1 /NFL /NDL /NP | Out-Null
+        if ($LASTEXITCODE -ge 8) { throw "robocopy failed with code $LASTEXITCODE" }
+        if (-not (Test-TreeMatch $srcDir $dstDir)) { throw 'per-file verification failed' }
+
+        Rename-Item -LiteralPath $srcDir -NewName (Split-Path -Leaf $bakDir) -ErrorAction Stop
+        try {
+            New-Item -ItemType Junction -Path $srcDir -Target $dstDir -ErrorAction Stop | Out-Null
+            $link = Get-Item -LiteralPath $srcDir -Force
+            $linkTarget = [System.IO.Path]::GetFullPath(@($link.Target)[0])
+            if ($link.LinkType -ne 'Junction' -or $linkTarget -ne $dstDir) {
+                throw 'junction verification failed'
+            }
+        } catch {
+            Rename-Item -LiteralPath $bakDir -NewName $name -ErrorAction SilentlyContinue
+            throw "junction creation failed ($($_.Exception.Message)); original directory restored"
+        }
+
+        $probe = Join-Path $dstDir ".partial-probe-$Stamp.txt"
+        Set-Content -LiteralPath $probe -Value 'ok' -Encoding ASCII
+        Remove-Item -LiteralPath $probe -Force
+        $stateItems.Add([pscustomobject]@{ name = $name; path = $srcDir; backup = $bakDir; target = $dstDir })
+        Log "OK '$name' -> $dstDir (backup: $bakDir)"
+    } catch {
+        $failed++
+        Log "ERROR '$name': $($_.Exception.Message) (skipped, other items continue)"
+    }
+    Emit-Progress 'migrate' ($i + 1) $total $name
+}
+
+if ($stateItems.Count -gt 0) {
+    $state = [ordered]@{
+        version   = '1.0'
+        timestamp = (Get-Date).ToString('o')
+        source    = $Src
+        target    = $Dst
+        items     = @($stateItems)
+    }
+    $state | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $StateFile -Encoding UTF8
+    Log "State record saved: $StateFile"
+}
+Emit-Progress 'done' $total $total ''
+Log ("Partial migration finished: {0} succeeded, {1} failed." -f $stateItems.Count, $failed)
+if ($failed -gt 0) { exit 1 }
