@@ -120,3 +120,75 @@ class ScriptRunner:
                 msg_queue.put(("log", text))
         proc.wait(timeout=3600)
         return proc.returncode
+
+    def run_tool(self, script, extra=None, msg_queue=None, stdin_text=None, progress_kind="tool_progress"):
+        """通用工具脚本流式调用：解析 PROGRESS| 行并推送到队列。"""
+        cmd = self._base_cmd(self.path(script)) + (extra or [])
+        proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, encoding="utf-8", errors="replace", bufsize=1,
+            creationflags=NO_WINDOW,
+        )
+        if stdin_text is not None:
+            try:
+                proc.stdin.write(stdin_text)
+                proc.stdin.flush()
+            except OSError:
+                pass
+            finally:
+                try:
+                    proc.stdin.close()
+                except OSError:
+                    pass
+        for line in proc.stdout:
+            text = line.rstrip("\r\n")
+            info = self.parse_progress(text)
+            if info is not None and msg_queue is not None:
+                msg_queue.put((progress_kind, info))
+            elif text.strip() and msg_queue is not None:
+                msg_queue.put(("log", text))
+        proc.wait(timeout=7200)
+        return proc.returncode
+
+    def partial_list(self, source, preset="recommended"):
+        return self.run("partial-migrate.ps1", ["-Source", source, "-Preset", preset, "-List"])
+
+    def partial_migrate(self, source, target, selected, preset, msg_queue):
+        extra = ["-Source", source, "-Target", target, "-Confirm", "-Preset", preset]
+        if selected:
+            extra += ["-Selected", ",".join(selected)]
+        return self.run_tool("partial-migrate.ps1", extra, msg_queue)
+
+    def partial_rollback(self, source, msg_queue):
+        return self.run_tool("partial-migrate.ps1", ["-Source", source, "-Rollback"], msg_queue)
+
+    def archive_backup(self, source, archive, delete_backup, permanent, msg_queue):
+        extra = ["-Source", source, "-Confirm", "-Stream"]
+        if archive:
+            extra += ["-Archive", archive]
+        if delete_backup:
+            extra.append("-DeleteBackup")
+        if permanent:
+            extra.append("-Permanent")
+        return self.run_tool("archive-backup.ps1", extra, msg_queue, stdin_text="YES\n")
+
+    def restore_default(self, source, target, msg_queue):
+        extra = ["-Confirm"]
+        if source:
+            extra += ["-Source", source]
+        if target:
+            extra += ["-Target", target]
+        return self.run_tool("restore-default.ps1", extra, msg_queue, stdin_text="YES\n")
+
+    def verify_links(self, source, target):
+        extra = []
+        if source:
+            extra += ["-Source", source]
+        if target:
+            extra += ["-Target", target]
+        return self.run("verify-links.ps1", extra)
+
+    def self_test(self, msg_queue):
+        return self.run_tool("self-test.ps1", [], msg_queue)
