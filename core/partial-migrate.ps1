@@ -127,7 +127,7 @@ function Test-DirectoryLock([string]$path, [string]$tag) {
     }
 }
 function Test-TreeMatch([string]$src, [string]$dst) {
-    """Compare relative file paths and lengths, skipping reparse points."""
+    <# Compare relative file paths and lengths, skipping reparse points. #>
     $srcFiles = @{}
     $dstFiles = @{}
     foreach ($pair in @(@($src, $srcFiles), @($dst, $dstFiles))) {
