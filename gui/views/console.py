@@ -28,6 +28,7 @@ class ConsoleView(tk.Frame):
         self.text = tk.Text(card, wrap="word", state="disabled", bg=Palette.CONSOLE_BG,
                             fg=Palette.CONSOLE_FG, font=Fonts.MONO,
                             insertbackground=Palette.CONSOLE_FG, padx=12, pady=10, height=12)
+        self.text._scroll_target = self.text
         self.text.tag_configure("ok", foreground="#4ADE80")
         self.text.tag_configure("warn", foreground="#FBBF24")
         self.text.tag_configure("err", foreground="#F87171")
