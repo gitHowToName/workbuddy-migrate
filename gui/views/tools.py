@@ -137,6 +137,7 @@ class ToolsView(tk.Frame):
         canvas.create_window((0, 0), window=self.partial_rows, anchor="nw")
         self.partial_rows.bind("<Configure>", lambda _e: canvas.configure(scrollregion=canvas.bbox("all")))
         self._partial_canvas = canvas
+        canvas._scroll_target = canvas
 
         self.refresh_partial()
 
@@ -326,6 +327,7 @@ class ToolsView(tk.Frame):
         text.pack(side="left", fill="both", expand=True, padx=(16, 0), pady=(0, 14))
         sb.pack(side="left", fill="y", pady=(0, 14))
         self.check_text = text
+        text._scroll_target = text
 
     def select_check_tab(self):
         """切到「自检与验证」标签页。"""
