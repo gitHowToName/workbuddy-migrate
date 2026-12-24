@@ -83,13 +83,16 @@ class ToolsView(tk.Frame):
         self.tab_partial = tk.Frame(self.notebook, bg=Palette.CANVAS)
         self.tab_archive = tk.Frame(self.notebook, bg=Palette.CANVAS)
         self.tab_restore = tk.Frame(self.notebook, bg=Palette.CANVAS)
+        self.tab_junction = tk.Frame(self.notebook, bg=Palette.CANVAS)
         self.tab_check = tk.Frame(self.notebook, bg=Palette.CANVAS)
         for tab, title in ((self.tab_partial, "部分迁移"), (self.tab_archive, "归档备份"),
-                           (self.tab_restore, "搬回默认"), (self.tab_check, "自检与验证")):
+                           (self.tab_restore, "搬回默认"), (self.tab_junction, "Junction 兜底"),
+                           (self.tab_check, "自检与验证")):
             self.notebook.add(tab, text=title)
         self._build_partial()
         self._build_archive()
         self._build_restore()
+        self._build_junction()
         self._build_check()
 
     def _build_partial(self):
@@ -281,6 +284,28 @@ class ToolsView(tk.Frame):
         tk.Button(card, text="搬回默认位置", command=self.callbacks["restore"],
                   bg=Palette.WARNING, fg=Palette.SURFACE, relief="flat",
                   cursor="hand2", font=Fonts.BUTTON, padx=14, pady=7).pack(anchor="w", padx=16, pady=(4, 14))
+
+    def _build_junction(self):
+        self._head(self.tab_junction, "补齐 Junction 兜底",
+                   "让不读环境变量的组件通过旧路径透明写入新盘")
+        card = self._card(self.tab_junction)
+        tk.Label(card,
+                 text="适用情形\n\n"
+                      "环境变量模式迁移后，若旧路径 %USERPROFILE%\\.workbuddy 又出现\n"
+                      "logs、local-models、browser-runtime 等目录并持续写入，说明部分组件\n"
+                      "硬编码使用默认路径，完全不读 WORKBUDDY_CONFIG_DIR。此时不要直接清理\n"
+                      "旧目录，否则会丢失这些新数据且旧目录很快又被重建。\n\n"
+                      "执行流程\n\n"
+                      "1. 检查 WorkBuddy 已退出、当前生效目录关键项齐全；\n"
+                      "2. 把旧路径中新增内容合并回当前生效目录（不回退较新目标文件）；\n"
+                      "3. 逐文件校验合并结果；\n"
+                      "4. 旧路径改名 .bak-junction-* 保留，并建立指向新目录的 Junction；\n"
+                      "5. 任一步骤失败自动还原目录名，环境变量保持不变。",
+                 bg=Palette.SURFACE, fg=Palette.INK, font=Fonts.BODY,
+                 wraplength=720, justify="left", padx=16, pady=14).pack(anchor="w")
+        tk.Button(card, text="补齐 Junction 兜底", command=self.callbacks["junction"],
+                  bg=Palette.ACCENT, fg=Palette.SURFACE, relief="flat",
+                  cursor="hand2", font=Fonts.BUTTON, padx=14, pady=7).pack(anchor="w", padx=16, pady=(0, 14))
 
     def _build_check(self):
         self._head(self.tab_check, "自检与验证",
