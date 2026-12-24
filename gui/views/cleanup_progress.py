@@ -40,8 +40,10 @@ class CleanupProgressView(tk.Frame):
         tk.Label(top, textvariable=self.phase_var, bg=Palette.SURFACE, fg=Palette.INK,
                  font=Fonts.H2).pack(side="left")
         self.pct_var = tk.StringVar(value="0%")
-        tk.Label(top, textvariable=self.pct_var, bg=Palette.SURFACE, fg=Palette.DANGER,
-                 font=("Microsoft YaHei UI", 16, "bold")).pack(side="right")
+        self.pct_label = tk.Label(top, textvariable=self.pct_var, bg=Palette.SURFACE,
+                                  fg=Palette.DANGER,
+                                  font=("Microsoft YaHei UI", 16, "bold"))
+        self.pct_label.pack(side="right")
 
         self.progress = ttk.Progressbar(
             card, style="Cleanup.Horizontal.TProgressbar", mode="determinate", maximum=100)
@@ -85,6 +87,11 @@ class CleanupProgressView(tk.Frame):
     def reset(self, mode="recycle"):
         """重置为待命状态；mode 为 'recycle' 或 'permanent'。"""
         self.mode = mode
+        permanent = mode == "permanent"
+        self.pct_label.configure(fg=Palette.DANGER if permanent else Palette.ACCENT)
+        self.progress.configure(
+            style="Cleanup.Horizontal.TProgressbar" if permanent
+            else "CleanupRecycle.Horizontal.TProgressbar")
         self.phase_var.set("待命 · 尚未开始清理")
         self.pct_var.set("0%")
         self.progress["value"] = 0
@@ -93,7 +100,8 @@ class CleanupProgressView(tk.Frame):
             var.set("—")
         self.current_var.set("—")
         self.note_var.set(
-            "点击底部「清理旧目录」后会自动切换到此页；永久清除可立即释放系统盘空间。")
+            "点击底部「清理旧目录」后会自动切换到此页；无论移入回收站还是永久清除，"
+            "此处都会实时显示文件进度、释放空间与锁定文件情况。")
 
     def set_phase(self, text):
         self.phase_var.set(text)
