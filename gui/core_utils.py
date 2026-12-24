@@ -14,7 +14,7 @@ NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 class EnvHelper:
-    """用户级环境变量读取。"""
+    """用户级环境变量读取，遵循应用启动时的优先级链。"""
 
     @staticmethod
     def get(name):
@@ -28,7 +28,16 @@ class EnvHelper:
 
     @staticmethod
     def config_dir():
-        return EnvHelper.get("WORKBUDDY_CONFIG_DIR")
+        """按 WORKBUDDY_CONFIG_DIR -> CODEBUDDY_CONFIG_DIR 的优先级返回有效目录。"""
+        return EnvHelper.get("WORKBUDDY_CONFIG_DIR") or EnvHelper.get("CODEBUDDY_CONFIG_DIR")
+
+    @staticmethod
+    def config_vars():
+        """返回两个配置变量的原始值，用于冲突检查。"""
+        return {
+            "WORKBUDDY_CONFIG_DIR": EnvHelper.get("WORKBUDDY_CONFIG_DIR"),
+            "CODEBUDDY_CONFIG_DIR": EnvHelper.get("CODEBUDDY_CONFIG_DIR"),
+        }
 
 
 class ProcessGuard:
@@ -160,8 +169,8 @@ class PathHelper:
         return "D:\\WorkBuddyData\\.workbuddy"
 
     @staticmethod
-    def preflight(source, target):
-        """返回 [(是否通过, 说明), ...] 与阻断数量。"""
+    def preflight(source, target, required_gb=0.0):
+        """返回 (阻断数量, [(是否通过, 说明), ...])。"""
         checks = []
         procs = ProcessGuard.list_workbuddy()
         checks.append((not procs, "WorkBuddy 进程已退出" if not procs else "仍有进程：" + ", ".join(procs)))
@@ -169,18 +178,33 @@ class PathHelper:
         src_ok = os.path.isdir(source) and not PathHelper.is_reparse_point(source)
         checks.append((src_ok, "源目录存在且为实体目录" if src_ok else "源目录不存在或已是链接/联接"))
 
-        same = os.path.normcase(os.path.normpath(target)) == os.path.normcase(os.path.normpath(source))
-        inside = os.path.normcase(os.path.normpath(target)).startswith(
-            os.path.normcase(os.path.normpath(source)) + os.sep)
-        path_ok = bool(target) and not same and not inside and bool(os.path.splitdrive(target)[0])
-        checks.append((path_ok, "目标路径有效且不包含源目录" if path_ok else "目标路径为空、与源相同或位于源内部"))
+        src_norm = os.path.normcase(os.path.normpath(source or ""))
+        tgt_norm = os.path.normcase(os.path.normpath(target or ""))
+        same = tgt_norm == src_norm
+        inside = tgt_norm.startswith(src_norm + os.sep) or src_norm.startswith(tgt_norm + os.sep)
+        is_unc = (target or "").startswith("\\\\")
+        path_ok = bool(target) and not same and not inside and bool(os.path.splitdrive(target)[0]) and not is_unc
+        checks.append((path_ok, "目标路径有效且不包含源目录"
+                       if path_ok else "目标路径为空、与源互含或为不支持的 UNC 路径"))
+
+        not_file = not os.path.isfile(target)
+        checks.append((not_file, "目标不是同名文件" if not_file else "目标路径已存在同名文件，请更换目标"))
 
         disk = DiskHelper.info(target)
-        space_ok = disk is not None and disk["free_gb"] >= 2
-        checks.append((space_ok, "目标盘可用 %.1f GB" % disk["free_gb"] if space_ok else "目标盘不可用或空间不足 2 GB"))
+        need_gb = max(2.0, required_gb + 0.064)
+        space_ok = disk is not None and disk["free_gb"] >= need_gb
+        checks.append((space_ok,
+                       "目标盘可用 %.1f GB（需 ≥ %.1f GB）" % (disk["free_gb"], need_gb)
+                       if space_ok else "目标盘不可用或空间不足 %.1f GB" % need_gb))
 
-        env_now = EnvHelper.config_dir()
-        checks.append((True, "当前 WORKBUDDY_CONFIG_DIR = " + (env_now or "<未设置>")))
+        env_vars = EnvHelper.config_vars()
+        conflicts = []
+        for name, value in env_vars.items():
+            if value and os.path.normcase(os.path.normpath(value)) not in (src_norm, tgt_norm):
+                conflicts.append("%s=%s" % (name, value))
+        checks.append((not conflicts,
+                       "环境变量无第三方冲突"
+                       if not conflicts else "环境变量指向第三方目录：" + ", ".join(conflicts)))
         return sum(1 for ok, _ in checks if not ok), checks
 
 
