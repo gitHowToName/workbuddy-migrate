@@ -275,7 +275,7 @@ if (-not $srcExists) {
         $recentTop = @($topEntries | Where-Object { $_.LastWriteTime -ge $cutoff })
         $recent = @()
         if ($recentTop.Count -gt 0) {
-            $recent = @(
+            $candidates = @(
                 foreach ($entry in $recentTop) {
                     if ($entry.PSIsContainer) {
                         Get-ChildItem -LiteralPath $entry.FullName -Recurse -Force -File -ErrorAction SilentlyContinue |
@@ -283,8 +283,9 @@ if (-not $srcExists) {
                     } else {
                         $entry
                     }
-                } | Sort-Object LastWriteTime -Descending | Select-Object -First 5
+                }
             )
+            $recent = @($candidates | Sort-Object LastWriteTime -Descending | Select-Object -First 5)
         }
         if ($recent.Count -gt 0) {
             Report 'ERROR' "Source is a REAL directory with $($recent.Count)+ file(s) written within the last 7 days: $Src"
