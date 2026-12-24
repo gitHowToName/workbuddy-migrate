@@ -55,6 +55,7 @@ class PreviewView(tk.Frame):
         self.summary.pack(fill="x", padx=10, pady=(10, 6))
 
         self.tree = ttk.Treeview(card, columns=self.COLUMNS, show="headings", height=8)
+        self.tree._scroll_target = self.tree
         headings = (
             ("name", "源目录（相对）", 180), ("desc", "内容", 150),
             ("size", "体积", 84), ("files", "文件数", 76),
