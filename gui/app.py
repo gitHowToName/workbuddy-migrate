@@ -26,7 +26,7 @@ from views.cleanup_progress import CleanupProgressView
 from views.console import ConsoleView
 from views.guide import GuideView
 from views.preview import PreviewView
-from views.setup import SetupView
+from views.setup import OPTION_ITEMS, SetupView
 from views.tools import ToolsView
 
 VERSION = "5.0"
@@ -193,19 +193,20 @@ class WorkBuddyMoverApp:
                 if isinstance(widget, tk.Button):
                     widget.configure(state="normal" if not busy else "disabled")
 
-    def _preflight(self, with_lock_probe=True, required_gb=0.0):
+    def _preflight(self, with_lock_probe=True, required_gb=0.0, require_rename=None):
         """运行完整预检，返回阻断数量。"""
         blocking, checks = PathHelper.preflight(self._source(), self._target(), required_gb)
         for ok, text in checks:
             self._log(("[OK] " if ok else "[BLOCK] ") + text)
         if with_lock_probe and os.path.isdir(self._source()) and not PathHelper.is_reparse_point(self._source()):
             ok, detail = LockProbe.check(self._source())
-            if self.mode_var.get() == "full":
+            need_rename = (self.mode_var.get() == "full" if require_rename is None else require_rename)
+            if need_rename:
                 self._log(("[OK] " if ok else "[BLOCK] ") + "目录占用探测：" + detail)
                 if not ok:
                     blocking += 1
             else:
-                self._log("[OK] 目录占用探测：" + detail + "（环境变量模式不依赖改名）")
+                self._log("[OK] 目录占用探测：" + detail + "（不依赖改名，仅记录）")
         return blocking
 
     def start_preview(self):
@@ -268,26 +269,31 @@ class WorkBuddyMoverApp:
     def start_migration(self):
         if self.busy:
             return
-        env_only = self.mode_var.get() == "env"
+        options = self.views["setup"].options()
+        env_only = (self.mode_var.get() == "env" and not options["junction"])
         mode_name = "环境变量模式" if env_only else "完整模式（含 Junction）"
-        hint = ("源目录：%s\n目标目录：%s\n\n将复制数据并设置环境变量，原目录保持不动。"
-                % (self._source(), self._target())
-                if env_only else
-                "源目录：%s\n目标目录：%s\n\n将复制数据、备份原目录、建立 Junction 并设置环境变量，原始目录不会删除。"
-                % (self._source(), self._target()))
+        enabled = [label for key, label, _desc, _default, _locked in OPTION_ITEMS if options[key]]
+        hint = ("源目录：%s\n目标目录：%s\n\n本次将执行：\n  · %s"
+                % (self._source(), self._target(), "\n  · ".join(enabled)))
+        if not options["env"] and not options["codebuddy_env"] and not options["junction"]:
+            hint += "\n\n注意：未选择环境变量写入，也未建立 Junction，WorkBuddy 不会切换到新目录。"
+        close_hint = ("\n\n将自动关闭 WorkBuddy 主进程（当前对话会中断，未保存内容可能丢失）。"
+                      if options["close_app"] else
+                      "\n\n未勾选自动关闭 WorkBuddy：请先手动退出，否则脚本预检会阻断。")
         if not messagebox.askyesno(
             APP_TITLE,
-            "即将执行" + mode_name + "。\n\n" + hint
-            + "\n\n将自动关闭 WorkBuddy 及其后台进程（当前对话会中断，未保存内容可能丢失）。\n确认继续？",
+            "即将执行" + mode_name + "。\n\n" + hint + close_hint + "\n确认继续？",
         ):
             return
         self.select_view("console")
-        if not self._close_workbuddy():
+        if options["close_app"] and not self._close_workbuddy():
             return
         cached = getattr(self.views["preview"], "result", None)
         required_gb = (cached.total_bytes / (1024 ** 3)
                        if cached and getattr(self, "_preview_source", None) == self._source() else 0.0)
-        blocking = self._preflight(required_gb=required_gb)
+        blocking = self._preflight(with_lock_probe=options["lock_probe"],
+                                   required_gb=required_gb,
+                                   require_rename=not env_only)
         if blocking:
             self._set_status("预检发现 %d 项阻断，已阻止迁移。" % blocking)
             self._set_badge("预检阻断", Palette.DANGER)
@@ -297,7 +303,7 @@ class WorkBuddyMoverApp:
         source, target = self._source(), self._target()
         threading.Thread(
             target=lambda: self._finish(
-                self.runner.migrate(source, target, env_only, self.queue)),
+                self.runner.migrate(source, target, env_only, self.queue, options)),
             daemon=True,
         ).start()
 
