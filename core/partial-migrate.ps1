@@ -112,7 +112,9 @@ function Assert-WorkBuddyStopped {
         Fail "WorkBuddy is still running ($($procs.ProcessName -join ', ')). Close it completely and run again."
     }
 }
-function Test-DirectoryLock([string]$path, [string]$parent, [string]$leaf, [string]$tag) {
+function Test-DirectoryLock([string]$path, [string]$tag) {
+    $parent = Split-Path -Parent $path
+    $leaf = Split-Path -Leaf $path
     $probeName = "$leaf.lockprobe-$tag"
     $probePath = Join-Path $parent $probeName
     try { Rename-Item -LiteralPath $path -NewName $probeName -ErrorAction Stop } catch { return $false }
@@ -131,7 +133,7 @@ function Test-TreeMatch([string]$src, [string]$dst) {
     foreach ($pair in @(@($src, $srcFiles), @($dst, $dstFiles))) {
         $root = (To-LongPath $pair[0]).TrimEnd('\') + '\'
         $stack = New-Object 'System.Collections.Generic.Stack[string]'
-        $stack.Push($root.TrimEnd('\'))
+        $stack.Push($root)
         while ($stack.Count -gt 0) {
             $cur = $stack.Pop()
             try {
@@ -206,8 +208,14 @@ if ($Rollback) {
             Log "ERROR: failed to restore '$($entry.name)': $($_.Exception.Message)"
         }
     }
-    Remove-Item -LiteralPath $StateFile -Force -ErrorAction SilentlyContinue
-    Log "Partial rollback finished: $okCount item(s) restored. Destination copies are kept."
+    $expectedCount = @($state.items).Count
+    if ($okCount -eq $expectedCount) {
+        Remove-Item -LiteralPath $StateFile -Force -ErrorAction SilentlyContinue
+        Log "Partial rollback finished: $okCount item(s) restored. Destination copies are kept."
+    } else {
+        Log "WARNING: partial rollback restored $okCount/$expectedCount item(s); state record preserved for a later retry."
+        Fail 'Partial rollback did not complete. Resolve the reported conflicts and retry.'
+    }
     exit 0
 }
 
@@ -246,8 +254,9 @@ if ([string]::IsNullOrWhiteSpace($Target)) {
     }
 }
 $Dst = Normalize-DirPath $Target
-if ($Dst -eq $Src -or $Dst.StartsWith(($Src + '\'), [StringComparison]::OrdinalIgnoreCase)) {
-    Fail "Destination must not be the source or inside it: $Dst"
+if ($Dst -eq $Src -or $Dst.StartsWith(($Src + '\'), [StringComparison]::OrdinalIgnoreCase) -or
+    $Src.StartsWith(($Dst + '\'), [StringComparison]::OrdinalIgnoreCase)) {
+    Fail "Destination must not be, contain, or be inside the source directory: $Dst"
 }
 if ($Dst.StartsWith('\\')) { Fail 'UNC destinations are not supported.' }
 
@@ -289,7 +298,11 @@ if (-not $Confirm) {
 }
 
 $drive = (Split-Path -Qualifier $Dst).TrimEnd(':')
-$freeBytes = [long](Get-PSDrive -Name $drive).Free
+$psDrive = Get-PSDrive -Name $drive -ErrorAction SilentlyContinue
+if (-not $psDrive -or $psDrive.Provider.Name -ne 'FileSystem') {
+    Fail "Target drive ${drive}: is not an available local FileSystem drive."
+}
+$freeBytes = [long]$psDrive.Free
 $estimated = [long]0
 foreach ($name in $chosen) {
     $bytes = (Get-ChildItem -LiteralPath (Join-Path $Src $name) -Recurse -Force -File -ErrorAction SilentlyContinue |
@@ -308,7 +321,9 @@ for ($i = 0; $i -lt $total; $i++) {
     $name = $chosen[$i]
     $srcDir = Join-Path $Src $name
     $dstDir = Join-Path $Dst $name
-    $bakDir = Join-Path $srcParent "$name.bak-$Stamp"
+    # Keep the renamed backup in the same parent as $srcDir so Rename-Item and
+    # partial rollback both stay inside one directory (no cross-folder rename).
+    $bakDir = Join-Path (Split-Path -Parent $srcDir) "$name.bak-$Stamp"
     Emit-Progress 'migrate' $i $total $name
     try {
         $cur = Get-Item -LiteralPath $srcDir -Force
@@ -316,7 +331,7 @@ for ($i = 0; $i -lt $total; $i++) {
             Log "SKIP '$name': already a junction (already migrated or managed elsewhere)."
             continue
         }
-        if (-not (Test-DirectoryLock $srcDir $srcParent $name $Stamp)) {
+        if (-not (Test-DirectoryLock $srcDir $Stamp)) {
             throw 'directory is locked by another process'
         }
         New-Item -ItemType Directory -Path $dstDir -Force | Out-Null
