@@ -1,31 +1,23 @@
 <#
 .SYNOPSIS
-    Move the OLD profile WorkBuddy data folder to the Recycle Bin,
-    only after confirming the migration is active and healthy.
+    Move the OLD profile WorkBuddy data folder to the Recycle Bin, or permanently
+    delete it, only after confirming the migration is active and healthy.
 
 .DESCRIPTION
     SAFETY GUARDRAILS (all must pass before anything is touched):
-      - WorkBuddy must be COMPLETELY closed.
-      - HKCU\Environment\WORKBUDDY_CONFIG_DIR must equal the new target directory.
+      - WorkBuddy core must be COMPLETELY closed.
+      - Active config env var (WORKBUDDY_CONFIG_DIR -> CODEBUDDY_CONFIG_DIR)
+        must equal the new target directory.
       - All 11 critical items must exist in the new target directory.
-      - The old "$env:USERPROFILE\.workbuddy" must be a REAL directory (not a junction).
+      - The old folder must be a REAL directory (not a junction).
       - Defaults to SCAN only. -Confirm plus typing YES is required to act.
-      - By default moves to Recycle Bin (recoverable); -Permanent permanently deletes.
+      - Both Recycle Bin and Permanent modes emit live PROGRESS| lines.
 
-.PARAMETER Target
-    New destination directory. Defaults to WORKBUDDY_CONFIG_DIR from the user
-    environment (which is set by migrate.ps1).
-
-.PARAMETER Permanent
-    Permanently delete the old folder instead of moving it to the Recycle Bin.
-    Irreversible; requires an explicit YES confirmation.
-
-    Progress lines starting with "PROGRESS|" are emitted during cleanup so a
-    graphical front end can render a live progress bar. Format:
-    PROGRESS|phase=<phase>|deleted=<count>|total=<count>|freed=<bytes>|skipped=<count>|name=<file>
+    Progress format:
+      PROGRESS|phase=<phase>|deleted=<count>|total=<count>|freed=<bytes>|skipped=<count>|name=<file>
 
 .NOTES
-    Version: 1.3 (live progress reporting)
+    Version: 1.4 (live progress for both modes, env priority chain)
 #>
 
 param(
@@ -39,13 +31,6 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-$OldC = if ([string]::IsNullOrWhiteSpace($Source)) { Join-Path $env:USERPROFILE '.workbuddy' } else { $Source.TrimEnd('\') }
-$CurrentEnv = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
-if ([string]::IsNullOrWhiteSpace($Target)) {
-    $Target = $CurrentEnv
-}
-$NewF = $Target.TrimEnd('\')
-
 function Log([string]$msg) { Write-Host "[cleanup-c] $msg" }
 function Fail([string]$msg) {
     Write-Host "[cleanup-c][ERROR] $msg" -ForegroundColor Red
@@ -55,6 +40,21 @@ function Emit-Progress([string]$Phase, [long]$Deleted, [long]$Total, [long]$Free
     $safeName = ($Name -replace '[|]', '_')
     Write-Output ("PROGRESS|phase={0}|deleted={1}|total={2}|freed={3}|skipped={4}|name={5}" -f $Phase, $Deleted, $Total, $Freed, $Skipped, $safeName)
 }
+function Get-ActiveConfigDir {
+    $v1 = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
+    if (-not [string]::IsNullOrWhiteSpace($v1)) { return $v1 }
+    return [Environment]::GetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', 'User')
+}
+function Normalize-DirPath([string]$path) {
+    $raw = $path.Trim().Trim('"')
+    $full = [System.IO.Path]::GetFullPath($raw)
+    if ($full -match '^[A-Za-z]:$') { $full += '\' }
+    return $full.TrimEnd('\') -replace '^([A-Za-z]:)$', '$1\'
+}
+
+$OldC = Normalize-DirPath $(if ([string]::IsNullOrWhiteSpace($Source)) { Join-Path $env:USERPROFILE '.workbuddy' } else { $Source })
+$envVal = Get-ActiveConfigDir
+$NewF = if ([string]::IsNullOrWhiteSpace($Target)) { $envVal } else { Normalize-DirPath $Target }
 
 Log '========== Safety guardrails =========='
 
@@ -73,15 +73,14 @@ if ($helpers.Count -gt 0) {
 }
 Log 'No WorkBuddy core process detected. OK.'
 
-# 2) User env var must point to the new target
+# 2) Active user env var must point to the new target
 if ([string]::IsNullOrWhiteSpace($NewF)) {
-    Fail 'No target specified and WORKBUDDY_CONFIG_DIR is not set. Pass -Target <path>.'
+    Fail 'No target specified and neither WORKBUDDY_CONFIG_DIR nor CODEBUDDY_CONFIG_DIR is set. Pass -Target <path>.'
 }
-$envVal = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
-if ($envVal -ne $NewF) {
-    Fail "WORKBUDDY_CONFIG_DIR is '$envVal', expected '$NewF'. Refusing to delete the old profile folder."
+if ([System.IO.Path]::GetFullPath($envVal) -ne [System.IO.Path]::GetFullPath($NewF)) {
+    Fail "Active config env var is '$envVal', expected '$NewF'. Refusing to delete the old profile folder."
 }
-Log "WORKBUDDY_CONFIG_DIR confirmed: $envVal"
+Log "Active config env var confirmed: $envVal"
 
 # 3) New destination must be healthy
 $critical = @('settings.json', 'workbuddy.db', 'auth', 'skills', 'plugins',
@@ -108,7 +107,7 @@ if ($item.LinkType) {
 }
 Log "Old profile folder: $OldC"
 
-# 5) Show top-level entry count (avoid slow full recursive crawl)
+# 5) Show top-level entry count (avoid slow full recursive crawl in scan mode)
 $topCount = @(Get-ChildItem -LiteralPath $OldC -Force -ErrorAction SilentlyContinue).Count
 Log "Old source folder top-level entries: $topCount"
 
@@ -123,7 +122,7 @@ if ($Permanent) {
     Write-Host "The following folder will be permanently deleted, NOT moved to Recycle Bin: $OldC" -ForegroundColor Red
 } else {
     Write-Host 'WARNING: The folder listed above will be moved to the Recycle Bin.' -ForegroundColor Yellow
-    Write-Host 'It is recoverable from the Recycle Bin, but C: space is only freed after you empty it.' -ForegroundColor Yellow
+    Write-Host 'It is recoverable, but C: space is only freed after you empty the Recycle Bin.' -ForegroundColor Yellow
 }
 $answer = Read-Host 'Type YES (uppercase) to continue'
 if ($answer -ne 'YES') {
@@ -131,17 +130,23 @@ if ($answer -ne 'YES') {
     exit 0
 }
 
-if ($Permanent) {
-    # Guardrail above verified $OldC is a real directory, not a junction.
-    # Delete file by file with short retries: a single locked file must not abort the whole cleanup.
-    $deletedCount = 0
-    $freedBytes = 0
-    $skipped = New-Object 'System.Collections.Generic.List[string]'
-    $allFiles = @(Get-ChildItem -LiteralPath $OldC -Recurse -Force -File -ErrorAction SilentlyContinue)
-    $totalFiles = $allFiles.Count
-    Emit-Progress 'delete' 0 $totalFiles 0 0 ''
-    $lastEmit = [DateTime]::UtcNow
+$deletedCount = 0
+$freedBytes = [long]0
+$skipped = New-Object 'System.Collections.Generic.List[string]'
+$allFiles = @(Get-ChildItem -LiteralPath $OldC -Recurse -Force -File -ErrorAction SilentlyContinue)
+$totalFiles = $allFiles.Count
+$lastEmit = [DateTime]::UtcNow
 
+function Emit-Throttled([string]$Phase, [string]$Name) {
+    $now = [DateTime]::UtcNow
+    if (($deletedCount % 100 -eq 0) -or ($skipped.Count -gt 0) -or (($now - $lastEmit).TotalMilliseconds -ge 250)) {
+        Emit-Progress $Phase ($deletedCount + $skipped.Count) $totalFiles $freedBytes $skipped.Count $Name
+        $script:lastEmit = $now
+    }
+}
+
+if ($Permanent) {
+    Emit-Progress 'delete' 0 $totalFiles 0 0 ''
     foreach ($file in $allFiles) {
         $done = $false
         for ($attempt = 0; $attempt -lt 4; $attempt++) {
@@ -157,18 +162,10 @@ if ($Permanent) {
                 Start-Sleep -Milliseconds 250
             }
         }
-        if (-not $done) {
-            $skipped.Add($file.FullName)
-        }
-        # Throttle progress lines: at most ~4 per second plus every 100 files
-        $now = [DateTime]::UtcNow
-        if (($deletedCount % 100 -eq 0) -or ($skipped.Count -gt 0) -or (($now - $lastEmit).TotalMilliseconds -ge 250)) {
-            Emit-Progress 'delete' ($deletedCount + $skipped.Count) $totalFiles $freedBytes $skipped.Count $file.Name
-            $lastEmit = $now
-        }
+        if (-not $done) { $skipped.Add($file.FullName) }
+        Emit-Throttled 'delete' $file.Name
     }
     Emit-Progress 'dirs' $totalFiles $totalFiles $freedBytes $skipped.Count ''
-    # Remove empty directories from deepest to shallowest
     $allDirs = @(Get-ChildItem -LiteralPath $OldC -Recurse -Force -Directory -ErrorAction SilentlyContinue |
                  Sort-Object { $_.FullName.Length } -Descending)
     foreach ($dir in $allDirs) {
@@ -176,30 +173,95 @@ if ($Permanent) {
     }
     try { [System.IO.Directory]::Delete($OldC, $false) } catch {}
     Emit-Progress 'done' $totalFiles $totalFiles $freedBytes $skipped.Count ''
+} else {
+    # Recycle Bin mode: move top-level entries as a whole first (fast, few bin items),
+    # falling back to per-file recycle on a locked directory so progress stays live.
+    Add-Type -AssemblyName Microsoft.VisualBasic
+    Emit-Progress 'recycle' 0 $totalFiles 0 0 ''
+    $topEntries = @(Get-ChildItem -LiteralPath $OldC -Force -ErrorAction SilentlyContinue)
 
-    Log ("Deleted {0} files ({1:N2} GB)." -f $deletedCount, ($freedBytes / 1GB))
-    if ($skipped.Count -gt 0) {
-        Log "Skipped $($skipped.Count) locked file(s); reboot and run cleanup again to remove leftovers:"
-        $skipped | Select-Object -First 20 | ForEach-Object { Log "  SKIPPED: $_" }
-        Write-Host 'WARNING: Some files remained locked. Reboot Windows and run cleanup again.' -ForegroundColor Yellow
-    } else {
+    foreach ($entry in $topEntries) {
+        $entryFiles = @()
+        if ($entry.PSIsContainer) {
+            if ($entry.LinkType) {
+                try { [System.IO.Directory]::Delete($entry.FullName, $false); continue } catch {}
+            }
+            $entryFiles = @(Get-ChildItem -LiteralPath $entry.FullName -Recurse -Force -File -ErrorAction SilentlyContinue)
+        } else {
+            $entryFiles = @($entry)
+        }
+        $entryBytes = ($entryFiles | Measure-Object -Property Length -Sum).Sum
+        if (-not $entryBytes) { $entryBytes = 0 }
+
+        $moved = $false
+        try {
+            if ($entry.PSIsContainer) {
+                [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory(
+                    $entry.FullName,
+                    [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
+                    [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin)
+            } else {
+                [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile(
+                    $entry.FullName,
+                    [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
+                    [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin)
+            }
+            $moved = $true
+        } catch {
+            $moved = $false
+        }
+
+        if ($moved) {
+            $deletedCount += $entryFiles.Count
+            $freedBytes += [long]$entryBytes
+            Emit-Throttled 'recycle' $entry.Name
+        } else {
+            # Fallback: recycle files individually; a single locked file must not abort cleanup
+            foreach ($file in $entryFiles) {
+                $fileDone = $false
+                for ($attempt = 0; $attempt -lt 3; $attempt++) {
+                    try {
+                        if ($file.IsReadOnly) { $file.IsReadOnly = $false }
+                        [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile(
+                            $file.FullName,
+                            [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
+                            [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin)
+                        $deletedCount++
+                        $freedBytes += $file.Length
+                        $fileDone = $true
+                        break
+                    } catch {
+                        Start-Sleep -Milliseconds 200
+                    }
+                }
+                if (-not $fileDone) { $skipped.Add($file.FullName) }
+                Emit-Throttled 'recycle' $file.Name
+            }
+            if ($entry.PSIsContainer -and -not $entry.LinkType) {
+                $dirs = @(Get-ChildItem -LiteralPath $entry.FullName -Recurse -Force -Directory -ErrorAction SilentlyContinue |
+                          Sort-Object { $_.FullName.Length } -Descending)
+                foreach ($dir in $dirs) {
+                    try { [System.IO.Directory]::Delete($dir.FullName, $false) } catch {}
+                }
+                try { [System.IO.Directory]::Delete($entry.FullName, $false) } catch {}
+            }
+        }
+    }
+    try { [System.IO.Directory]::Delete($OldC, $false) } catch {}
+    Emit-Progress 'done' $totalFiles $totalFiles $freedBytes $skipped.Count ''
+}
+
+Log ("Processed {0} files ({1:N2} GB)." -f $deletedCount, ($freedBytes / 1GB))
+if ($skipped.Count -gt 0) {
+    Log "Skipped $($skipped.Count) locked file(s); reboot and run cleanup again to remove leftovers:"
+    $skipped | Select-Object -First 20 | ForEach-Object { Log "  SKIPPED: $_" }
+    Write-Host 'WARNING: Some files remained locked. Reboot Windows and run cleanup again.' -ForegroundColor Yellow
+} else {
+    if ($Permanent) {
         Log "Permanently deleted: $OldC"
         Log 'Done. Space is reclaimed immediately; this action cannot be undone.'
-    }
-} else {
-    Emit-Progress 'recycle' 0 0 0 0 ''
-    Add-Type -AssemblyName Microsoft.VisualBasic
-    try {
-        [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory(
-            $OldC,
-            [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
-            [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin
-        )
+    } else {
         Log "Moved to Recycle Bin: $OldC"
-    } catch {
-        $hr = '0x{0:X8}' -f $_.Exception.HResult
-        Fail "Failed to move '$OldC' to the Recycle Bin (HResult $hr, $($_.Exception.GetType().Name)). Common causes: a file is still locked, or the Recycle Bin quota is insufficient. Note: moving to Recycle Bin does NOT free system-drive space; if space is tight, use -Confirm -Permanent to reclaim space immediately. Original message: $($_.Exception.Message)"
+        Log 'Done. Empty the Recycle Bin to fully reclaim C: space.'
     }
-    Emit-Progress 'done' 0 0 0 0 ''
-    Log 'Done. Empty the Recycle Bin to fully reclaim C: space.'
 }
