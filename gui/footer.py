@@ -25,7 +25,7 @@ class FooterView(tk.Frame):
         self.phase_var = tk.StringVar(value="待命 · 可先执行预演扫描")
         tk.Label(top, textvariable=self.phase_var, bg=Palette.SURFACE, fg=Palette.INK,
                  font=Fonts.BODY).pack(side="left")
-        tk.Label(top, text="执行时将自动关闭 WorkBuddy 主进程（辅助进程不阻断）",
+        tk.Label(top, text="执行项目可在「01 路径与模式」按需勾选",
                  bg=Palette.SURFACE, fg=Palette.MUTED, font=Fonts.SMALL).pack(side="right")
         self.progress = ttk.Progressbar(inner, style="Accent.Horizontal.TProgressbar",
                                         mode="determinate", maximum=100)
