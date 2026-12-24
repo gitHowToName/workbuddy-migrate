@@ -62,4 +62,7 @@ def configure_styles():
     style.configure("Cleanup.Horizontal.TProgressbar",
                     troughcolor=Palette.TRACK, background=Palette.DANGER,
                     borderwidth=0, thickness=14)
+    style.configure("CleanupRecycle.Horizontal.TProgressbar",
+                    troughcolor=Palette.TRACK, background=Palette.ACCENT,
+                    borderwidth=0, thickness=14)
     return style
