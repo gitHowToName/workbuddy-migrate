@@ -68,7 +68,9 @@ workbuddy-migrate/
 
 双击根目录的 `RUN-GUI.cmd` 启动（启动器自动查找 Python 解释器）。界面采用「深色侧边导航 + 浅色工作区」的六个功能视图布局：
 
-1. **01 路径与模式**：配置源目录与目标目录（两者均可手动输入或点击「浏览…」选择，源目录默认 `%USERPROFILE%\.workbuddy`），并以卡片形式选择环境变量模式或完整模式；侧边栏同步显示系统盘与目标盘容量状态。
+1. **01 路径与模式**：配置源目录与目标目录（两者均可手动输入或点击「浏览…」选择，源目录默认 `%USERPROFILE%\.workbuddy`），以卡片形式选择环境变量模式或完整模式，并在「执行项目」清单中按需勾选本次要执行的改动；侧边栏同步显示系统盘与目标盘容量状态。
+
+   「执行项目」默认勾选：复制数据（必选且锁定）、写入 `WORKBUDDY_CONFIG_DIR`（注册表）、写入 `CODEBUDDY_CONFIG_DIR`（注册表兼容项）、严格逐文件校验、复制前目录占用探测、广播环境变量变更通知、自动关闭 WorkBuddy 主进程；默认不勾选：建立 Junction 兜底（选择完整模式时自动勾选并锁定，也可事后通过「06 工具箱 → Junction 兜底」补齐）。所有勾选均真实映射到 `migrate.ps1` 的对应开关或界面行为，确认框会逐项列出本次将执行的操作。
 2. **02 预演与预测**：按 `F5` 或点击「执行预演扫描」，使用 `os.scandir` 迭代统计各顶层目录的体积、文件数与占比，并给出预计写入量、迁移后目标盘预计剩余空间；支持将清单导出为 CSV。读取失败的条目会被逐条记录并阻断迁移，不会静默漏扫。
 3. **03 执行与日志**：深色分级日志面板，实时显示预检结果、后台脚本输出与阶段进度；日志有行数上限，避免长时间任务导致内存无限增长。
 4. **04 使用说明**：操作流程、模式区别、工具箱与安全机制说明。
@@ -93,7 +95,7 @@ workbuddy-migrate/
 自动关闭 WorkBuddy  ->  源快照与预检  ->  robocopy /XO 复制/增量同步  ->  严格逐文件校验  ->  设置环境变量指向新目录
 ```
 
-差异仅在于原路径 `%USERPROFILE%\.workbuddy` 的处理方式：
+差异仅在于原路径 `%USERPROFILE%\.workbuddy` 的处理方式。此外，无论选择哪种模式，都可在「01 路径与模式 → 执行项目」中细粒度开关环境变量写入、严格校验、占用探测、变更广播与自动关闭进程等步骤：
 
 | 对比项 | 环境变量模式（`-EnvOnly`，推荐） | 完整模式（含 Junction） |
 |---|---|---|
@@ -133,7 +135,17 @@ workbuddy-migrate/
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\migrate.ps1" -Source "D:\CustomData\.workbuddy" -Target "E:\WorkBuddyData\.workbuddy" -EnvOnly
 ```
 
-启动器已透传 `%*`，可直接附加参数。其他命令行脚本示例：
+细粒度开关（与图形界面「执行项目」一一对应）：
+
+```powershell
+# 只复制数据，不改动注册表环境变量，也不广播变更
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\migrate.ps1" -SkipEnv -SkipCodeBuddyEnv -SkipBroadcast
+
+# 跳过占用探测与严格逐文件校验（不推荐关闭严格校验）
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\migrate.ps1" -SkipLockProbe -FastVerify
+```
+
+可选参数包括 `-SkipEnv`、`-SkipCodeBuddyEnv`、`-SkipBroadcast`、`-SkipLockProbe`、`-FastVerify` 与 `-EnvOnly`；启动器已透传 `%*`，可直接附加参数。其他命令行脚本示例：
 
 ```powershell
 # 列出顶层目录分级，不改动任何数据
@@ -257,6 +269,7 @@ A：双击 `scripts\RUN-ROLLBACK.cmd`，或在图形界面点击「一键回滚�
 | 内置沙箱自检与链接验证 | 支持（10 组 / 93 项断言，不触碰真实数据） |
 | 旧目录清理双模式与独立实时进度 | 支持（回收站 / 永久清除均有 `PROGRESS|` 进度与二次确认） |
 | 活跃旧目录检测与 Junction 兜底补齐 | 支持（近 7 天写入护栏、一键合并新增内容并建立 Junction） |
+| 可选执行项 | 支持（注册表环境变量、Junction、严格校验、占用探测、变更广播均可独立开关） |
 
 已知限制：
 
