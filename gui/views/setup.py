@@ -39,6 +39,7 @@ class SetupView(tk.Frame):
         self._canvas.pack(side="left", fill="both", expand=True)
         sb.pack(side="right", fill="y")
         win = self._canvas.create_window((0, 0), window=self._body, anchor="nw")
+        self._canvas._scroll_target = self._canvas
         self._body.bind("<Configure>", lambda _e: self._canvas.configure(scrollregion=self._canvas.bbox("all")))
         self._canvas.bind("<Configure>", lambda e: self._canvas.itemconfigure(win, width=e.width))
 
