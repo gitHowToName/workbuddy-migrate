@@ -25,7 +25,7 @@ class FooterView(tk.Frame):
         self.phase_var = tk.StringVar(value="待命 · 可先执行预演扫描")
         tk.Label(top, textvariable=self.phase_var, bg=Palette.SURFACE, fg=Palette.INK,
                  font=Fonts.BODY).pack(side="left")
-        tk.Label(top, text="执行时将自动关闭 WorkBuddy 并等待进程退出",
+        tk.Label(top, text="执行时将自动关闭 WorkBuddy 主进程（辅助进程不阻断）",
                  bg=Palette.SURFACE, fg=Palette.MUTED, font=Fonts.SMALL).pack(side="right")
         self.progress = ttk.Progressbar(inner, style="Accent.Horizontal.TProgressbar",
                                         mode="determinate", maximum=100)
@@ -42,14 +42,14 @@ class FooterView(tk.Frame):
             ("一键回滚", Palette.WARNING, "rollback"),
             ("清理旧目录", Palette.DANGER, "cleanup"),
         )
+        self.buttons = {}
         for label, color, key in actions:
             btn = tk.Button(row, text=label, command=self.callbacks[key], bg=color,
                             fg=Palette.SURFACE, activebackground=color,
                             activeforeground=Palette.SURFACE, relief="flat", cursor="hand2",
                             font=Fonts.BUTTON, padx=10, pady=5)
             btn.pack(side="right", padx=(5, 0))
-            if key == "start":
-                self.start_btn = btn
+            self.buttons[key] = (btn, color)
 
         self.status_var = tk.StringVar(value="就绪")
         tk.Label(self, textvariable=self.status_var, bg="#E2E8F0", fg=Palette.MUTED,
@@ -64,4 +64,11 @@ class FooterView(tk.Frame):
         self.status_var.set(text)
 
     def set_busy(self, busy):
-        self.start_btn.configure(state="disabled" if busy else "normal")
+        """运行中禁用全部操作按钮并转为灰态，避免点击无响应造成困惑。"""
+        for btn, color in self.buttons.values():
+            btn.configure(
+                state="disabled" if busy else "normal",
+                bg="#CBD5E1" if busy else color,
+                fg="#64748B" if busy else Palette.SURFACE,
+                cursor="arrow" if busy else "hand2",
+            )
