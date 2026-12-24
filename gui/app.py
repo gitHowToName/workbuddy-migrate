@@ -115,6 +115,7 @@ class WorkBuddyMoverApp:
                 "partial_rollback": self.start_partial_rollback,
                 "archive": self.start_archive,
                 "restore": self.start_restore_default,
+                "junction": self.start_enable_junction,
                 "verify": self.start_verify_links,
                 "selftest": self.start_selftest,
             }),
@@ -429,6 +430,23 @@ class WorkBuddyMoverApp:
                                     "采用同盘中转 + 原子改名，失败自动退回原状；新盘副本保留不删。\n"
                                     "将自动关闭 WorkBuddy（当前对话会中断）。确认继续？")
 
+    def start_enable_junction(self):
+        """把旧路径实体目录合并回新目录后换成 Junction，兜底不读环境变量的组件。"""
+        active = EnvHelper.config_dir()
+        if not active:
+            messagebox.showerror(APP_TITLE, "尚未检测到生效的 WORKBUDDY_CONFIG_DIR / CODEBUDDY_CONFIG_DIR，"
+                                            "请先完成迁移再补齐 Junction。")
+            return
+        self._run_tool(
+            "正在补齐 Junction 兜底……",
+            lambda q: self.runner.enable_junction(self._source(), active, q),
+            confirm_text="将把旧路径 %s 中新增的内容合并到当前生效目录\n  %s\n"
+                         "然后把旧路径改为指向新目录的 NTFS Junction（原目录改名 .bak-junction-* 保留）。\n"
+                         "这样不读环境变量的组件会自动写入新盘。\n"
+                         "将自动关闭 WorkBuddy（当前对话会中断）。确认继续？"
+                         % (self._source(), active),
+        )
+
     def start_verify_links(self):
         """结果留在工具箱「自检与验证」面板，同时写入执行日志。"""
         def worker(msg_queue):
@@ -472,9 +490,13 @@ class WorkBuddyMoverApp:
         def worker():
             try:
                 rc, out, err = self.runner.scan_cleanup(source)
-                for line in (out + "\n" + err).splitlines():
+                lines = (out + "\n" + err).splitlines()
+                for line in lines:
                     self.queue.put(("log", line))
-                if rc != 0:
+                if any("[ACTIVE_LEGACY]" in line for line in lines):
+                    self.queue.put(("active_legacy", None))
+                    self.queue.put(("done", 1))
+                elif rc != 0:
                     self.queue.put(("done", rc))
                 else:
                     self.queue.put(("confirm_cleanup", None))
@@ -601,6 +623,17 @@ class WorkBuddyMoverApp:
                             self._set_phase(*phase)
                 elif kind == "scan_done":
                     self._render_preview(value)
+                elif kind == "active_legacy":
+                    self._set_badge("需补齐 Junction", Palette.DANGER)
+                    self._set_status("旧目录仍有组件写入，已阻断清理。")
+                    messagebox.showwarning(
+                        APP_TITLE,
+                        "检测到旧目录在迁移后仍有新文件写入（日志、本地模型或浏览器运行时等）。\n"
+                        "这说明部分 WorkBuddy 组件不读环境变量，硬编码使用默认路径。\n\n"
+                        "此时直接清理旧目录会导致数据分裂，且很快又被重新写入。\n"
+                        "请先退出 WorkBuddy，再运行 scripts\\RUN-ENABLE-JUNCTION.cmd（或点击「06 工具箱 →\n"
+                        "Junction 兜底 → 补齐 Junction 兜底」）建立目录联接，确认稳定后再执行清理。",
+                        parent=self.root)
                 elif kind == "confirm_cleanup":
                     self._confirm_cleanup()
                 elif kind == "cleanup_progress":
