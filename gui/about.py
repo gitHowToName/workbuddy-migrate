@@ -10,7 +10,7 @@ def show_about(parent, version):
     content = (
         APP_TITLE + "  v" + version + "\n\n"
         "原理：将 %USERPROFILE%\\.workbuddy 完整复制到目标盘，\n"
-        "再通过设置用户级环境变量 WORKBUDDY_CONFIG_DIR 切换读取指向；\n"
+        "再通过设置用户级环境变量 WORKBUDDY_CONFIG_DIR / CODEBUDDY_CONFIG_DIR 切换读取指向；\n"
         "完整模式额外建立 NTFS 目录联接（Junction）作为兼容兜底。\n"
         "迁移全程不删除原始数据，回滚始终可用。\n\n"
         "致谢：\n"
