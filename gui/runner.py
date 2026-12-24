@@ -182,6 +182,14 @@ class ScriptRunner:
             extra += ["-Target", target]
         return self.run_tool("restore-default.ps1", extra, msg_queue, stdin_text="YES\n")
 
+    def enable_junction(self, source, target, msg_queue):
+        extra = ["-Confirm"]
+        if source:
+            extra += ["-Source", source]
+        if target:
+            extra += ["-Target", target]
+        return self.run_tool("enable-junction.ps1", extra, msg_queue, stdin_text="YES\n")
+
     def verify_links(self, source, target):
         extra = []
         if source:
