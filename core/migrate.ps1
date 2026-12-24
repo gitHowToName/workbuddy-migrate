@@ -225,7 +225,9 @@ $srcLeaf = Split-Path -Leaf $Src
 $CurrentEnv = Get-ActiveConfigDir
 if ([string]::IsNullOrWhiteSpace($Target)) {
     if (-not [string]::IsNullOrWhiteSpace($CurrentEnv) -and
-        [System.IO.Path]::GetFullPath($CurrentEnv) -ne [System.IO.Path]::GetFullPath($HomeCfg)) {
+        -not [string]::Equals([System.IO.Path]::GetFullPath($CurrentEnv),
+                              [System.IO.Path]::GetFullPath($HomeCfg),
+                              [StringComparison]::OrdinalIgnoreCase)) {
         $Target = $CurrentEnv
     } else {
         $Target = 'D:\WorkBuddyData\.workbuddy'
@@ -274,10 +276,15 @@ Log ("Target drive $driveRoot free space before copy: {0:N1} GB" -f ($freeTarget
 # Env conflict: a third-party config dir would remain active after migration
 $env1 = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
 $env2 = [Environment]::GetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', 'User')
+$srcNorm = [System.IO.Path]::GetFullPath($Src)
+$dstNorm = [System.IO.Path]::GetFullPath($Dst)
 foreach ($pair in @(@('WORKBUDDY_CONFIG_DIR', $env1), @('CODEBUDDY_CONFIG_DIR', $env2))) {
-    if (-not [string]::IsNullOrWhiteSpace($pair[1]) -and
-        $pair[1] -ne $Src -and $pair[1] -ne $Dst) {
-        Fail "$($pair[0]) is set to a third-party location '$($pair[1])'. Clear it or point Target there before migrating."
+    if (-not [string]::IsNullOrWhiteSpace($pair[1])) {
+        $envNorm = [System.IO.Path]::GetFullPath($pair[1].Trim().Trim('"'))
+        if (-not [string]::Equals($envNorm, $srcNorm, [StringComparison]::OrdinalIgnoreCase) -and
+            -not [string]::Equals($envNorm, $dstNorm, [StringComparison]::OrdinalIgnoreCase)) {
+            Fail "$($pair[0]) is set to a third-party location '$($pair[1])'. Clear it or point Target there before migrating."
+        }
     }
 }
 
@@ -423,7 +430,7 @@ if ($EnvOnly) {
             throw "junction verification failed (LinkType=$($linkItem.LinkType))"
         }
         $linkTarget = [System.IO.Path]::GetFullPath(@($linkItem.Target)[0])
-        if ($linkTarget -ne $Dst) {
+        if (-not [string]::Equals($linkTarget, $Dst, [StringComparison]::OrdinalIgnoreCase)) {
             throw "junction points to '$linkTarget' instead of '$Dst'"
         }
     } catch {
