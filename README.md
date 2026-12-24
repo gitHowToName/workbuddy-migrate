@@ -34,12 +34,13 @@ WORKBUDDY_CONFIG_DIR  ->  CODEBUDDY_CONFIG_DIR  ->  %USERPROFILE%\.workbuddy
 workbuddy-migrate/
 ├── RUN-GUI.cmd                  图形界面主启动器（唯一入口）
 ├── README.md
-├── scripts/                     命令行启动器（5 个 .cmd）
+├── scripts/                     命令行启动器（6 个 .cmd）
 ├── assets/                      应用图标（app.ico、app.png）
-├── core/                        PowerShell 核心引擎（9 个脚本）
+├── core/                        PowerShell 核心引擎（10 个脚本）
 │   ├── migrate.ps1              整目录迁移：预检、源快照、/XO 复制、严格校验、切换
 │   ├── rollback.ps1             状态驱动回滚，受阻时如实报错并保留状态记录
-│   ├── cleanup-c-folder.ps1     旧目录清理（回收站 / 永久清除，双模式实时进度）
+│   ├── enable-junction.ps1      合并旧路径新增内容并补齐 Junction 兜底
+│   ├── cleanup-c-folder.ps1     旧目录清理（活跃写入护栏、回收站 / 永久清除、实时进度）
 │   ├── cleanup-backup.ps1       .bak 备份清理（带迁移健康护栏与进度）
 │   ├── partial-migrate.ps1      按顶层目录分级勾选的部分迁移与撤销
 │   ├── archive-backup.ps1       归档备份为压缩包并校验完整性
@@ -75,7 +76,7 @@ workbuddy-migrate/
 6. **06 工具箱**：以标签页组织四项扩展能力：
    - **部分迁移**：按顶层目录分级勾选（缓存 / 可重下 / 有状态 / 核心禁止 / 未识别保守），提供「全选缓存」「缓存+可重下（推荐）」「清空」「使用当前生效目录」快捷按钮；每个选中目录独立复制、校验、改名 `.bak` 并建立 Junction，单项失败隔离，支持一键撤销。
    - **归档备份**：自选压缩包路径（`.7z` 或 `.zip`，留空则自动生成），7-Zip 优先、内置 Zip 回退；校验通过后才允许删除原备份，默认进回收站，可选永久清除（需二次确认）。
-   - **搬回默认**：把当前生效的数据目录搬回 `%USERPROFILE%\.workbuddy`，采用同盘中转 + 逐文件校验 + 原子改名，失败自动重建原 Junction 与环境变量。
+   - **搬回默认 / 补齐 Junction 兜底**：前者把当前生效的数据目录搬回 `%USERPROFILE%\.workbuddy`，采用同盘中转 + 逐文件校验 + 原子改名，失败自动重建原 Junction 与环境变量；后者用于环境变量模式下旧路径被组件重建的情形，先把旧路径新增内容合并回生效目录，再把旧路径替换为指向新目录的 Junction，原目录改名 `.bak-junction-*` 保留。
    - **自检与验证**：「验证链接与落盘」检查环境变量、Junction 指向、关键项与写入探针；「运行沙箱自检」在 `%TEMP%` 独立沙箱执行 10 组 / 93 项断言，不触碰真实数据目录。两项结果直接显示在本页的深色结果面板，并同步写入「03 执行与日志」；底部「验证落盘」与之共用同一验证脚本。
 
 底部固定操作栏包含阶段进度条、自动关闭提示，以及 `清理旧目录`（红色，最左）、`一键回滚`、`验证落盘`、`预演扫描`、`开始迁移`（绿色，最右）五个操作按钮，五个按钮独占一行，窄窗口下亦可完整显示。执行迁移、回滚或清理前，工具会先弹出确认框，随后自动关闭 WorkBuddy 主进程并等待其清零，尽力关闭辅助进程（不阻断流程），再开始执行，无需手动勾选确认。任务运行期间底部与各视图中的操作按钮统一禁用并转为灰态，避免点击无响应；侧边导航仍可切换，便于随时查看日志与进度。
@@ -99,11 +100,11 @@ workbuddy-migrate/
 | 原路径处理 | 保持原样，仍为普通文件夹 | 改名为 `.workbuddy.bak-<时间戳>` 保留，并在原路径建立 Junction 指向新目录 |
 | 环境变量 | 设置（两种模式均设置） | 设置（两种模式均设置） |
 | 数据复制 | 完整复制 / 增量同步（`/XO` 不回退较新目标） | 完整复制 / 增量同步（`/XO` 不回退较新目标） |
-| 不读环境变量的组件 | 可能继续访问旧路径 | 按旧路径访问时经 Junction 透明重定向到新目录 |
+| 不读环境变量的组件 | 可能继续访问并重建旧路径（需事后补齐 Junction） | 按旧路径访问时经 Junction 透明重定向到新目录 |
 | 原位置空间回收 | 旧目录仍占空间，运行 `scripts\RUN-CLEANUP-C.cmd` 清理 | 备份已改名 `.bak-*`，运行 `scripts\RUN-CLEANUP.cmd` 清理 |
 | 失败风险 | 不重命名文件夹，不受目录占用影响 | 重命名步骤可能被其他进程占用而失败 |
 
-默认推荐环境变量模式：`WORKBUDDY_CONFIG_DIR` 是 WorkBuddy 定位全局数据目录的主开关，Junction 仅作为少数不读环境变量组件的兜底层。若迁移后发现确有组件仍写入旧路径，可在重启系统后登录第一时间改跑完整模式。
+建议先使用环境变量模式完成迁移，再观察 `%USERPROFILE%\.workbuddy` 是否被重新创建并持续写入：`WORKBUDDY_CONFIG_DIR` 是主开关，但应用的部分组件（如守护进程诊断日志、本地模型硬件信息、浏览器运行时）可能硬编码使用默认路径，完全不读环境变量。一旦发现旧路径重新出现近期的 `logs`、`local-models`、`browser-runtime` 等目录，说明需要 Junction 兜底：请退出 WorkBuddy 后运行 `scripts\RUN-ENABLE-JUNCTION.cmd`（或图形界面「06 工具箱 → Junction 兜底」），先将旧路径新增内容合并回新目录，再把旧路径替换为指向新目录的 Junction。此时**不要直接清理旧目录**，否则会丢失这些组件写入的数据，且旧目录很快又会被重建。
 
 验证迁移是否生效的可靠依据是观察新目录中 `workbuddy.db-wal`、`cache`、`clipboard-images` 等文件的修改时间是否持续更新，同时确认旧目录的修改时间停留在迁移之前；图形界面的「验证落盘」与「工具箱 → 自检与验证 → 验证链接与落盘」均调用 `core/verify-links.ps1`，自动检查关键项、环境变量、Junction 指向与写入探针。
 
@@ -150,6 +151,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\archive-backup.ps1" 
 # 把当前生效的数据目录搬回默认位置
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\restore-default.ps1" -Confirm
 
+# 旧路径被组件重建时：合并新增内容并补齐 Junction 兜底
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\enable-junction.ps1" -Confirm
+
 # 验证链接与落盘状态
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\verify-links.ps1"
 
@@ -159,7 +163,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\self-test.ps1"
 
 ## 7. 释放旧目录空间
 
-迁移成功后，原位置的旧数据目录仍占用系统盘空间。确认 WorkBuddy 稳定运行数日、历史与插件均正常后：
+迁移成功后，原位置的旧数据目录仍占用系统盘空间。确认 WorkBuddy 稳定运行数日、历史与插件均正常，且旧目录没有持续新增文件后：
+
+> 若旧目录在迁移后重新出现并持续写入（常见于 `logs`、`local-models`、`browser-runtime`），请先按第 5 节补齐 Junction，不要直接执行清理。清理脚本会检测近 7 天内的新增写入并默认阻断，确需强制删除时可显式追加 `-AllowActiveLegacy`（不推荐）。
 
 1. 完全退出 WorkBuddy。
 2. 双击 `scripts\RUN-CLEANUP-C.cmd`（默认仅扫描，列出目标路径与条目数，不做任何改动）。
@@ -193,7 +199,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\core\cleanup-c-folder.ps1
 - **写入探针与环境变量广播**：切换后验证目标目录可写，并发送 `WM_SETTINGCHANGE` 通知已运行程序刷新环境变量。
 - **失败自动还原**：完整模式若 Junction 创建或指向复核失败，会尝试将 `.bak` 目录名改回原名；部分迁移单项失败会跳过该项并隔离，建 Junction 失败自动还原目录名；搬回默认位置第 4、5 步失败会自动重建原 Junction 与环境变量。
 - **状态记录与如实报错**：迁移完成后在 `%TEMP%\workbuddy-migrate-state.json` 记录模式、源、目标与备份路径；回滚优先依据该记录，还原受阻时保留记录并明确报错，不会误标「已回滚」。记账失败本身不会回滚已完成的迁移。
-- **清理护栏**：清理前必须确认 WorkBuddy 已退出、生效环境变量确指新目录（按 `WORKBUDDY_CONFIG_DIR` → `CODEBUDDY_CONFIG_DIR` 优先级）、新目录关键项齐全、旧目录为真实目录（非 Junction）；默认只扫描，清理方式需显式选择。永久清除需二次确认并输入 `YES`。
+- **清理护栏**：清理前必须确认 WorkBuddy 已退出、生效环境变量确指新目录（按 `WORKBUDDY_CONFIG_DIR` → `CODEBUDDY_CONFIG_DIR` 优先级）、新目录关键项齐全、旧目录为真实目录（非 Junction）；同时检测旧目录近 7 天是否有新增写入，发现活跃写入即阻断并引导先补齐 Junction，避免误删仍在产生的数据。默认只扫描，清理方式需显式选择，永久清除需二次确认并输入 `YES`。
+- **活跃旧目录验证**：「验证链接与落盘」与 `verify-links.ps1` 在发现旧路径为实体目录且近期仍有文件写入时直接报 ERROR，提示补齐 Junction，而不再仅当作普通旧数据告警。
 - **可回滚**：`scripts\RUN-ROLLBACK.cmd` 可撤销环境变量与 Junction 改动；`-EnvOnly` 模式下无 `.bak` 目录也能安全清除环境变量。
 - **日志可追溯**：每步写入 `%TEMP%\workbuddy-migrate.log`；沙箱自检日志写入 `%TEMP%\workbuddy-migrate-selftest.log`。
 
@@ -210,6 +217,9 @@ A：技术上允许，脚本会规范化盘根路径而不会拼出 `D:.workbudd
 
 **Q：为什么移动到回收站后系统盘空间没有变？**
 A：回收站仍位于系统盘，需要清空回收站后才真正释放空间，且大目录可能受配额或文件占用影响。以腾出空间为目的建议使用「彻底永久清除」。
+
+**Q：清理后 C 盘又出现了 `.workbuddy` 目录，而且还在不断写入？**
+A：说明部分 WorkBuddy 组件不读环境变量、硬编码使用 `%USERPROFILE%\.workbuddy`（常见为 `logs`、`local-models`、`browser-runtime`）。此时不要反复清理，应先退出 WorkBuddy 并运行 `scripts\RUN-ENABLE-JUNCTION.cmd` 补齐 Junction 兜底；脚本会先把旧路径新增内容合并回新目录，再建立目录联接，此后旧路径的写入会自动落到新盘。
 
 **Q：迁移时严格校验报「源包含无法读取的条目」怎么办？**
 A：这是因为某些目录读取失败，若继续会造成静默漏拷。请先确认 WorkBuddy 与杀毒软件已退出，检查该路径权限；确认无误后重试。仅在明确知晓风险时才使用 `-FastVerify`，且不推荐。
@@ -246,6 +256,7 @@ A：双击 `scripts\RUN-ROLLBACK.cmd`，或在图形界面点击「一键回滚�
 | 回滚受阻如实报错、保留状态记录 | 支持 |
 | 内置沙箱自检与链接验证 | 支持（10 组 / 93 项断言，不触碰真实数据） |
 | 旧目录清理双模式与独立实时进度 | 支持（回收站 / 永久清除均有 `PROGRESS|` 进度与二次确认） |
+| 活跃旧目录检测与 Junction 兜底补齐 | 支持（近 7 天写入护栏、一键合并新增内容并建立 Junction） |
 
 已知限制：
 
@@ -257,6 +268,7 @@ A：双击 `scripts\RUN-ROLLBACK.cmd`，或在图形界面点击「一键回滚�
 6. **不保留 NTFS ACL 与备用数据流（ADS）。** 复制走 `robocopy /COPY:DAT`，目标继承目标目录权限；文件的「来自 Internet」标记（`Zone.Identifier`）不会带过去；文件内容、长度与修改时间均保留。
 7. **内置 Zip 回退不支持单文件超过 2 GB。** 遇到超大单文件请安装 7-Zip 以使用 `.7z` 后端。
 8. **写在盘根也能跑，但不推荐。** 建议放在专用子目录中，便于以后整体搬走。
+9. **环境变量模式无法覆盖硬编码默认路径的组件。** 若发现旧路径被重建并持续写入，必须补齐 Junction 兜底（见第 5 节与 `enable-junction.ps1`）；仅设置环境变量不足以让所有组件改道。
 
 ## 致谢
 
