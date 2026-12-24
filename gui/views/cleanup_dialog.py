@@ -20,8 +20,8 @@ class CleanupChoiceDialog(tk.Toplevel):
         self.grab_set()
         self.update_idletasks()
         x = parent.winfo_rootx() + (parent.winfo_width() - 500) // 2
-        y = parent.winfo_rooty() + (parent.winfo_height() - 280) // 2
-        self.geometry("500x280+%d+%d" % (max(0, x), max(0, y)))
+        y = parent.winfo_rooty() + (parent.winfo_height() - 310) // 2
+        self.geometry("500x310+%d+%d" % (max(0, x), max(0, y)))
         self.wait_window(self)
 
     def _build(self, source, system_free_gb):
