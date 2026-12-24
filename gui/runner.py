@@ -53,10 +53,21 @@ class ScriptRunner:
         proc.wait(timeout=3600)
         return proc.returncode
 
-    def migrate(self, source, target, env_only, msg_queue):
+    def migrate(self, source, target, env_only, msg_queue, options=None):
         extra = ["-Source", source, "-Target", target]
         if env_only:
             extra.append("-EnvOnly")
+        opts = options or {}
+        flag_map = (
+            ("skip_env", "-SkipEnv"),
+            ("skip_codebuddy_env", "-SkipCodeBuddyEnv"),
+            ("skip_broadcast", "-SkipBroadcast"),
+            ("skip_lock_probe", "-SkipLockProbe"),
+            ("fast_verify", "-FastVerify"),
+        )
+        for key, flag in flag_map:
+            if opts.get(key):
+                extra.append(flag)
         return self.stream("migrate.ps1", extra, msg_queue)
 
     def rollback(self, source, msg_queue):
