@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""步骤 05：旧目录清理独立进度视图。"""
+"""步骤 04：旧目录清理独立进度视图。"""
 
 import tkinter as tk
 from tkinter import ttk
