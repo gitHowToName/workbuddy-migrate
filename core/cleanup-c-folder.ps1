@@ -77,6 +77,9 @@ Log 'No WorkBuddy core process detected. OK.'
 if ([string]::IsNullOrWhiteSpace($NewF)) {
     Fail 'No target specified and neither WORKBUDDY_CONFIG_DIR nor CODEBUDDY_CONFIG_DIR is set. Pass -Target <path>.'
 }
+if ([string]::IsNullOrWhiteSpace($envVal)) {
+    Fail "No active config environment variable found; expected '$NewF'. Set WORKBUDDY_CONFIG_DIR / CODEBUDDY_CONFIG_DIR before cleaning."
+}
 if ([System.IO.Path]::GetFullPath($envVal) -ne [System.IO.Path]::GetFullPath($NewF)) {
     Fail "Active config env var is '$envVal', expected '$NewF'. Refusing to delete the old profile folder."
 }
