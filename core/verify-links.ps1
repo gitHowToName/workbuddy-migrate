@@ -10,7 +10,8 @@
       3. All 11 critical items exist in Target
       4. Source link type: Junction pointing to Target in full mode,
          dangling junction or wrong target reported as ERROR,
-         real old directory reported as WARN (normal in EnvOnly mode)
+         real old directory with recent writes reported as ERROR (needs Junction fallback);
+         dormant real old directory reported as WARN (normal in EnvOnly mode)
       5. First-level reparse points still pointing elsewhere, listed one by one
       6. Top-level entry counts and key file modification timestamps
 
@@ -269,7 +270,31 @@ if (-not $srcExists) {
     } elseif ($mode -eq 'Full') {
         Report 'ERROR' "State record says Full mode, but source is still a real directory instead of a Junction: $Src"
     } else {
-        Report 'WARN' "Source is still a real directory with old data: $Src (normal in EnvOnly mode; clean it up after confirming Target works)."
+        $cutoff = (Get-Date).AddDays(-7)
+        $topEntries = @(Get-ChildItem -LiteralPath $Src -Force -ErrorAction SilentlyContinue)
+        $recentTop = @($topEntries | Where-Object { $_.LastWriteTime -ge $cutoff })
+        $recent = @()
+        if ($recentTop.Count -gt 0) {
+            $recent = @(
+                foreach ($entry in $recentTop) {
+                    if ($entry.PSIsContainer) {
+                        Get-ChildItem -LiteralPath $entry.FullName -Recurse -Force -File -ErrorAction SilentlyContinue |
+                            Where-Object { $_.LastWriteTime -ge $cutoff }
+                    } else {
+                        $entry
+                    }
+                } | Sort-Object LastWriteTime -Descending | Select-Object -First 5
+            )
+        }
+        if ($recent.Count -gt 0) {
+            Report 'ERROR' "Source is a REAL directory with $($recent.Count)+ file(s) written within the last 7 days: $Src"
+            foreach ($rf in $recent) {
+                Report 'ERROR' ("  {0}  ({1})" -f $rf.FullName, $rf.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'))
+            }
+            Report 'ERROR' 'Some WorkBuddy components ignore config env vars and still write to the legacy path. Run scripts\RUN-ENABLE-JUNCTION.cmd to add a Junction fallback; do NOT clean the old folder yet.'
+        } else {
+            Report 'WARN' "Source is still a real directory with old data: $Src (normal in EnvOnly mode; clean it up after confirming Target works)."
+        }
     }
 }
 
