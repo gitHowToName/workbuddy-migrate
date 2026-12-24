@@ -162,10 +162,13 @@ $origCB = [Environment]::GetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', 'User')
 Log '========== Preflight =========='
 Assert-WorkBuddyStopped 'preflight'
 
+if (-not [string]::IsNullOrWhiteSpace($origWB) -and -not [string]::IsNullOrWhiteSpace($origCB) -and
+    -not [string]::Equals([System.IO.Path]::GetFullPath($origWB),
+                          [System.IO.Path]::GetFullPath($origCB),
+                          [StringComparison]::OrdinalIgnoreCase)) {
+    Fail 'WORKBUDDY_CONFIG_DIR and CODEBUDDY_CONFIG_DIR point to different directories. Resolve the conflict before restoring.'
+}
 if ([string]::IsNullOrWhiteSpace($Source)) {
-    if (-not [string]::IsNullOrWhiteSpace($origWB) -and -not [string]::IsNullOrWhiteSpace($origCB) -and $origWB -ne $origCB) {
-        Fail 'WORKBUDDY_CONFIG_DIR and CODEBUDDY_CONFIG_DIR point to different directories. Pass -Source explicitly.'
-    }
     $srcFromEnv = if (-not [string]::IsNullOrWhiteSpace($origWB)) { $origWB } else { $origCB }
     if ([string]::IsNullOrWhiteSpace($srcFromEnv)) {
         Fail 'No -Source given and neither WORKBUDDY_CONFIG_DIR nor CODEBUDDY_CONFIG_DIR is set. Pass -Source <current data directory>.'
