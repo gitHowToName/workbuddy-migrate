@@ -35,7 +35,7 @@ class SetupView(tk.Frame):
         self.mode_cards = {}
         modes = (
             ("env", "环境变量模式", "推荐 · 不重命名原目录",
-             "复制数据并设置 WORKBUDDY_CONFIG_DIR，原目录保持不动，不受目录占用影响"),
+             "复制数据并设置 WORKBUDDY_CONFIG_DIR / CODEBUDDY_CONFIG_DIR，原目录保持不动，不受目录占用影响"),
             ("full", "完整模式", "含 Junction 兜底",
              "额外把原目录改名 .bak 并在原路径建立目录联接，兼容不读环境变量的组件"),
         )
