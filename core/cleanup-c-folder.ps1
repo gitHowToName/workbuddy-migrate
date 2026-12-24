@@ -123,7 +123,7 @@ $activeCutoff = (Get-Date).AddDays(-7)
 $recentTop = @($topEntries | Where-Object { $_.LastWriteTime -ge $activeCutoff })
 $recentFiles = @()
 if ($recentTop.Count -gt 0) {
-    $recentFiles = @(
+    $candidates = @(
         foreach ($entry in $recentTop) {
             if ($entry.PSIsContainer) {
                 Get-ChildItem -LiteralPath $entry.FullName -Recurse -Force -File -ErrorAction SilentlyContinue |
@@ -131,8 +131,9 @@ if ($recentTop.Count -gt 0) {
             } else {
                 $entry
             }
-        } | Sort-Object LastWriteTime -Descending | Select-Object -First 10
+        }
     )
+    $recentFiles = @($candidates | Sort-Object LastWriteTime -Descending | Select-Object -First 10)
 }
 if ($recentFiles.Count -gt 0) {
     Write-Host "[cleanup-c][ACTIVE_LEGACY] Old folder has $($recentFiles.Count)+ file(s) modified within the last 7 days:" -ForegroundColor Yellow
