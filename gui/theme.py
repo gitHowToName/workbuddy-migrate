@@ -34,7 +34,7 @@ class Palette:
 class Fonts:
     """字体规范。"""
     FAMILY = "Microsoft YaHei UI"
-    MONO = "Consolas"
+    MONO_FAMILY = "Consolas"
     TITLE = (FAMILY, 15, "bold")
     SUBTITLE = (FAMILY, 9)
     H1 = (FAMILY, 13, "bold")
@@ -42,7 +42,7 @@ class Fonts:
     BODY = (FAMILY, 9)
     SMALL = (FAMILY, 8)
     BUTTON = (FAMILY, 9, "bold")
-    MONO = (MONO, 9)
+    MONO = (MONO_FAMILY, 9)
 
 
 def configure_styles():
