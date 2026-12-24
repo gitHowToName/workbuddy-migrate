@@ -8,6 +8,7 @@
 
 import os
 import queue
+import re
 import threading
 import time
 import tkinter as tk
@@ -26,8 +27,9 @@ from views.console import ConsoleView
 from views.guide import GuideView
 from views.preview import PreviewView
 from views.setup import SetupView
+from views.tools import ToolsView
 
-VERSION = "4.0"
+VERSION = "5.0"
 APP_TITLE = "WorkBuddy 数据目录迁移工具"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -108,6 +110,14 @@ class WorkBuddyMoverApp:
             "console": ConsoleView(workspace),
             "guide": GuideView(workspace),
             "cleanup_progress": CleanupProgressView(workspace),
+            "tools": ToolsView(workspace, self.source_var, self.target_var, callbacks={
+                "partial": self.start_partial_migration,
+                "partial_rollback": self.start_partial_rollback,
+                "archive": self.start_archive,
+                "restore": self.start_restore_default,
+                "verify": self.start_verify_links,
+                "selftest": self.start_selftest,
+            }),
         }
         self.footer.pack(side="bottom", fill="x")
         for view in self.views.values():
@@ -122,12 +132,22 @@ class WorkBuddyMoverApp:
                 view.pack_forget()
         self.views[key].pack(fill="both", expand=True)
         self.sidebar.set_active(key)
+        if key == "tools":
+            self.views["tools"].refresh_partial()
+
+    @staticmethod
+    def _normalize_input_path(text):
+        """去掉尾部斜杠，但保留盘根（例如 D:\\）。"""
+        raw = text.strip().strip('"')
+        if re.match(r"^[A-Za-z]:[\\/]$", raw):
+            return raw[0] + ":\\"
+        return raw.rstrip("\\/")
 
     def _source(self):
-        return self.source_var.get().strip().rstrip("\\/")
+        return self._normalize_input_path(self.source_var.get())
 
     def _target(self):
-        return self.target_var.get().strip().rstrip("\\/")
+        return self._normalize_input_path(self.target_var.get())
 
     def _browse_source(self):
         chosen = filedialog.askdirectory(title="选择源数据目录", mustexist=True)
@@ -164,9 +184,9 @@ class WorkBuddyMoverApp:
         self.busy = busy
         self.footer.set_busy(busy)
 
-    def _preflight(self, with_lock_probe=True):
+    def _preflight(self, with_lock_probe=True, required_gb=0.0):
         """运行完整预检，返回阻断数量。"""
-        blocking, checks = PathHelper.preflight(self._source(), self._target())
+        blocking, checks = PathHelper.preflight(self._source(), self._target(), required_gb)
         for ok, text in checks:
             self._log(("[OK] " if ok else "[BLOCK] ") + text)
         if with_lock_probe and os.path.isdir(self._source()) and not PathHelper.is_reparse_point(self._source()):
@@ -188,6 +208,7 @@ class WorkBuddyMoverApp:
         self._set_status("只读扫描中……")
 
         source = self._source()
+        self._preview_source = source
 
         def worker():
             try:
@@ -210,8 +231,16 @@ class WorkBuddyMoverApp:
         forecast = DirectoryScanner.forecast(result, target, disk)
         self._set_phase("预演完成，等待确认", 100)
         self._set_status(forecast)
-        self._set_badge("已预演", Palette.SUCCESS)
-        blocking = self._preflight()
+        blocking = 0
+        errors = getattr(result, "errors", None) or []
+        if errors:
+            self._set_badge("扫描不完整", Palette.DANGER)
+            for err in errors[:20]:
+                self._log("[BLOCK] 扫描读取失败：" + err)
+            blocking += len(errors)
+        else:
+            self._set_badge("已预演", Palette.SUCCESS)
+        blocking += self._preflight(required_gb=result.total_bytes / (1024 ** 3))
         self._log("[INFO] 预演完成，预检阻断项：%d" % blocking)
 
     def _close_workbuddy(self):
@@ -246,7 +275,10 @@ class WorkBuddyMoverApp:
         self.select_view("console")
         if not self._close_workbuddy():
             return
-        blocking = self._preflight()
+        cached = getattr(self.views["preview"], "result", None)
+        required_gb = (cached.total_bytes / (1024 ** 3)
+                       if cached and getattr(self, "_preview_source", None) == self._source() else 0.0)
+        blocking = self._preflight(required_gb=required_gb)
         if blocking:
             self._set_status("预检发现 %d 项阻断，已阻止迁移。" % blocking)
             self._set_badge("预检阻断", Palette.DANGER)
@@ -267,29 +299,39 @@ class WorkBuddyMoverApp:
         if not os.path.isdir(target):
             messagebox.showerror(APP_TITLE, "目标目录尚不存在：" + target)
             return
-        missing = [n for n in CRITICAL if not os.path.exists(os.path.join(target, n))]
-        env_now = EnvHelper.config_dir()
-        env_ok = os.path.normcase(os.path.normpath(env_now or "")) == os.path.normcase(os.path.normpath(target))
-        probe = os.path.join(target, ".gui-probe.txt")
-        write_ok = False
-        try:
-            with open(probe, "w", encoding="ascii") as fp:
-                fp.write("ok")
-            write_ok = os.path.isfile(probe)
-            if write_ok:
-                os.remove(probe)
-        except OSError:
-            write_ok = False
         self.select_view("console")
         self._log("[INFO] 目标目录：" + target)
-        self._log(("[OK] 关键项齐全：%d 项" % len(CRITICAL)) if not missing
-                  else ("[ERROR] 缺少关键项：" + ", ".join(missing)))
-        self._log("[OK] 环境变量指向目标" if env_ok else "[WARN] 环境变量未指向目标：" + (env_now or "<未设置>"))
-        self._log("[OK] 目标可写探针通过" if write_ok else "[ERROR] 目标可写探针失败")
-        if not missing and env_ok and write_ok:
+        verify_script = os.path.join(CORE, "verify-links.ps1")
+        if os.path.isfile(verify_script):
+            rc, out, err = self.runner.verify_links(self._source(), target)
+            for line in (out + "\n" + err).splitlines():
+                if line.strip():
+                    self._log(line)
+                    self._tool_check_line(line)
+            ok = rc == 0
+        else:
+            missing = [n for n in CRITICAL if not os.path.exists(os.path.join(target, n))]
+            env_now = EnvHelper.config_dir()
+            env_ok = os.path.normcase(os.path.normpath(env_now or "")) == os.path.normcase(os.path.normpath(target))
+            probe = os.path.join(target, ".gui-probe.txt")
+            write_ok = False
+            try:
+                with open(probe, "w", encoding="ascii") as fp:
+                    fp.write("ok")
+                write_ok = os.path.isfile(probe)
+                if write_ok:
+                    os.remove(probe)
+            except OSError:
+                write_ok = False
+            self._log(("[OK] 关键项齐全：%d 项" % len(CRITICAL)) if not missing
+                      else ("[ERROR] 缺少关键项：" + ", ".join(missing)))
+            self._log("[OK] 环境变量指向目标" if env_ok else "[WARN] 环境变量未指向目标：" + (env_now or "<未设置>"))
+            self._log("[OK] 目标可写探针通过" if write_ok else "[ERROR] 目标可写探针失败")
+            ok = not missing and env_ok and write_ok
+        if ok:
             self._set_badge("验证通过", Palette.SUCCESS)
-            self._set_status("验证通过：数据、环境变量与写入探针均正常。")
-            messagebox.showinfo(APP_TITLE, "验证通过：关键数据、环境变量与写入探针均正常。")
+            self._set_status("验证通过：数据、环境变量、链接与写入探针均正常。")
+            messagebox.showinfo(APP_TITLE, "验证通过：关键数据、环境变量、链接与写入探针均正常。")
         else:
             self._set_badge("验证异常", Palette.WARNING)
             self._set_status("验证发现异常，请查看执行日志。")
@@ -310,6 +352,100 @@ class WorkBuddyMoverApp:
         source = self._source()
         threading.Thread(target=lambda: self._finish(self.runner.rollback(source, self.queue)),
                          daemon=True).start()
+
+    def _tool_check_line(self, line):
+        self.views["tools"].append_check(line)
+
+    def _run_tool(self, title, worker_fn, confirm_text=None, close_app=True):
+        """工具任务的统一入口：确认、自动关闭 WorkBuddy、后台调度。"""
+        if self.busy:
+            return
+        if confirm_text and not messagebox.askyesno(APP_TITLE, confirm_text):
+            return
+        self.select_view("console")
+        if close_app and not self._close_workbuddy():
+            return
+        self._begin_task(title)
+        threading.Thread(target=lambda: self._finish(worker_fn(self.queue)), daemon=True).start()
+
+    def start_partial_migration(self, selected):
+        if not selected:
+            messagebox.showinfo(APP_TITLE, "请至少勾选一个顶层目录。")
+            return
+        hint = ("即将对以下 %d 个顶层目录执行部分迁移（逐目录复制、校验、"
+                "改名 .bak 并建立 Junction）：\n%s\n\n"
+                "核心凭据与数据库已被脚本强制排除。\n"
+                "将自动关闭 WorkBuddy（当前对话会中断）。确认继续？"
+                % (len(selected), "、".join(selected)))
+        self._run_tool("正在执行部分迁移……",
+                       lambda q: self.runner.partial_migrate(
+                           self._source(), self._target(), selected, "recommended", q),
+                       confirm_text=hint)
+
+    def start_partial_rollback(self):
+        self._run_tool("正在撤销部分迁移……",
+                       lambda q: self.runner.partial_rollback(self._source(), q),
+                       confirm_text="撤销部分迁移将移除各子目录 Junction 并还原 .bak 目录名，"
+                                    "新盘副本保留不动。\n将自动关闭 WorkBuddy（当前对话会中断）。确认继续？")
+
+    def start_archive(self, archive, delete_backup, permanent):
+        if permanent and not delete_backup:
+            delete_backup = True
+        if permanent:
+            answer = simpledialog.askstring(
+                "永久删除警告",
+                "校验通过后若选择删除原备份，将永久删除而不能恢复。\n"
+                "如确定允许永久删除，请输入 YES（大写）：", parent=self.root)
+            if answer != "YES":
+                return
+        desc = "压缩包路径：%s\n" % (archive or "自动生成的 <源目录>.archive-<时间戳>.7z/.zip")
+        if delete_backup:
+            desc += "校验通过后删除原备份（%s）\n" % ("永久删除" if permanent else "移入回收站")
+        else:
+            desc += "仅创建压缩包，保留原备份\n"
+        self._run_tool("正在创建归档并校验……",
+                       lambda q: self.runner.archive_backup(
+                           self._source(), archive, delete_backup, permanent, q),
+                       confirm_text="即将把源目录归档为压缩包（7-Zip 优先，内置 Zip 回退）。\n\n"
+                                    + desc + "\n将自动关闭 WorkBuddy（当前对话会中断）。确认继续？")
+
+    def start_restore_default(self):
+        self._run_tool("正在搬回默认位置……",
+                       lambda q: self.runner.restore_default(self._source(), "", q),
+                       confirm_text="将当前生效的数据目录搬回 %USERPROFILE%\\.workbuddy。\n"
+                                    "采用同盘中转 + 原子改名，失败自动退回原状；新盘副本保留不删。\n"
+                                    "将自动关闭 WorkBuddy（当前对话会中断）。确认继续？")
+
+    def start_verify_links(self):
+        if self.busy:
+            return
+        self.select_view("console")
+        self._set_status("正在验证链接与落盘状态……")
+
+        def worker(msg_queue):
+            rc, out, err = self.runner.verify_links(self._source(), self._target())
+            for line in (out + "\n" + err).splitlines():
+                if line.strip():
+                    msg_queue.put(("log", line))
+                    msg_queue.put(("check_line", line))
+            return rc
+
+        self._run_tool("正在验证链接与落盘……", worker, close_app=False)
+
+    def start_selftest(self):
+        if self.busy:
+            return
+        self.select_view("console")
+        self._log("[INFO] 启动沙箱自检（不触碰真实数据目录）……")
+
+        def worker(msg_queue):
+            rc, out, err = self.runner.self_test(msg_queue)
+            for line in (out + "\n" + err).splitlines():
+                if line.strip():
+                    msg_queue.put(("check_line", line))
+            return rc
+
+        self._run_tool("正在运行沙箱自检……", worker, close_app=False)
 
     def start_cleanup(self):
         if self.busy:
@@ -454,6 +590,18 @@ class WorkBuddyMoverApp:
                     self._confirm_cleanup()
                 elif kind == "cleanup_progress":
                     self.views["cleanup_progress"].update(value)
+                elif kind == "tool_progress":
+                    phase = value.get("phase", "")
+                    done = int(value.get("deleted", 0))
+                    total = int(value.get("total", 0))
+                    pct = 100.0 * done / total if total > 0 else (100.0 if phase == "done" else 0.0)
+                    name = value.get("name", "")
+                    label = "工具执行中 · " + (phase or "处理中")
+                    if name:
+                        label += " · " + name
+                    self._set_phase(label, pct)
+                elif kind == "check_line":
+                    self._tool_check_line(str(value))
                 elif kind == "done":
                     self._end_task(value)
         except queue.Empty:
