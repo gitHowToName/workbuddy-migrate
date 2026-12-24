@@ -1,1 +1,12 @@
-IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIi5YWz5LqO5LiO6Ie06LCi5a+56K+d5qGG44CCIiIiCgpmcm9tIHRraW50ZXIgaW1wb3J0IG1lc3NhZ2Vib3gKCmZyb20gaTE4biBpbXBvcnQgdAoKCmRlZiBzaG93X2Fib3V0KHBhcmVudCwgdmVyc2lvbik6CiAgICB0aXRsZSA9IHQoImFwcC50aXRsZSIpCiAgICBjb250ZW50ID0gdCgiYWJvdXQuY29udGVudCIsIHZlcnNpb249dmVyc2lvbikKICAgIG1lc3NhZ2Vib3guc2hvd2luZm8odCgiYWJvdXQudGl0bGUiKSwgY29udGVudCwgcGFyZW50PXBhcmVudCkK
+# -*- coding: utf-8 -*-
+"""关于与致谢对话框。"""
+
+from tkinter import messagebox
+
+from i18n import t
+
+
+def show_about(parent, version):
+    title = t("app.title")
+    content = t("about.content", version=version)
+    messagebox.showinfo(t("about.title"), content, parent=parent)

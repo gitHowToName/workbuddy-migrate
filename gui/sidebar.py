@@ -1,1 +1,189 @@
-IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIi5bem5L6n5a+86Iiq44CB56OB55uY54q25oCB5qCP5LiO6K+t6KiA6YCJ5oup5Zmo44CCIiIiCgppbXBvcnQgdGtpbnRlciBhcyB0awoKZnJvbSBpMThuIGltcG9ydCBUZXh0UmVnaXN0cnksIGdldF9sYW5nLCB0CmZyb20gdGhlbWUgaW1wb3J0IEZvbnRzLCBQYWxldHRlCgojIOaMieWunumZheaTjeS9nOmhuuW6j+aOkuWIl++8mumFjee9riAtPiDpooTmvJQgLT4g5omn6KGMIC0+IOa4heeQhiAtPiDmianlsZXlt6XlhbcgLT4g5biu5YqpClNURVBTID0gKAogICAgKCJzZXR1cCIsICJzaWRlYmFyLm5hdi5zZXR1cCIpLAogICAgKCJwcmV2aWV3IiwgInNpZGViYXIubmF2LnByZXZpZXciKSwKICAgICgiY29uc29sZSIsICJzaWRlYmFyLm5hdi5jb25zb2xlIiksCiAgICAoImNsZWFudXBfcHJvZ3Jlc3MiLCAic2lkZWJhci5uYXYuY2xlYW51cF9wcm9ncmVzcyIpLAogICAgKCJ0b29scyIsICJzaWRlYmFyLm5hdi50b29scyIpLAogICAgKCJndWlkZSIsICJzaWRlYmFyLm5hdi5ndWlkZSIpLAopCgpHUk9VUF9IRUFERVJTID0gewogICAgMDogInNpZGViYXIuZ3JvdXAuZmxvdyIsCiAgICA0OiAic2lkZWJhci5ncm91cC5leHRyYSIsCn0KCgpjbGFzcyBTaWRlYmFyVmlldyh0ay5GcmFtZSk6CiAgICAiIiLmt7HoibLkvqfovrnlr7zoiKrvvIzotJ/otKPmraXpqqTliIfmjaLjgIHnirbmgIHlsZXnpLrkuI7or63oqIDliIfmjaLjgIIiIiIKCiAgICBkZWYgX19pbml0X18oc2VsZiwgbWFzdGVyLCBvbl9zZWxlY3QsIG9uX2Fib3V0LCBvbl9sYW5nLCBpY29uPU5vbmUpOgogICAgICAgIHN1cGVyKCkuX19pbml0X18obWFzdGVyLCBiZz1QYWxldHRlLlNJREVCQVIsIHdpZHRoPTIyMCkKICAgICAgICBzZWxmLnBhY2tfcHJvcGFnYXRlKEZhbHNlKQogICAgICAgIHNlbGYub25fc2VsZWN0ID0gb25fc2VsZWN0CiAgICAgICAgc2VsZi5vbl9sYW5nID0gb25fbGFuZwogICAgICAgIHNlbGYucmVnaXN0cnkgPSBUZXh0UmVnaXN0cnkoKQogICAgICAgIHNlbGYubmF2X2J1dHRvbnMgPSB7fQogICAgICAgIHNlbGYubGFuZ19idXR0b25zID0ge30KICAgICAgICBzZWxmLl9hY3RpdmVfa2V5ID0gInNldHVwIgogICAgICAgIHNlbGYuX3N0YXR1c19rZXkgPSAic2lkZWJhci5zdGF0dXNfaW5pdGlhbCIKICAgICAgICBzZWxmLl9zdGF0dXNfa3dhcmdzID0ge30KICAgICAgICBzZWxmLl9zdGF0dXNfY29sb3IgPSBOb25lCiAgICAgICAgc2VsZi5fc3lzdGVtX2luZm8gPSBOb25lCiAgICAgICAgc2VsZi5fdGFyZ2V0X2luZm8gPSBOb25lCiAgICAgICAgc2VsZi5fYnVzeSA9IEZhbHNlCiAgICAgICAgc2VsZi5fYnVpbGQoaWNvbiwgb25fYWJvdXQpCgogICAgZGVmIF9idWlsZChzZWxmLCBpY29uLCBvbl9hYm91dCk6CiAgICAgICAgaGVhZCA9IHRrLkZyYW1lKHNlbGYsIGJnPVBhbGV0dGUuU0lERUJBUikKICAgICAgICBoZWFkLnBhY2soZmlsbD0ieCIsIHBhZHg9MTYsIHBhZHk9KDEyLCA4KSkKICAgICAgICBpZiBpY29uOgogICAgICAgICAgICB0ay5MYWJlbChoZWFkLCBpbWFnZT1pY29uLCBiZz1QYWxldHRlLlNJREVCQVIpLnBhY2soYW5jaG9yPSJ3IiwgcGFkeT0oMCwgNikpCiAgICAgICAgdGsuTGFiZWwoaGVhZCwgdGV4dD0iV29ya0J1ZGR5IiwgYmc9UGFsZXR0ZS5TSURFQkFSLCBmZz1QYWxldHRlLlNJREVCQVJfVEVYVCwKICAgICAgICAgICAgICAgICBmb250PUZvbnRzLkgxKS5wYWNrKGFuY2hvcj0idyIpCiAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICB0ay5MYWJlbChoZWFkLCBiZz1QYWxldHRlLlNJREVCQVIsIGZnPVBhbGV0dGUuU0lERUJBUl9NVVRFRCwKICAgICAgICAgICAgICAgICAgICAgZm9udD1Gb250cy5TTUFMTCksCiAgICAgICAgICAgICJzaWRlYmFyLnN1YnRpdGxlIiwKICAgICAgICApLnBhY2soYW5jaG9yPSJ3IiwgcGFkeT0oMiwgMCkpCgogICAgICAgIHRrLkZyYW1lKHNlbGYsIGJnPSIjMzM0MTU1IiwgaGVpZ2h0PTEpLnBhY2soZmlsbD0ieCIsIHBhZHg9MTYsIHBhZHk9KDAsIDYpKQoKICAgICAgICBmb3IgaWR4LCAoa2V5LCBsYWJlbF9rZXkpIGluIGVudW1lcmF0ZShTVEVQUyk6CiAgICAgICAgICAgIGlmIGlkeCBpbiBHUk9VUF9IRUFERVJTOgogICAgICAgICAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICAgICAgICAgIHRrLkxhYmVsKHNlbGYsIGJnPVBhbGV0dGUuU0lERUJBUiwgZmc9IiM2NDc0OEIiLCBmb250PUZvbnRzLlNNQUxMLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgIGFuY2hvcj0idyIsIHBhZHg9MTgsIHBhZHk9MiksCiAgICAgICAgICAgICAgICAgICAgR1JPVVBfSEVBREVSU1tpZHhdLAogICAgICAgICAgICAgICAgKS5wYWNrKGZpbGw9IngiLCBwYWR5PSgyLCAwKSkKICAgICAgICAgICAgYnRuID0gdGsuQnV0dG9uKAogICAgICAgICAgICAgICAgc2VsZiwgY29tbWFuZD1sYW1iZGEgaz1rZXk6IHNlbGYub25fc2VsZWN0KGspLAogICAgICAgICAgICAgICAgYmc9UGFsZXR0ZS5TSURFQkFSLCBmZz1QYWxldHRlLlNJREVCQVJfTVVURUQsIGFjdGl2ZWJhY2tncm91bmQ9UGFsZXR0ZS5TSURFQkFSX0FDVElWRSwKICAgICAgICAgICAgICAgIGFjdGl2ZWZvcmVncm91bmQ9UGFsZXR0ZS5TSURFQkFSX1RFWFQsIHJlbGllZj0iZmxhdCIsIGFuY2hvcj0idyIsCiAgICAgICAgICAgICAgICBmb250PUZvbnRzLkJPRFksIHBhZHg9MTYsIHBhZHk9NSwgY3Vyc29yPSJoYW5kMiIsCiAgICAgICAgICAgICkKICAgICAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKGJ0biwgbGFiZWxfa2V5KQogICAgICAgICAgICBidG4ucGFjayhmaWxsPSJ4IiwgcGFkeD04LCBwYWR5PTEpCiAgICAgICAgICAgIHNlbGYubmF2X2J1dHRvbnNba2V5XSA9IGJ0bgoKICAgICAgICAjIOejgeebmOeKtuaAgeWwj+WNoQogICAgICAgIGRpc2tfYm94ID0gdGsuRnJhbWUoc2VsZiwgYmc9IiMwRjE3MkEiLCBoaWdobGlnaHRiYWNrZ3JvdW5kPSIjMzM0MTU1IiwgaGlnaGxpZ2h0dGhpY2tuZXNzPTEpCiAgICAgICAgZGlza19ib3gucGFjayhmaWxsPSJ4IiwgcGFkeD0xNCwgcGFkeT0oMTIsIDApKQogICAgICAgIHNlbGYucmVnaXN0cnkuYmluZCgKICAgICAgICAgICAgdGsuTGFiZWwoZGlza19ib3gsIGJnPSIjMEYxNzJBIiwgZmc9UGFsZXR0ZS5TSURFQkFSX01VVEVELCBmb250PUZvbnRzLlNNQUxMKSwKICAgICAgICAgICAgInNpZGViYXIuZGlza190aXRsZSIsCiAgICAgICAgKS5wYWNrKGFuY2hvcj0idyIsIHBhZHg9MTAsIHBhZHk9KDgsIDQpKQogICAgICAgIHNlbGYuZGlza19yb3dzID0gW10KICAgICAgICBzZWxmLmRpc2tfbGFiZWxzID0gW10KICAgICAgICBmb3IgbGFiZWxfa2V5LCBjb2xvciBpbiAoKCJzaWRlYmFyLmRpc2tfc3lzdGVtIiwgUGFsZXR0ZS5BQ0NFTlQpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoInNpZGViYXIuZGlza190YXJnZXQiLCBQYWxldHRlLlNVQ0NFU1MpKToKICAgICAgICAgICAgcm93ID0gdGsuRnJhbWUoZGlza19ib3gsIGJnPSIjMEYxNzJBIikKICAgICAgICAgICAgcm93LnBhY2soZmlsbD0ieCIsIHBhZHg9MTAsIHBhZHk9KDAsIDgpKQogICAgICAgICAgICBzZWxmLmRpc2tfbGFiZWxzLmFwcGVuZChzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgICAgICB0ay5MYWJlbChyb3csIGJnPSIjMEYxNzJBIiwgZmc9UGFsZXR0ZS5TSURFQkFSX1RFWFQsIGZvbnQ9Rm9udHMuU01BTEwpLAogICAgICAgICAgICAgICAgbGFiZWxfa2V5LAogICAgICAgICAgICApKQogICAgICAgICAgICBzZWxmLmRpc2tfbGFiZWxzWy0xXS5wYWNrKGFuY2hvcj0idyIpCiAgICAgICAgICAgIHRyYWNrID0gdGsuRnJhbWUocm93LCBiZz0iIzMzNDE1NSIsIGhlaWdodD02KQogICAgICAgICAgICB0cmFjay5wYWNrKGZpbGw9IngiLCBwYWR5PSgzLCAzKSkKICAgICAgICAgICAgZmlsbCA9IHRrLkZyYW1lKHRyYWNrLCBiZz1jb2xvciwgaGVpZ2h0PTYpCiAgICAgICAgICAgIGZpbGwucGxhY2UocmVsd2lkdGg9MC4xLCByZWxoZWlnaHQ9MSkKICAgICAgICAgICAgY2FwdGlvbiA9IHRrLkxhYmVsKHJvdywgdGV4dD0i4oCUIiwgYmc9IiMwRjE3MkEiLCBmZz1QYWxldHRlLlNJREVCQVJfTVVURUQsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBmb250PUZvbnRzLlNNQUxMKQogICAgICAgICAgICBjYXB0aW9uLnBhY2soYW5jaG9yPSJ3IikKICAgICAgICAgICAgc2VsZi5kaXNrX3Jvd3MuYXBwZW5kKChmaWxsLCBjYXB0aW9uKSkKCiAgICAgICAgIyDnirbmgIHlvr3nq6DkuI7lhbPkuo4KICAgICAgICBzZWxmLnN0YXR1c19sYWJlbCA9IHRrLkxhYmVsKHNlbGYsIGJnPVBhbGV0dGUuU0lERUJBUiwgZmc9UGFsZXR0ZS5TSURFQkFSX01VVEVELAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZm9udD1Gb250cy5TTUFMTCwgYW5jaG9yPSJ3IikKICAgICAgICBzZWxmLnN0YXR1c19sYWJlbC5wYWNrKGZpbGw9IngiLCBwYWR4PTE4LCBwYWR5PSgxMCwgMCkpCiAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICB0ay5CdXR0b24oc2VsZiwgY29tbWFuZD1vbl9hYm91dCwgYmc9UGFsZXR0ZS5TSURFQkFSLAogICAgICAgICAgICAgICAgICAgICAgZmc9UGFsZXR0ZS5TSURFQkFSX01VVEVELCBhY3RpdmViYWNrZ3JvdW5kPVBhbGV0dGUuU0lERUJBUl9BQ1RJVkUsCiAgICAgICAgICAgICAgICAgICAgICBhY3RpdmVmb3JlZ3JvdW5kPVBhbGV0dGUuU0lERUJBUl9URVhULCByZWxpZWY9ImZsYXQiLCBhbmNob3I9InciLAogICAgICAgICAgICAgICAgICAgICAgZm9udD1Gb250cy5TTUFMTCwgcGFkeD0xNiwgcGFkeT00LCBjdXJzb3I9ImhhbmQyIiksCiAgICAgICAgICAgICJzaWRlYmFyLmFib3V0IiwKICAgICAgICApLnBhY2soZmlsbD0ieCIsIHBhZHg9OCwgcGFkeT0oNCwgMCkpCgogICAgICAgICMg5bem5LiL6KeS6K+t6KiA6YCJ5oup5Zmo77ya57Sn5YeR5Y+M5oyJ6ZKu77yM6YCC6YWNIDIyMHB4IOS+p+agj+W5tuS/neivgSA3NjAg6auY5bqm5YaF5a6M5pW05Y+v6KeBCiAgICAgICAgbGFuZ19yb3cgPSB0ay5GcmFtZShzZWxmLCBiZz1QYWxldHRlLlNJREVCQVIpCiAgICAgICAgbGFuZ19yb3cucGFjayhmaWxsPSJ4IiwgcGFkeD04LCBwYWR5PSgyLCA4KSkKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkxhYmVsKGxhbmdfcm93LCBiZz1QYWxldHRlLlNJREVCQVIsIGZnPVBhbGV0dGUuU0lERUJBUl9NVVRFRCwKICAgICAgICAgICAgICAgICAgICAgZm9udD1Gb250cy5TTUFMTCwgYW5jaG9yPSJ3IiksCiAgICAgICAgICAgICJzaWRlYmFyLmxhbmd1YWdlIiwKICAgICAgICApLnBhY2soc2lkZT0ibGVmdCIsIHBhZHg9KDgsIDYpKQogICAgICAgIGZvciBjb2RlLCBsYWJlbF9rZXkgaW4gKCgiemgiLCAibGFuZy56aF9zaG9ydCIpLCAoImVuIiwgImxhbmcuZW5fc2hvcnQiKSk6CiAgICAgICAgICAgIGJ0biA9IHRrLkJ1dHRvbigKICAgICAgICAgICAgICAgIGxhbmdfcm93LCBjb21tYW5kPWxhbWJkYSBjPWNvZGU6IHNlbGYub25fbGFuZyhjKSwKICAgICAgICAgICAgICAgIGJnPVBhbGV0dGUuU0lERUJBUiwgZmc9UGFsZXR0ZS5TSURFQkFSX01VVEVELAogICAgICAgICAgICAgICAgYWN0aXZlYmFja2dyb3VuZD1QYWxldHRlLlNJREVCQVJfQUNUSVZFLCBhY3RpdmVmb3JlZ3JvdW5kPVBhbGV0dGUuU0lERUJBUl9URVhULAogICAgICAgICAgICAgICAgcmVsaWVmPSJmbGF0IiwgZm9udD1Gb250cy5TTUFMTCwgd2lkdGg9NCwgcGFkeD02LCBwYWR5PTIsIGN1cnNvcj0iaGFuZDIiLAogICAgICAgICAgICApCiAgICAgICAgICAgIHNlbGYucmVnaXN0cnkuYmluZChidG4sIGxhYmVsX2tleSkKICAgICAgICAgICAgYnRuLnBhY2soc2lkZT0ibGVmdCIsIHBhZHg9KDAsIDQpKQogICAgICAgICAgICBzZWxmLmxhbmdfYnV0dG9uc1tjb2RlXSA9IGJ0bgoKICAgICAgICBzZWxmLnNldF9hY3RpdmUoc2VsZi5fYWN0aXZlX2tleSkKICAgICAgICBzZWxmLnNldF9zdGF0dXMoc2VsZi5fc3RhdHVzX2tleSwgc2VsZi5fc3RhdHVzX2NvbG9yLCAqKnNlbGYuX3N0YXR1c19rd2FyZ3MpCiAgICAgICAgc2VsZi5fc3luY19sYW5nX2J1dHRvbnMoKQoKICAgIGRlZiBfc3luY19sYW5nX2J1dHRvbnMoc2VsZik6CiAgICAgICAgY3VycmVudCA9IGdldF9sYW5nKCkKICAgICAgICBmb3IgY29kZSwgYnRuIGluIHNlbGYubGFuZ19idXR0b25zLml0ZW1zKCk6CiAgICAgICAgICAgIGFjdGl2ZSA9IGNvZGUgPT0gY3VycmVudAogICAgICAgICAgICBidG4uY29uZmlndXJlKAogICAgICAgICAgICAgICAgYmc9UGFsZXR0ZS5BQ0NFTlQgaWYgYWN0aXZlIGVsc2UgUGFsZXR0ZS5TSURFQkFSLAogICAgICAgICAgICAgICAgZmc9IiNGRkZGRkYiIGlmIGFjdGl2ZSBlbHNlIFBhbGV0dGUuU0lERUJBUl9NVVRFRCwKICAgICAgICAgICAgICAgIHN0YXRlPSJkaXNhYmxlZCIgaWYgc2VsZi5fYnVzeSBlbHNlICJub3JtYWwiLAogICAgICAgICAgICAgICAgY3Vyc29yPSJhcnJvdyIgaWYgc2VsZi5fYnVzeSBlbHNlICJoYW5kMiIsCiAgICAgICAgICAgICkKCiAgICBkZWYgc2V0X2J1c3koc2VsZiwgYnVzeSk6CiAgICAgICAgIiIi6L+Q6KGM5Lit56aB5q2i5YiH5o2i6K+t6KiA77yM6YG/5YWN55WM6Z2i5LiO6ISa5pys6K+t6KiA5LiN5LiA6Ie044CCIiIiCiAgICAgICAgc2VsZi5fYnVzeSA9IGJ1c3kKICAgICAgICBzZWxmLl9zeW5jX2xhbmdfYnV0dG9ucygpCgogICAgZGVmIHJlZnJlc2hfbGFuZ3VhZ2Uoc2VsZik6CiAgICAgICAgc2VsZi5yZWdpc3RyeS5yZWZyZXNoKCkKICAgICAgICBzZWxmLnNldF9hY3RpdmUoc2VsZi5fYWN0aXZlX2tleSkKICAgICAgICBzZWxmLnNldF9zdGF0dXMoc2VsZi5fc3RhdHVzX2tleSwgc2VsZi5fc3RhdHVzX2NvbG9yLCAqKnNlbGYuX3N0YXR1c19rd2FyZ3MpCiAgICAgICAgc2VsZi51cGRhdGVfZGlza3Moc2VsZi5fc3lzdGVtX2luZm8sIHNlbGYuX3RhcmdldF9pbmZvKQogICAgICAgIHNlbGYuX3N5bmNfbGFuZ19idXR0b25zKCkKCiAgICBkZWYgc2V0X2FjdGl2ZShzZWxmLCBrZXkpOgogICAgICAgIHNlbGYuX2FjdGl2ZV9rZXkgPSBrZXkKICAgICAgICBmb3IgbmFtZSwgYnRuIGluIHNlbGYubmF2X2J1dHRvbnMuaXRlbXMoKToKICAgICAgICAgICAgYWN0aXZlID0gbmFtZSA9PSBrZXkKICAgICAgICAgICAgYnRuLmNvbmZpZ3VyZShiZz1QYWxldHRlLlNJREVCQVJfQUNUSVZFIGlmIGFjdGl2ZSBlbHNlIFBhbGV0dGUuU0lERUJBUiwKICAgICAgICAgICAgICAgICAgICAgICAgICBmZz0iI0ZGRkZGRiIgaWYgYWN0aXZlIGVsc2UgUGFsZXR0ZS5TSURFQkFSX01VVEVEKQoKICAgIGRlZiBzZXRfc3RhdHVzKHNlbGYsIGtleSwgY29sb3I9Tm9uZSwgKiprd2FyZ3MpOgogICAgICAgIHNlbGYuX3N0YXR1c19rZXkgPSBrZXkKICAgICAgICBzZWxmLl9zdGF0dXNfa3dhcmdzID0ga3dhcmdzCiAgICAgICAgc2VsZi5fc3RhdHVzX2NvbG9yID0gY29sb3IKICAgICAgICBzZWxmLnN0YXR1c19sYWJlbC5jb25maWd1cmUoCiAgICAgICAgICAgIHRleHQ9dCgic2lkZWJhci5zdGF0dXNfcHJlZml4IiwgdGV4dD10KGtleSwgKiprd2FyZ3MpKSwKICAgICAgICAgICAgZmc9Y29sb3Igb3IgUGFsZXR0ZS5TSURFQkFSX01VVEVELAogICAgICAgICkKCiAgICBkZWYgdXBkYXRlX2Rpc2tzKHNlbGYsIHN5c3RlbV9pbmZvLCB0YXJnZXRfaW5mbyk6CiAgICAgICAgc2VsZi5fc3lzdGVtX2luZm8gPSBzeXN0ZW1faW5mbwogICAgICAgIHNlbGYuX3RhcmdldF9pbmZvID0gdGFyZ2V0X2luZm8KICAgICAgICBmb3IgKGZpbGwsIGNhcHRpb24pLCBpbmZvIGluIHppcChzZWxmLmRpc2tfcm93cywgKHN5c3RlbV9pbmZvLCB0YXJnZXRfaW5mbykpOgogICAgICAgICAgICBpZiBpbmZvOgogICAgICAgICAgICAgICAgZmlsbC5wbGFjZShyZWx3aWR0aD1tYXgoMC4wMSwgbWluKDEuMCwgaW5mb1sidXNlZF9wY3QiXSAvIDEwMC4wKSkpCiAgICAgICAgICAgICAgICBjYXB0aW9uLmNvbmZpZ3VyZSh0ZXh0PXQoInNpZGViYXIuZGlza19jYXB0aW9uIiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBkcml2ZT1pbmZvWyJkcml2ZSJdLCBmcmVlPWluZm9bImZyZWVfZ2IiXSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB0b3RhbD1pbmZvWyJ0b3RhbF9nYiJdKSkKICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgIGZpbGwucGxhY2UocmVsd2lkdGg9MC4wMSkKICAgICAgICAgICAgICAgIGNhcHRpb24uY29uZmlndXJlKHRleHQ9dCgic2lkZWJhci5kaXNrX3VuYXZhaWxhYmxlIikpCg==
+# -*- coding: utf-8 -*-
+"""左侧导航、磁盘状态栏与语言选择器。"""
+
+import tkinter as tk
+
+from i18n import TextRegistry, get_lang, t
+from theme import Fonts, Palette
+
+# 按实际操作顺序排列：配置 -> 预演 -> 执行 -> 清理 -> 扩展工具 -> 帮助
+STEPS = (
+    ("setup", "sidebar.nav.setup"),
+    ("preview", "sidebar.nav.preview"),
+    ("console", "sidebar.nav.console"),
+    ("cleanup_progress", "sidebar.nav.cleanup_progress"),
+    ("tools", "sidebar.nav.tools"),
+    ("guide", "sidebar.nav.guide"),
+)
+
+GROUP_HEADERS = {
+    0: "sidebar.group.flow",
+    4: "sidebar.group.extra",
+}
+
+
+class SidebarView(tk.Frame):
+    """深色侧边导航，负责步骤切换、状态展示与语言切换。"""
+
+    def __init__(self, master, on_select, on_about, on_lang, icon=None):
+        super().__init__(master, bg=Palette.SIDEBAR, width=220)
+        self.pack_propagate(False)
+        self.on_select = on_select
+        self.on_lang = on_lang
+        self.registry = TextRegistry()
+        self.nav_buttons = {}
+        self.lang_buttons = {}
+        self._active_key = "setup"
+        self._status_key = "sidebar.status_initial"
+        self._status_kwargs = {}
+        self._status_color = None
+        self._system_info = None
+        self._target_info = None
+        self._busy = False
+        self._build(icon, on_about)
+
+    def _build(self, icon, on_about):
+        head = tk.Frame(self, bg=Palette.SIDEBAR)
+        head.pack(fill="x", padx=16, pady=(12, 8))
+        if icon:
+            tk.Label(head, image=icon, bg=Palette.SIDEBAR).pack(anchor="w", pady=(0, 6))
+        tk.Label(head, text="WorkBuddy", bg=Palette.SIDEBAR, fg=Palette.SIDEBAR_TEXT,
+                 font=Fonts.H1).pack(anchor="w")
+        self.registry.bind(
+            tk.Label(head, bg=Palette.SIDEBAR, fg=Palette.SIDEBAR_MUTED,
+                     font=Fonts.SMALL),
+            "sidebar.subtitle",
+        ).pack(anchor="w", pady=(2, 0))
+
+        tk.Frame(self, bg="#334155", height=1).pack(fill="x", padx=16, pady=(0, 6))
+
+        for idx, (key, label_key) in enumerate(STEPS):
+            if idx in GROUP_HEADERS:
+                self.registry.bind(
+                    tk.Label(self, bg=Palette.SIDEBAR, fg="#64748B", font=Fonts.SMALL,
+                             anchor="w", padx=18, pady=2),
+                    GROUP_HEADERS[idx],
+                ).pack(fill="x", pady=(2, 0))
+            btn = tk.Button(
+                self, command=lambda k=key: self.on_select(k),
+                bg=Palette.SIDEBAR, fg=Palette.SIDEBAR_MUTED, activebackground=Palette.SIDEBAR_ACTIVE,
+                activeforeground=Palette.SIDEBAR_TEXT, relief="flat", anchor="w",
+                font=Fonts.BODY, padx=16, pady=5, cursor="hand2",
+            )
+            self.registry.bind(btn, label_key)
+            btn.pack(fill="x", padx=8, pady=1)
+            self.nav_buttons[key] = btn
+
+        # 磁盘状态小卡
+        disk_box = tk.Frame(self, bg="#0F172A", highlightbackground="#334155", highlightthickness=1)
+        disk_box.pack(fill="x", padx=14, pady=(12, 0))
+        self.registry.bind(
+            tk.Label(disk_box, bg="#0F172A", fg=Palette.SIDEBAR_MUTED, font=Fonts.SMALL),
+            "sidebar.disk_title",
+        ).pack(anchor="w", padx=10, pady=(8, 4))
+        self.disk_rows = []
+        self.disk_labels = []
+        for label_key, color in (("sidebar.disk_system", Palette.ACCENT),
+                                 ("sidebar.disk_target", Palette.SUCCESS)):
+            row = tk.Frame(disk_box, bg="#0F172A")
+            row.pack(fill="x", padx=10, pady=(0, 8))
+            self.disk_labels.append(self.registry.bind(
+                tk.Label(row, bg="#0F172A", fg=Palette.SIDEBAR_TEXT, font=Fonts.SMALL),
+                label_key,
+            ))
+            self.disk_labels[-1].pack(anchor="w")
+            track = tk.Frame(row, bg="#334155", height=6)
+            track.pack(fill="x", pady=(3, 3))
+            fill = tk.Frame(track, bg=color, height=6)
+            fill.place(relwidth=0.1, relheight=1)
+            caption = tk.Label(row, text="—", bg="#0F172A", fg=Palette.SIDEBAR_MUTED,
+                               font=Fonts.SMALL)
+            caption.pack(anchor="w")
+            self.disk_rows.append((fill, caption))
+
+        # 状态徽章与关于
+        self.status_label = tk.Label(self, bg=Palette.SIDEBAR, fg=Palette.SIDEBAR_MUTED,
+                                     font=Fonts.SMALL, anchor="w")
+        self.status_label.pack(fill="x", padx=18, pady=(10, 0))
+        self.registry.bind(
+            tk.Button(self, command=on_about, bg=Palette.SIDEBAR,
+                      fg=Palette.SIDEBAR_MUTED, activebackground=Palette.SIDEBAR_ACTIVE,
+                      activeforeground=Palette.SIDEBAR_TEXT, relief="flat", anchor="w",
+                      font=Fonts.SMALL, padx=16, pady=4, cursor="hand2"),
+            "sidebar.about",
+        ).pack(fill="x", padx=8, pady=(4, 0))
+
+        # 左下角语言选择器：紧凑双按钮，适配 220px 侧栏并保证 760 高度内完整可见
+        lang_row = tk.Frame(self, bg=Palette.SIDEBAR)
+        lang_row.pack(fill="x", padx=8, pady=(2, 8))
+        self.registry.bind(
+            tk.Label(lang_row, bg=Palette.SIDEBAR, fg=Palette.SIDEBAR_MUTED,
+                     font=Fonts.SMALL, anchor="w"),
+            "sidebar.language",
+        ).pack(side="left", padx=(8, 6))
+        for code, label_key in (("zh", "lang.zh_short"), ("en", "lang.en_short")):
+            btn = tk.Button(
+                lang_row, command=lambda c=code: self.on_lang(c),
+                bg=Palette.SIDEBAR, fg=Palette.SIDEBAR_MUTED,
+                activebackground=Palette.SIDEBAR_ACTIVE, activeforeground=Palette.SIDEBAR_TEXT,
+                relief="flat", font=Fonts.SMALL, width=4, padx=6, pady=2, cursor="hand2",
+            )
+            self.registry.bind(btn, label_key)
+            btn.pack(side="left", padx=(0, 4))
+            self.lang_buttons[code] = btn
+
+        self.set_active(self._active_key)
+        self.set_status(self._status_key, self._status_color, **self._status_kwargs)
+        self._sync_lang_buttons()
+
+    def _sync_lang_buttons(self):
+        current = get_lang()
+        for code, btn in self.lang_buttons.items():
+            active = code == current
+            btn.configure(
+                bg=Palette.ACCENT if active else Palette.SIDEBAR,
+                fg="#FFFFFF" if active else Palette.SIDEBAR_MUTED,
+                state="disabled" if self._busy else "normal",
+                cursor="arrow" if self._busy else "hand2",
+            )
+
+    def set_busy(self, busy):
+        """运行中禁止切换语言，避免界面与脚本语言不一致。"""
+        self._busy = busy
+        self._sync_lang_buttons()
+
+    def refresh_language(self):
+        self.registry.refresh()
+        self.set_active(self._active_key)
+        self.set_status(self._status_key, self._status_color, **self._status_kwargs)
+        self.update_disks(self._system_info, self._target_info)
+        self._sync_lang_buttons()
+
+    def set_active(self, key):
+        self._active_key = key
+        for name, btn in self.nav_buttons.items():
+            active = name == key
+            btn.configure(bg=Palette.SIDEBAR_ACTIVE if active else Palette.SIDEBAR,
+                          fg="#FFFFFF" if active else Palette.SIDEBAR_MUTED)
+
+    def set_status(self, key, color=None, **kwargs):
+        self._status_key = key
+        self._status_kwargs = kwargs
+        self._status_color = color
+        self.status_label.configure(
+            text=t("sidebar.status_prefix", text=t(key, **kwargs)),
+            fg=color or Palette.SIDEBAR_MUTED,
+        )
+
+    def update_disks(self, system_info, target_info):
+        self._system_info = system_info
+        self._target_info = target_info
+        for (fill, caption), info in zip(self.disk_rows, (system_info, target_info)):
+            if info:
+                fill.place(relwidth=max(0.01, min(1.0, info["used_pct"] / 100.0)))
+                caption.configure(text=t("sidebar.disk_caption",
+                                         drive=info["drive"], free=info["free_gb"],
+                                         total=info["total_gb"]))
+            else:
+                fill.place(relwidth=0.01)
+                caption.configure(text=t("sidebar.disk_unavailable"))

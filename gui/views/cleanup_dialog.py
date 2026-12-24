@@ -1,1 +1,89 @@
-IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIi5riF55CG5pa55byP6YCJ5oup5a+56K+d5qGG77ya5Zue5pS256uZ5oiW5rC45LmF5riF6Zmk44CCIiIiCgppbXBvcnQgdGtpbnRlciBhcyB0awoKZnJvbSBpMThuIGltcG9ydCBUZXh0UmVnaXN0cnksIHQKZnJvbSB0aGVtZSBpbXBvcnQgRm9udHMsIFBhbGV0dGUKCgpjbGFzcyBDbGVhbnVwQ2hvaWNlRGlhbG9nKHRrLlRvcGxldmVsKToKICAgICIiIuaooeaAgeWvueivneahhu+8jOi/lOWbniBjaG9pY2UgPSAncmVjeWNsZScgfCAncGVybWFuZW50JyB8IE5vbmXjgIIiIiIKCiAgICBkZWYgX19pbml0X18oc2VsZiwgcGFyZW50LCBzb3VyY2UsIHN5c3RlbV9mcmVlX2diPU5vbmUpOgogICAgICAgIHN1cGVyKCkuX19pbml0X18ocGFyZW50KQogICAgICAgIHNlbGYuY2hvaWNlID0gTm9uZQogICAgICAgIHNlbGYucmVnaXN0cnkgPSBUZXh0UmVnaXN0cnkoKQogICAgICAgIHNlbGYudGl0bGUodCgiY2xlYW51cF9kaWFsb2cudGl0bGUiKSkKICAgICAgICBzZWxmLmNvbmZpZ3VyZShiZz1QYWxldHRlLlNVUkZBQ0UpCiAgICAgICAgc2VsZi5yZXNpemFibGUoRmFsc2UsIEZhbHNlKQogICAgICAgIHNlbGYudHJhbnNpZW50KHBhcmVudCkKICAgICAgICBzZWxmLl9idWlsZChzb3VyY2UsIHN5c3RlbV9mcmVlX2diKQogICAgICAgIHNlbGYuZ3JhYl9zZXQoKQogICAgICAgIHNlbGYudXBkYXRlX2lkbGV0YXNrcygpCiAgICAgICAgeCA9IHBhcmVudC53aW5mb19yb290eCgpICsgKHBhcmVudC53aW5mb193aWR0aCgpIC0gNTAwKSAvLyAyCiAgICAgICAgeSA9IHBhcmVudC53aW5mb19yb290eSgpICsgKHBhcmVudC53aW5mb19oZWlnaHQoKSAtIDMxMCkgLy8gMgogICAgICAgIHNlbGYuZ2VvbWV0cnkoIjUwMHgzMTArJWQrJWQiICUgKG1heCgwLCB4KSwgbWF4KDAsIHkpKSkKICAgICAgICBzZWxmLndhaXRfd2luZG93KHNlbGYpCgogICAgZGVmIF9idWlsZChzZWxmLCBzb3VyY2UsIHN5c3RlbV9mcmVlX2diKToKICAgICAgICBoZWFkID0gdGsuRnJhbWUoc2VsZiwgYmc9UGFsZXR0ZS5TVVJGQUNFKQogICAgICAgIGhlYWQucGFjayhmaWxsPSJ4IiwgcGFkeD0yMCwgcGFkeT0oMTYsIDYpKQogICAgICAgIHNlbGYucmVnaXN0cnkuYmluZCgKICAgICAgICAgICAgdGsuTGFiZWwoaGVhZCwgYmc9UGFsZXR0ZS5TVVJGQUNFLCBmZz1QYWxldHRlLklOSywgZm9udD1Gb250cy5IMSksCiAgICAgICAgICAgICJjbGVhbnVwX2RpYWxvZy50aXRsZSIsCiAgICAgICAgKS5wYWNrKGFuY2hvcj0idyIpCiAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICB0ay5MYWJlbChoZWFkLCBiZz1QYWxldHRlLlNVUkZBQ0UsIGZnPVBhbGV0dGUuTVVURUQsIGZvbnQ9Rm9udHMuQk9EWSksCiAgICAgICAgICAgICJjbGVhbnVwX2RpYWxvZy5sYWJlbCIsCiAgICAgICAgKS5wYWNrKGFuY2hvcj0idyIsIHBhZHk9KDgsIDApKQogICAgICAgIHRrLkxhYmVsKGhlYWQsIHRleHQ9c291cmNlLCBiZz0iI0Y4RkFGQyIsIGZnPVBhbGV0dGUuSU5LLAogICAgICAgICAgICAgICAgIGZvbnQ9Rm9udHMuTU9OTywgcGFkeD04LCBwYWR5PTUsIHJlbGllZj0ic29saWQiKS5wYWNrKGZpbGw9IngiLCBwYWR5PSgzLCAwKSkKCiAgICAgICAgaWYgc3lzdGVtX2ZyZWVfZ2IgaXMgbm90IE5vbmU6CiAgICAgICAgICAgIHNlbGYucmVnaXN0cnkuYmluZCgKICAgICAgICAgICAgICAgIHRrLkxhYmVsKGhlYWQsIGJnPVBhbGV0dGUuU1VSRkFDRSwgZmc9UGFsZXR0ZS5NVVRFRCwgZm9udD1Gb250cy5TTUFMTCksCiAgICAgICAgICAgICAgICAiY2xlYW51cF9kaWFsb2cuZnJlZSIsIGdiPXN5c3RlbV9mcmVlX2diLAogICAgICAgICAgICApLnBhY2soYW5jaG9yPSJ3IiwgcGFkeT0oNiwgMCkpCgogICAgICAgIG9wdHMgPSB0ay5GcmFtZShzZWxmLCBiZz1QYWxldHRlLlNVUkZBQ0UpCiAgICAgICAgb3B0cy5wYWNrKGZpbGw9IngiLCBwYWR4PTIwLCBwYWR5PSgxMiwgMCkpCiAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICB0ay5CdXR0b24ob3B0cywgY29tbWFuZD1zZWxmLl9waWNrX3JlY3ljbGUsCiAgICAgICAgICAgICAgICAgICAgICBiZz1QYWxldHRlLkFDQ0VOVCwgZmc9UGFsZXR0ZS5TVVJGQUNFLAogICAgICAgICAgICAgICAgICAgICAgYWN0aXZlYmFja2dyb3VuZD1QYWxldHRlLkFDQ0VOVCwgYWN0aXZlZm9yZWdyb3VuZD1QYWxldHRlLlNVUkZBQ0UsCiAgICAgICAgICAgICAgICAgICAgICByZWxpZWY9ImZsYXQiLCBjdXJzb3I9ImhhbmQyIiwgZm9udD1Gb250cy5CVVRUT04sCiAgICAgICAgICAgICAgICAgICAgICBwYWR4PTE0LCBwYWR5PTgpLAogICAgICAgICAgICAiY2xlYW51cF9kaWFsb2cuYnRuX3JlY3ljbGUiLAogICAgICAgICkucGFjayhzaWRlPSJsZWZ0IiwgcGFkeD0oMCwgMTApKQogICAgICAgIHNlbGYucmVnaXN0cnkuYmluZCgKICAgICAgICAgICAgdGsuQnV0dG9uKG9wdHMsIGNvbW1hbmQ9c2VsZi5fcGlja19wZXJtYW5lbnQsCiAgICAgICAgICAgICAgICAgICAgICBiZz1QYWxldHRlLkRBTkdFUiwgZmc9UGFsZXR0ZS5TVVJGQUNFLAogICAgICAgICAgICAgICAgICAgICAgYWN0aXZlYmFja2dyb3VuZD1QYWxldHRlLkRBTkdFUiwgYWN0aXZlZm9yZWdyb3VuZD1QYWxldHRlLlNVUkZBQ0UsCiAgICAgICAgICAgICAgICAgICAgICByZWxpZWY9ImZsYXQiLCBjdXJzb3I9ImhhbmQyIiwgZm9udD1Gb250cy5CVVRUT04sCiAgICAgICAgICAgICAgICAgICAgICBwYWR4PTE0LCBwYWR5PTgpLAogICAgICAgICAgICAiY2xlYW51cF9kaWFsb2cuYnRuX3Blcm1hbmVudCIsCiAgICAgICAgKS5wYWNrKHNpZGU9ImxlZnQiKQogICAgICAgIHNlbGYucmVnaXN0cnkuYmluZCgKICAgICAgICAgICAgdGsuQnV0dG9uKG9wdHMsIGNvbW1hbmQ9c2VsZi5kZXN0cm95LAogICAgICAgICAgICAgICAgICAgICAgYmc9IiNGMUY1RjkiLCBmZz1QYWxldHRlLklOSywgYWN0aXZlYmFja2dyb3VuZD0iI0UyRThGMCIsCiAgICAgICAgICAgICAgICAgICAgICByZWxpZWY9ImZsYXQiLCBjdXJzb3I9ImhhbmQyIiwgZm9udD1Gb250cy5CT0RZLAogICAgICAgICAgICAgICAgICAgICAgcGFkeD0xNCwgcGFkeT04KSwKICAgICAgICAgICAgImNsZWFudXBfZGlhbG9nLmJ0bl9jYW5jZWwiLAogICAgICAgICkucGFjayhzaWRlPSJyaWdodCIpCgogICAgICAgIG5vdGUgPSB0ay5GcmFtZShzZWxmLCBiZz1QYWxldHRlLldBUk5JTkdfU09GVCkKICAgICAgICBub3RlLnBhY2soZmlsbD0ieCIsIHBhZHg9MjAsIHBhZHk9KDE0LCAwKSkKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkxhYmVsKG5vdGUsIGJnPVBhbGV0dGUuV0FSTklOR19TT0ZULCBmZz0iIzlBMzQxMiIsIGZvbnQ9Rm9udHMuU01BTEwsCiAgICAgICAgICAgICAgICAgICAgIGp1c3RpZnk9ImxlZnQiLCBwYWR4PTEwLCBwYWR5PTgpLAogICAgICAgICAgICAiY2xlYW51cF9kaWFsb2cubm90ZSIsCiAgICAgICAgKS5wYWNrKGFuY2hvcj0idyIpCgogICAgZGVmIF9waWNrX3JlY3ljbGUoc2VsZik6CiAgICAgICAgc2VsZi5jaG9pY2UgPSAicmVjeWNsZSIKICAgICAgICBzZWxmLmRlc3Ryb3koKQoKICAgIGRlZiBfcGlja19wZXJtYW5lbnQoc2VsZik6CiAgICAgICAgc2VsZi5jaG9pY2UgPSAicGVybWFuZW50IgogICAgICAgIHNlbGYuZGVzdHJveSgpCg==
+# -*- coding: utf-8 -*-
+"""清理方式选择对话框：回收站或永久清除。"""
+
+import tkinter as tk
+
+from i18n import TextRegistry, t
+from theme import Fonts, Palette
+
+
+class CleanupChoiceDialog(tk.Toplevel):
+    """模态对话框，返回 choice = 'recycle' | 'permanent' | None。"""
+
+    def __init__(self, parent, source, system_free_gb=None):
+        super().__init__(parent)
+        self.choice = None
+        self.registry = TextRegistry()
+        self.title(t("cleanup_dialog.title"))
+        self.configure(bg=Palette.SURFACE)
+        self.resizable(False, False)
+        self.transient(parent)
+        self._build(source, system_free_gb)
+        self.grab_set()
+        self.update_idletasks()
+        x = parent.winfo_rootx() + (parent.winfo_width() - 500) // 2
+        y = parent.winfo_rooty() + (parent.winfo_height() - 310) // 2
+        self.geometry("500x310+%d+%d" % (max(0, x), max(0, y)))
+        self.wait_window(self)
+
+    def _build(self, source, system_free_gb):
+        head = tk.Frame(self, bg=Palette.SURFACE)
+        head.pack(fill="x", padx=20, pady=(16, 6))
+        self.registry.bind(
+            tk.Label(head, bg=Palette.SURFACE, fg=Palette.INK, font=Fonts.H1),
+            "cleanup_dialog.title",
+        ).pack(anchor="w")
+        self.registry.bind(
+            tk.Label(head, bg=Palette.SURFACE, fg=Palette.MUTED, font=Fonts.BODY),
+            "cleanup_dialog.label",
+        ).pack(anchor="w", pady=(8, 0))
+        tk.Label(head, text=source, bg="#F8FAFC", fg=Palette.INK,
+                 font=Fonts.MONO, padx=8, pady=5, relief="solid").pack(fill="x", pady=(3, 0))
+
+        if system_free_gb is not None:
+            self.registry.bind(
+                tk.Label(head, bg=Palette.SURFACE, fg=Palette.MUTED, font=Fonts.SMALL),
+                "cleanup_dialog.free", gb=system_free_gb,
+            ).pack(anchor="w", pady=(6, 0))
+
+        opts = tk.Frame(self, bg=Palette.SURFACE)
+        opts.pack(fill="x", padx=20, pady=(12, 0))
+        self.registry.bind(
+            tk.Button(opts, command=self._pick_recycle,
+                      bg=Palette.ACCENT, fg=Palette.SURFACE,
+                      activebackground=Palette.ACCENT, activeforeground=Palette.SURFACE,
+                      relief="flat", cursor="hand2", font=Fonts.BUTTON,
+                      padx=14, pady=8),
+            "cleanup_dialog.btn_recycle",
+        ).pack(side="left", padx=(0, 10))
+        self.registry.bind(
+            tk.Button(opts, command=self._pick_permanent,
+                      bg=Palette.DANGER, fg=Palette.SURFACE,
+                      activebackground=Palette.DANGER, activeforeground=Palette.SURFACE,
+                      relief="flat", cursor="hand2", font=Fonts.BUTTON,
+                      padx=14, pady=8),
+            "cleanup_dialog.btn_permanent",
+        ).pack(side="left")
+        self.registry.bind(
+            tk.Button(opts, command=self.destroy,
+                      bg="#F1F5F9", fg=Palette.INK, activebackground="#E2E8F0",
+                      relief="flat", cursor="hand2", font=Fonts.BODY,
+                      padx=14, pady=8),
+            "cleanup_dialog.btn_cancel",
+        ).pack(side="right")
+
+        note = tk.Frame(self, bg=Palette.WARNING_SOFT)
+        note.pack(fill="x", padx=20, pady=(14, 0))
+        self.registry.bind(
+            tk.Label(note, bg=Palette.WARNING_SOFT, fg="#9A3412", font=Fonts.SMALL,
+                     justify="left", padx=10, pady=8),
+            "cleanup_dialog.note",
+        ).pack(anchor="w")
+
+    def _pick_recycle(self):
+        self.choice = "recycle"
+        self.destroy()
+
+    def _pick_permanent(self):
+        self.choice = "permanent"
+        self.destroy()

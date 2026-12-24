@@ -1,1 +1,51 @@
-IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIi5q2l6aqkIDA277ya5L2/55So6K+05piO44CCIiIiCgppbXBvcnQgdGtpbnRlciBhcyB0awpmcm9tIHRraW50ZXIgaW1wb3J0IHR0awoKZnJvbSBpMThuIGltcG9ydCBUZXh0UmVnaXN0cnksIHQKZnJvbSB0aGVtZSBpbXBvcnQgRm9udHMsIFBhbGV0dGUKCgpjbGFzcyBHdWlkZVZpZXcodGsuRnJhbWUpOgogICAgIiIi6Z2Z5oCB5L2/55So6K+05piO6KeG5Zu+44CCIiIiCgogICAgZGVmIF9faW5pdF9fKHNlbGYsIG1hc3Rlcik6CiAgICAgICAgc3VwZXIoKS5fX2luaXRfXyhtYXN0ZXIsIGJnPVBhbGV0dGUuQ0FOVkFTKQogICAgICAgIHNlbGYucmVnaXN0cnkgPSBUZXh0UmVnaXN0cnkoKQogICAgICAgIHNlbGYuX2J1aWxkKCkKCiAgICBkZWYgX2J1aWxkKHNlbGYpOgogICAgICAgIGJveCA9IHRrLkZyYW1lKHNlbGYsIGJnPVBhbGV0dGUuQ0FOVkFTKQogICAgICAgIGJveC5wYWNrKGZpbGw9IngiLCBwYWR4PTIwLCBwYWR5PSgxNiwgOCkpCiAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICB0ay5MYWJlbChib3gsIGJnPVBhbGV0dGUuQ0FOVkFTLCBmZz1QYWxldHRlLklOSywgZm9udD1Gb250cy5IMSksCiAgICAgICAgICAgICJndWlkZS50aXRsZSIsCiAgICAgICAgKS5wYWNrKGFuY2hvcj0idyIpCiAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICB0ay5MYWJlbChib3gsIGJnPVBhbGV0dGUuQ0FOVkFTLCBmZz1QYWxldHRlLk1VVEVELCBmb250PUZvbnRzLlNNQUxMKSwKICAgICAgICAgICAgImd1aWRlLnN1YnRpdGxlIiwKICAgICAgICApLnBhY2soYW5jaG9yPSJ3IiwgcGFkeT0oMiwgMCkpCgogICAgICAgIGNhcmQgPSB0ay5GcmFtZShzZWxmLCBiZz1QYWxldHRlLlNVUkZBQ0UsIGhpZ2hsaWdodGJhY2tncm91bmQ9UGFsZXR0ZS5CT1JERVIsCiAgICAgICAgICAgICAgICAgICAgICAgIGhpZ2hsaWdodHRoaWNrbmVzcz0xKQogICAgICAgIGNhcmQucGFjayhmaWxsPSJib3RoIiwgZXhwYW5kPVRydWUsIHBhZHg9MjAsIHBhZHk9KDAsIDE0KSkKICAgICAgICBzZWxmLnRleHQgPSB0ay5UZXh0KGNhcmQsIHdyYXA9IndvcmQiLCBiZz1QYWxldHRlLlNVUkZBQ0UsIGZnPVBhbGV0dGUuSU5LLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgZm9udD1Gb250cy5CT0RZLCBwYWR4PTE2LCBwYWR5PTEyLCBoZWlnaHQ9MTIpCiAgICAgICAgc2VsZi50ZXh0Ll9zY3JvbGxfdGFyZ2V0ID0gc2VsZi50ZXh0CiAgICAgICAgc2VsZi50ZXh0Lmluc2VydCgiMS4wIiwgdCgiZ3VpZGUudGV4dCIpKQogICAgICAgIHNlbGYudGV4dC5jb25maWd1cmUoc3RhdGU9ImRpc2FibGVkIikKICAgICAgICBzYiA9IHR0ay5TY3JvbGxiYXIoY2FyZCwgb3JpZW50PSJ2ZXJ0aWNhbCIsIGNvbW1hbmQ9c2VsZi50ZXh0Lnl2aWV3KQogICAgICAgIHNlbGYudGV4dC5jb25maWd1cmUoeXNjcm9sbGNvbW1hbmQ9c2Iuc2V0KQogICAgICAgIHNlbGYudGV4dC5wYWNrKHNpZGU9ImxlZnQiLCBmaWxsPSJib3RoIiwgZXhwYW5kPVRydWUsIHBhZHg9KDEsIDApLCBwYWR5PTEpCiAgICAgICAgc2IucGFjayhzaWRlPSJsZWZ0IiwgZmlsbD0ieSIsIHBhZHk9MSkKCiAgICBkZWYgcmVmcmVzaF9sYW5ndWFnZShzZWxmKToKICAgICAgICBzZWxmLnJlZ2lzdHJ5LnJlZnJlc2goKQogICAgICAgIHBvcyA9IHNlbGYudGV4dC55dmlldygpWzBdCiAgICAgICAgc2VsZi50ZXh0LmNvbmZpZ3VyZShzdGF0ZT0ibm9ybWFsIikKICAgICAgICBzZWxmLnRleHQuZGVsZXRlKCIxLjAiLCAiZW5kIikKICAgICAgICBzZWxmLnRleHQuaW5zZXJ0KCIxLjAiLCB0KCJndWlkZS50ZXh0IikpCiAgICAgICAgc2VsZi50ZXh0LmNvbmZpZ3VyZShzdGF0ZT0iZGlzYWJsZWQiKQogICAgICAgIHNlbGYudGV4dC55dmlld19tb3ZldG8ocG9zKQo=
+# -*- coding: utf-8 -*-
+"""步骤 06：使用说明。"""
+
+import tkinter as tk
+from tkinter import ttk
+
+from i18n import TextRegistry, t
+from theme import Fonts, Palette
+
+
+class GuideView(tk.Frame):
+    """静态使用说明视图。"""
+
+    def __init__(self, master):
+        super().__init__(master, bg=Palette.CANVAS)
+        self.registry = TextRegistry()
+        self._build()
+
+    def _build(self):
+        box = tk.Frame(self, bg=Palette.CANVAS)
+        box.pack(fill="x", padx=20, pady=(16, 8))
+        self.registry.bind(
+            tk.Label(box, bg=Palette.CANVAS, fg=Palette.INK, font=Fonts.H1),
+            "guide.title",
+        ).pack(anchor="w")
+        self.registry.bind(
+            tk.Label(box, bg=Palette.CANVAS, fg=Palette.MUTED, font=Fonts.SMALL),
+            "guide.subtitle",
+        ).pack(anchor="w", pady=(2, 0))
+
+        card = tk.Frame(self, bg=Palette.SURFACE, highlightbackground=Palette.BORDER,
+                        highlightthickness=1)
+        card.pack(fill="both", expand=True, padx=20, pady=(0, 14))
+        self.text = tk.Text(card, wrap="word", bg=Palette.SURFACE, fg=Palette.INK,
+                            font=Fonts.BODY, padx=16, pady=12, height=12)
+        self.text._scroll_target = self.text
+        self.text.insert("1.0", t("guide.text"))
+        self.text.configure(state="disabled")
+        sb = ttk.Scrollbar(card, orient="vertical", command=self.text.yview)
+        self.text.configure(yscrollcommand=sb.set)
+        self.text.pack(side="left", fill="both", expand=True, padx=(1, 0), pady=1)
+        sb.pack(side="left", fill="y", pady=1)
+
+    def refresh_language(self):
+        self.registry.refresh()
+        pos = self.text.yview()[0]
+        self.text.configure(state="normal")
+        self.text.delete("1.0", "end")
+        self.text.insert("1.0", t("guide.text"))
+        self.text.configure(state="disabled")
+        self.text.yview_moveto(pos)

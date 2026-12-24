@@ -1,1 +1,160 @@
-IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIi5q2l6aqkIDAy77ya6aKE5ryU5omr5o+P5LiO6L+B56e76aKE5rWL44CCIiIiCgppbXBvcnQgY3N2CmltcG9ydCBvcwppbXBvcnQgdGtpbnRlciBhcyB0awpmcm9tIHRraW50ZXIgaW1wb3J0IGZpbGVkaWFsb2csIG1lc3NhZ2Vib3gsIHR0awoKZnJvbSBpMThuIGltcG9ydCBUZXh0UmVnaXN0cnksIHQKZnJvbSBzY2FubmVyIGltcG9ydCBESVJfREVTQ1JJUFRJT05TLCBEaXJlY3RvcnlTY2FubmVyCmZyb20gdGhlbWUgaW1wb3J0IEZvbnRzLCBQYWxldHRlCgpIRUFESU5HUyA9ICgKICAgICgibmFtZSIsICJwcmV2aWV3LmhlYWQubmFtZSIsIDE4MCksCiAgICAoImRlc2MiLCAicHJldmlldy5oZWFkLmRlc2MiLCAxNTApLAogICAgKCJzaXplIiwgInByZXZpZXcuaGVhZC5zaXplIiwgODQpLAogICAgKCJmaWxlcyIsICJwcmV2aWV3LmhlYWQuZmlsZXMiLCA3NiksCiAgICAoInNoYXJlIiwgInByZXZpZXcuaGVhZC5zaGFyZSIsIDcyKSwKICAgICgiZGVzdCIsICJwcmV2aWV3LmhlYWQuZGVzdCIsIDIzMCksCikKCgpjbGFzcyBQcmV2aWV3Vmlldyh0ay5GcmFtZSk6CiAgICAiIiLlsZXnpLrnm67lvZXkvZPnp6/liIbluIPjgIHmlofku7bmlbDjgIHljaDmr5TkuI7ov4Hnp7vlkI7nqbrpl7TpooTmtYvjgIIiIiIKCiAgICBDT0xVTU5TID0gdHVwbGUoY29sIGZvciBjb2wsIF9rZXksIF93IGluIEhFQURJTkdTKQoKICAgIGRlZiBfX2luaXRfXyhzZWxmLCBtYXN0ZXIsIG9uX3NjYW4pOgogICAgICAgIHN1cGVyKCkuX19pbml0X18obWFzdGVyLCBiZz1QYWxldHRlLkNBTlZBUykKICAgICAgICBzZWxmLm9uX3NjYW4gPSBvbl9zY2FuCiAgICAgICAgc2VsZi5yZWdpc3RyeSA9IFRleHRSZWdpc3RyeSgpCiAgICAgICAgc2VsZi5yZXN1bHQgPSBOb25lCiAgICAgICAgc2VsZi50YXJnZXQgPSAiIgogICAgICAgIHNlbGYuX2Rpc2tfaW5mbyA9IE5vbmUKICAgICAgICBzZWxmLl9zdGF0ZSA9ICJpZGxlIgogICAgICAgIHNlbGYuX2J1aWxkKCkKCiAgICBkZWYgX2J1aWxkKHNlbGYpOgogICAgICAgIGJveCA9IHRrLkZyYW1lKHNlbGYsIGJnPVBhbGV0dGUuQ0FOVkFTKQogICAgICAgIGJveC5wYWNrKGZpbGw9IngiLCBwYWR4PTIwLCBwYWR5PSgxNiwgOCkpCiAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICB0ay5MYWJlbChib3gsIGJnPVBhbGV0dGUuQ0FOVkFTLCBmZz1QYWxldHRlLklOSywgZm9udD1Gb250cy5IMSksCiAgICAgICAgICAgICJwcmV2aWV3LnRpdGxlIiwKICAgICAgICApLnBhY2soYW5jaG9yPSJ3IikKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkxhYmVsKGJveCwgYmc9UGFsZXR0ZS5DQU5WQVMsIGZnPVBhbGV0dGUuTVVURUQsIGZvbnQ9Rm9udHMuU01BTEwpLAogICAgICAgICAgICAicHJldmlldy5zdWJ0aXRsZSIsCiAgICAgICAgKS5wYWNrKGFuY2hvcj0idyIsIHBhZHk9KDIsIDApKQoKICAgICAgICBiYXIgPSB0ay5GcmFtZShzZWxmLCBiZz1QYWxldHRlLkNBTlZBUykKICAgICAgICBiYXIucGFjayhmaWxsPSJ4IiwgcGFkeD0yMCwgcGFkeT0oMCwgOCkpCiAgICAgICAgc2VsZi5zY2FuX2J0biA9IHRrLkJ1dHRvbihiYXIsIGNvbW1hbmQ9c2VsZi5vbl9zY2FuLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYmc9UGFsZXR0ZS5BQ0NFTlQsIGZnPVBhbGV0dGUuU1VSRkFDRSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGFjdGl2ZWJhY2tncm91bmQ9UGFsZXR0ZS5BQ0NFTlQsIGFjdGl2ZWZvcmVncm91bmQ9UGFsZXR0ZS5TVVJGQUNFLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcmVsaWVmPSJmbGF0IiwgY3Vyc29yPSJoYW5kMiIsIGZvbnQ9Rm9udHMuQlVUVE9OLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcGFkeD0xMiwgcGFkeT01KQogICAgICAgIHNlbGYucmVnaXN0cnkuYmluZChzZWxmLnNjYW5fYnRuLCAicHJldmlldy5idG4uc2NhbiIpCiAgICAgICAgc2VsZi5zY2FuX2J0bi5wYWNrKHNpZGU9ImxlZnQiLCBwYWR4PSgwLCA4KSkKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkJ1dHRvbihiYXIsIGNvbW1hbmQ9c2VsZi5leHBvcnRfY3N2LAogICAgICAgICAgICAgICAgICAgICAgYmc9UGFsZXR0ZS5TVVJGQUNFLCBmZz1QYWxldHRlLklOSywgYWN0aXZlYmFja2dyb3VuZD0iI0YxRjVGOSIsCiAgICAgICAgICAgICAgICAgICAgICByZWxpZWY9ImZsYXQiLCBjdXJzb3I9ImhhbmQyIiwgZm9udD1Gb250cy5CT0RZLAogICAgICAgICAgICAgICAgICAgICAgcGFkeD0xMCwgcGFkeT01KSwKICAgICAgICAgICAgInByZXZpZXcuYnRuLmV4cG9ydCIsCiAgICAgICAgKS5wYWNrKHNpZGU9ImxlZnQiKQogICAgICAgIHNlbGYuaGludCA9IHRrLkxhYmVsKGJhciwgYmc9UGFsZXR0ZS5DQU5WQVMsIGZnPVBhbGV0dGUuTVVURUQsIGZvbnQ9Rm9udHMuQk9EWSkKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoc2VsZi5oaW50LCAicHJldmlldy5oaW50X2lkbGUiKQogICAgICAgIHNlbGYuaGludC5wYWNrKHNpZGU9InJpZ2h0IikKCiAgICAgICAgY2FyZCA9IHRrLkZyYW1lKHNlbGYsIGJnPVBhbGV0dGUuU1VSRkFDRSwgaGlnaGxpZ2h0YmFja2dyb3VuZD1QYWxldHRlLkJPUkRFUiwKICAgICAgICAgICAgICAgICAgICAgICAgaGlnaGxpZ2h0dGhpY2tuZXNzPTEpCiAgICAgICAgY2FyZC5wYWNrKGZpbGw9ImJvdGgiLCBleHBhbmQ9VHJ1ZSwgcGFkeD0yMCwgcGFkeT0oMCwgMTQpKQogICAgICAgIHNlbGYuc3VtbWFyeSA9IHRrLkxhYmVsKGNhcmQsIGJnPVBhbGV0dGUuQUNDRU5UX1NPRlQsIGZnPSIjMUU0MEFGIiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBmb250PUZvbnRzLkJPRFksIGFuY2hvcj0idyIsIHBhZHg9MTIsIHBhZHk9NykKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoc2VsZi5zdW1tYXJ5LCAicHJldmlldy5zdW1tYXJ5X2lkbGUiKQogICAgICAgIHNlbGYuc3VtbWFyeS5wYWNrKGZpbGw9IngiLCBwYWR4PTEwLCBwYWR5PSgxMCwgNikpCgogICAgICAgIHNlbGYudHJlZSA9IHR0ay5UcmVldmlldyhjYXJkLCBjb2x1bW5zPXNlbGYuQ09MVU1OUywgc2hvdz0iaGVhZGluZ3MiLCBoZWlnaHQ9OCkKICAgICAgICBzZWxmLnRyZWUuX3Njcm9sbF90YXJnZXQgPSBzZWxmLnRyZWUKICAgICAgICBmb3Iga2V5LCB0ZXh0X2tleSwgd2lkdGggaW4gSEVBRElOR1M6CiAgICAgICAgICAgIHNlbGYudHJlZS5oZWFkaW5nKGtleSwgdGV4dD10KHRleHRfa2V5KSkKICAgICAgICAgICAgc2VsZi50cmVlLmNvbHVtbihrZXksIHdpZHRoPXdpZHRoLCBhbmNob3I9InciKQogICAgICAgIHNjcm9sbCA9IHR0ay5TY3JvbGxiYXIoY2FyZCwgb3JpZW50PSJ2ZXJ0aWNhbCIsIGNvbW1hbmQ9c2VsZi50cmVlLnl2aWV3KQogICAgICAgIHNlbGYudHJlZS5jb25maWd1cmUoeXNjcm9sbGNvbW1hbmQ9c2Nyb2xsLnNldCkKICAgICAgICBzZWxmLnRyZWUucGFjayhzaWRlPSJsZWZ0IiwgZmlsbD0iYm90aCIsIGV4cGFuZD1UcnVlLCBwYWR4PSgxMCwgMCksIHBhZHk9KDAsIDEwKSkKICAgICAgICBzY3JvbGwucGFjayhzaWRlPSJsZWZ0IiwgZmlsbD0ieSIsIHBhZHk9KDAsIDEwKSkKCiAgICBkZWYgcmVmcmVzaF9sYW5ndWFnZShzZWxmKToKICAgICAgICBzZWxmLnJlZ2lzdHJ5LnJlZnJlc2goKQogICAgICAgIGZvciBrZXksIHRleHRfa2V5LCBfd2lkdGggaW4gSEVBRElOR1M6CiAgICAgICAgICAgIHNlbGYudHJlZS5oZWFkaW5nKGtleSwgdGV4dD10KHRleHRfa2V5KSkKICAgICAgICBidG5fc3RhdGUgPSBzZWxmLnNjYW5fYnRuWyJzdGF0ZSJdCiAgICAgICAgaWYgc2VsZi5fc3RhdGUgPT0gInNjYW5uaW5nIjoKICAgICAgICAgICAgc2VsZi5zZXRfc2Nhbm5pbmcoKQogICAgICAgIGVsaWYgc2VsZi5fc3RhdGUgPT0gImZhaWxlZCI6CiAgICAgICAgICAgIHNlbGYucmVuZGVyKE5vbmUsIHNlbGYudGFyZ2V0LCBzZWxmLl9kaXNrX2luZm8pCiAgICAgICAgZWxpZiBzZWxmLl9zdGF0ZSA9PSAiZG9uZSIgYW5kIHNlbGYucmVzdWx0IGlzIG5vdCBOb25lOgogICAgICAgICAgICBzZWxmLnJlbmRlcihzZWxmLnJlc3VsdCwgc2VsZi50YXJnZXQsIHNlbGYuX2Rpc2tfaW5mbykKICAgICAgICBzZWxmLnNjYW5fYnRuLmNvbmZpZ3VyZShzdGF0ZT1idG5fc3RhdGUpCgogICAgZGVmIHNldF9zY2FubmluZyhzZWxmKToKICAgICAgICBzZWxmLl9zdGF0ZSA9ICJzY2FubmluZyIKICAgICAgICBzZWxmLnNjYW5fYnRuLmNvbmZpZ3VyZShzdGF0ZT0iZGlzYWJsZWQiKQogICAgICAgIHNlbGYuaGludC5jb25maWd1cmUodGV4dD10KCJwcmV2aWV3LmhpbnRfc2Nhbm5pbmciKSwgZmc9UGFsZXR0ZS5BQ0NFTlQpCiAgICAgICAgc2VsZi5zdW1tYXJ5LmNvbmZpZ3VyZSh0ZXh0PXQoInByZXZpZXcuc3VtbWFyeV9zY2FubmluZyIpKQoKICAgIGRlZiByZW5kZXIoc2VsZiwgcmVzdWx0LCB0YXJnZXQsIGRpc2tfaW5mbyk6CiAgICAgICAgIiIi5riy5p+T5omr5o+P57uT5p6c5LiO6aKE5rWL5rGH5oC744CCIiIiCiAgICAgICAgc2VsZi5zY2FuX2J0bi5jb25maWd1cmUoc3RhdGU9Im5vcm1hbCIpCiAgICAgICAgZm9yIGl0ZW0gaW4gc2VsZi50cmVlLmdldF9jaGlsZHJlbigpOgogICAgICAgICAgICBzZWxmLnRyZWUuZGVsZXRlKGl0ZW0pCiAgICAgICAgaWYgcmVzdWx0IGlzIE5vbmU6CiAgICAgICAgICAgIHNlbGYuX3N0YXRlID0gImZhaWxlZCIKICAgICAgICAgICAgc2VsZi5fZGlza19pbmZvID0gZGlza19pbmZvCiAgICAgICAgICAgIHNlbGYuaGludC5jb25maWd1cmUodGV4dD10KCJwcmV2aWV3LmhpbnRfZmFpbGVkIiksIGZnPVBhbGV0dGUuREFOR0VSKQogICAgICAgICAgICBzZWxmLnN1bW1hcnkuY29uZmlndXJlKHRleHQ9dCgicHJldmlldy5zdW1tYXJ5X2ZhaWxlZCIpKQogICAgICAgICAgICByZXR1cm4KICAgICAgICBzZWxmLl9zdGF0ZSA9ICJkb25lIgogICAgICAgIHNlbGYucmVzdWx0ID0gcmVzdWx0CiAgICAgICAgc2VsZi50YXJnZXQgPSB0YXJnZXQKICAgICAgICBzZWxmLl9kaXNrX2luZm8gPSBkaXNrX2luZm8KICAgICAgICBkZXN0X2Jhc2UgPSBvcy5wYXRoLmJhc2VuYW1lKHRhcmdldCkKICAgICAgICBmb3Igcm93IGluIHJlc3VsdC5yb3dzOgogICAgICAgICAgICBkZXNjX2tleSA9IERJUl9ERVNDUklQVElPTlMuZ2V0KHJvd1sibmFtZSJdLCAic2Nhbm5lci5kZXNjLm90aGVyIikKICAgICAgICAgICAgc2VsZi50cmVlLmluc2VydCgiIiwgImVuZCIsIHZhbHVlcz0oCiAgICAgICAgICAgICAgICByb3dbIm5hbWUiXSwgdChkZXNjX2tleSksIERpcmVjdG9yeVNjYW5uZXIuZm9ybWF0X3NpemUocm93WyJzaXplIl0pLAogICAgICAgICAgICAgICAgIns6LH0iLmZvcm1hdChyb3dbImZpbGVzIl0pLCAiJS4xZiUlIiAlIHJvd1sic2hhcmUiXSwKICAgICAgICAgICAgICAgIGRlc3RfYmFzZSArICJcXCIgKyByb3dbIm5hbWUiXSwKICAgICAgICAgICAgKSkKICAgICAgICByb290X3NoYXJlID0gMTAwLjAgKiByZXN1bHQucm9vdF9ieXRlcyAvIHJlc3VsdC50b3RhbF9ieXRlcyBpZiByZXN1bHQudG90YWxfYnl0ZXMgZWxzZSAwLjAKICAgICAgICBzZWxmLnRyZWUuaW5zZXJ0KCIiLCAiZW5kIiwgdmFsdWVzPSgKICAgICAgICAgICAgdCgicHJldmlldy5yb290X3Jvd19uYW1lIiksIHQoInByZXZpZXcucm9vdF9yb3dfZGVzYyIpLAogICAgICAgICAgICBEaXJlY3RvcnlTY2FubmVyLmZvcm1hdF9zaXplKHJlc3VsdC5yb290X2J5dGVzKSwKICAgICAgICAgICAgIns6LH0iLmZvcm1hdChyZXN1bHQucm9vdF9maWxlcyksICIlLjFmJSUiICUgcm9vdF9zaGFyZSwgZGVzdF9iYXNlLAogICAgICAgICkpCiAgICAgICAgc2VsZi5zdW1tYXJ5LmNvbmZpZ3VyZSh0ZXh0PURpcmVjdG9yeVNjYW5uZXIuZm9yZWNhc3QocmVzdWx0LCB0YXJnZXQsIGRpc2tfaW5mbykpCiAgICAgICAgc2VsZi5oaW50LmNvbmZpZ3VyZSh0ZXh0PXQoInByZXZpZXcuaGludF9kb25lIiwgY291bnQ9bGVuKHJlc3VsdC5yb3dzKSksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBmZz1QYWxldHRlLlNVQ0NFU1MpCgogICAgZGVmIGV4cG9ydF9jc3Yoc2VsZik6CiAgICAgICAgaWYgbm90IHNlbGYudHJlZS5nZXRfY2hpbGRyZW4oKToKICAgICAgICAgICAgbWVzc2FnZWJveC5zaG93aW5mbyh0KCJwcmV2aWV3LmV4cG9ydF90aXRsZSIpLCB0KCJwcmV2aWV3LmV4cG9ydF9maXJzdCIpKQogICAgICAgICAgICByZXR1cm4KICAgICAgICBwYXRoID0gZmlsZWRpYWxvZy5hc2tzYXZlYXNmaWxlbmFtZSgKICAgICAgICAgICAgdGl0bGU9dCgicHJldmlldy5leHBvcnRfZGlhbG9nX3RpdGxlIiksIGRlZmF1bHRleHRlbnNpb249Ii5jc3YiLAogICAgICAgICAgICBmaWxldHlwZXM9Wyh0KCJwcmV2aWV3LmV4cG9ydF9maWxldHlwZSIpLCAiKi5jc3YiKV0sCiAgICAgICAgICAgIGluaXRpYWxmaWxlPSJ3b3JrYnVkZHktbWlncmF0ZS1saXN0LmNzdiIsCiAgICAgICAgKQogICAgICAgIGlmIG5vdCBwYXRoOgogICAgICAgICAgICByZXR1cm4KICAgICAgICB0cnk6CiAgICAgICAgICAgIHdpdGggb3BlbihwYXRoLCAidyIsIGVuY29kaW5nPSJ1dGYtOC1zaWciLCBuZXdsaW5lPSIiKSBhcyBmcDoKICAgICAgICAgICAgICAgIHdyaXRlciA9IGNzdi53cml0ZXIoZnApCiAgICAgICAgICAgICAgICB3cml0ZXIud3JpdGVyb3coW3Qoa2V5KSBmb3IgX2NvbCwga2V5LCBfdyBpbiBIRUFESU5HU10pCiAgICAgICAgICAgICAgICBmb3IgaXRlbSBpbiBzZWxmLnRyZWUuZ2V0X2NoaWxkcmVuKCk6CiAgICAgICAgICAgICAgICAgICAgd3JpdGVyLndyaXRlcm93KHNlbGYudHJlZS5pdGVtKGl0ZW0sICJ2YWx1ZXMiKSkKICAgICAgICAgICAgbWVzc2FnZWJveC5zaG93aW5mbyh0KCJwcmV2aWV3LmV4cG9ydF90aXRsZSIpLCB0KCJwcmV2aWV3LmV4cG9ydF9vayIsIHBhdGg9cGF0aCkpCiAgICAgICAgZXhjZXB0IE9TRXJyb3IgYXMgZXhjOgogICAgICAgICAgICBtZXNzYWdlYm94LnNob3dlcnJvcih0KCJwcmV2aWV3LmV4cG9ydF90aXRsZSIpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB0KCJwcmV2aWV3LmV4cG9ydF9mYWlsIiwgZXJyPXN0cihleGMpKSkK
+# -*- coding: utf-8 -*-
+"""步骤 02：预演扫描与迁移预测。"""
+
+import csv
+import os
+import tkinter as tk
+from tkinter import filedialog, messagebox, ttk
+
+from i18n import TextRegistry, t
+from scanner import DIR_DESCRIPTIONS, DirectoryScanner
+from theme import Fonts, Palette
+
+HEADINGS = (
+    ("name", "preview.head.name", 180),
+    ("desc", "preview.head.desc", 150),
+    ("size", "preview.head.size", 84),
+    ("files", "preview.head.files", 76),
+    ("share", "preview.head.share", 72),
+    ("dest", "preview.head.dest", 230),
+)
+
+
+class PreviewView(tk.Frame):
+    """展示目录体积分布、文件数、占比与迁移后空间预测。"""
+
+    COLUMNS = tuple(col for col, _key, _w in HEADINGS)
+
+    def __init__(self, master, on_scan):
+        super().__init__(master, bg=Palette.CANVAS)
+        self.on_scan = on_scan
+        self.registry = TextRegistry()
+        self.result = None
+        self.target = ""
+        self._disk_info = None
+        self._state = "idle"
+        self._build()
+
+    def _build(self):
+        box = tk.Frame(self, bg=Palette.CANVAS)
+        box.pack(fill="x", padx=20, pady=(16, 8))
+        self.registry.bind(
+            tk.Label(box, bg=Palette.CANVAS, fg=Palette.INK, font=Fonts.H1),
+            "preview.title",
+        ).pack(anchor="w")
+        self.registry.bind(
+            tk.Label(box, bg=Palette.CANVAS, fg=Palette.MUTED, font=Fonts.SMALL),
+            "preview.subtitle",
+        ).pack(anchor="w", pady=(2, 0))
+
+        bar = tk.Frame(self, bg=Palette.CANVAS)
+        bar.pack(fill="x", padx=20, pady=(0, 8))
+        self.scan_btn = tk.Button(bar, command=self.on_scan,
+                                  bg=Palette.ACCENT, fg=Palette.SURFACE,
+                                  activebackground=Palette.ACCENT, activeforeground=Palette.SURFACE,
+                                  relief="flat", cursor="hand2", font=Fonts.BUTTON,
+                                  padx=12, pady=5)
+        self.registry.bind(self.scan_btn, "preview.btn.scan")
+        self.scan_btn.pack(side="left", padx=(0, 8))
+        self.registry.bind(
+            tk.Button(bar, command=self.export_csv,
+                      bg=Palette.SURFACE, fg=Palette.INK, activebackground="#F1F5F9",
+                      relief="flat", cursor="hand2", font=Fonts.BODY,
+                      padx=10, pady=5),
+            "preview.btn.export",
+        ).pack(side="left")
+        self.hint = tk.Label(bar, bg=Palette.CANVAS, fg=Palette.MUTED, font=Fonts.BODY)
+        self.registry.bind(self.hint, "preview.hint_idle")
+        self.hint.pack(side="right")
+
+        card = tk.Frame(self, bg=Palette.SURFACE, highlightbackground=Palette.BORDER,
+                        highlightthickness=1)
+        card.pack(fill="both", expand=True, padx=20, pady=(0, 14))
+        self.summary = tk.Label(card, bg=Palette.ACCENT_SOFT, fg="#1E40AF",
+                                font=Fonts.BODY, anchor="w", padx=12, pady=7)
+        self.registry.bind(self.summary, "preview.summary_idle")
+        self.summary.pack(fill="x", padx=10, pady=(10, 6))
+
+        self.tree = ttk.Treeview(card, columns=self.COLUMNS, show="headings", height=8)
+        self.tree._scroll_target = self.tree
+        for key, text_key, width in HEADINGS:
+            self.tree.heading(key, text=t(text_key))
+            self.tree.column(key, width=width, anchor="w")
+        scroll = ttk.Scrollbar(card, orient="vertical", command=self.tree.yview)
+        self.tree.configure(yscrollcommand=scroll.set)
+        self.tree.pack(side="left", fill="both", expand=True, padx=(10, 0), pady=(0, 10))
+        scroll.pack(side="left", fill="y", pady=(0, 10))
+
+    def refresh_language(self):
+        self.registry.refresh()
+        for key, text_key, _width in HEADINGS:
+            self.tree.heading(key, text=t(text_key))
+        btn_state = self.scan_btn["state"]
+        if self._state == "scanning":
+            self.set_scanning()
+        elif self._state == "failed":
+            self.render(None, self.target, self._disk_info)
+        elif self._state == "done" and self.result is not None:
+            self.render(self.result, self.target, self._disk_info)
+        self.scan_btn.configure(state=btn_state)
+
+    def set_scanning(self):
+        self._state = "scanning"
+        self.scan_btn.configure(state="disabled")
+        self.hint.configure(text=t("preview.hint_scanning"), fg=Palette.ACCENT)
+        self.summary.configure(text=t("preview.summary_scanning"))
+
+    def render(self, result, target, disk_info):
+        """渲染扫描结果与预测汇总。"""
+        self.scan_btn.configure(state="normal")
+        for item in self.tree.get_children():
+            self.tree.delete(item)
+        if result is None:
+            self._state = "failed"
+            self._disk_info = disk_info
+            self.hint.configure(text=t("preview.hint_failed"), fg=Palette.DANGER)
+            self.summary.configure(text=t("preview.summary_failed"))
+            return
+        self._state = "done"
+        self.result = result
+        self.target = target
+        self._disk_info = disk_info
+        dest_base = os.path.basename(target)
+        for row in result.rows:
+            desc_key = DIR_DESCRIPTIONS.get(row["name"], "scanner.desc.other")
+            self.tree.insert("", "end", values=(
+                row["name"], t(desc_key), DirectoryScanner.format_size(row["size"]),
+                "{:,}".format(row["files"]), "%.1f%%" % row["share"],
+                dest_base + "\\" + row["name"],
+            ))
+        root_share = 100.0 * result.root_bytes / result.total_bytes if result.total_bytes else 0.0
+        self.tree.insert("", "end", values=(
+            t("preview.root_row_name"), t("preview.root_row_desc"),
+            DirectoryScanner.format_size(result.root_bytes),
+            "{:,}".format(result.root_files), "%.1f%%" % root_share, dest_base,
+        ))
+        self.summary.configure(text=DirectoryScanner.forecast(result, target, disk_info))
+        self.hint.configure(text=t("preview.hint_done", count=len(result.rows)),
+                            fg=Palette.SUCCESS)
+
+    def export_csv(self):
+        if not self.tree.get_children():
+            messagebox.showinfo(t("preview.export_title"), t("preview.export_first"))
+            return
+        path = filedialog.asksaveasfilename(
+            title=t("preview.export_dialog_title"), defaultextension=".csv",
+            filetypes=[(t("preview.export_filetype"), "*.csv")],
+            initialfile="workbuddy-migrate-list.csv",
+        )
+        if not path:
+            return
+        try:
+            with open(path, "w", encoding="utf-8-sig", newline="") as fp:
+                writer = csv.writer(fp)
+                writer.writerow([t(key) for _col, key, _w in HEADINGS])
+                for item in self.tree.get_children():
+                    writer.writerow(self.tree.item(item, "values"))
+            messagebox.showinfo(t("preview.export_title"), t("preview.export_ok", path=path))
+        except OSError as exc:
+            messagebox.showerror(t("preview.export_title"),
+                                 t("preview.export_fail", err=str(exc)))

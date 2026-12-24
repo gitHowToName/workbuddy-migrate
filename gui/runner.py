@@ -1,1 +1,216 @@
-IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIiUG93ZXJTaGVsbCDmoLjlv4PohJrmnKzmoaXmjqXlsYLjgIIKCkdVSSDkuI3nm7TmjqXlrp7njrDov4Hnp7vpgLvovpHvvIzlj6rotJ/otKPosIPnlKggY29yZS8g5LiL57uP6L+H6aqM6K+B55qE6ISa5pys77yMCuS/neivgeWbvuW9oueVjOmdouS4juWRveS7pOihjOaooeW8j+ihjOS4uuS4gOiHtOOAggoiIiIKCmltcG9ydCBvcwppbXBvcnQgc3VicHJvY2VzcwoKZnJvbSBpMThuIGltcG9ydCBnZXRfbGFuZwoKTk9fV0lORE9XID0gZ2V0YXR0cihzdWJwcm9jZXNzLCAiQ1JFQVRFX05PX1dJTkRPVyIsIDApCgoKY2xhc3MgU2NyaXB0UnVubmVyOgogICAgIiIi5bCB6KOF5qC45b+D6ISa5pys55qE5ZCM5q2l5LiO5rWB5byP6LCD55So44CCIiIiCgogICAgZGVmIF9faW5pdF9fKHNlbGYsIGNvcmVfZGlyLCBsYW5nPU5vbmUpOgogICAgICAgIHNlbGYuY29yZV9kaXIgPSBjb3JlX2RpcgogICAgICAgIHNlbGYubGFuZyA9IGxhbmcgb3IgZ2V0X2xhbmcoKQoKICAgIGRlZiBwYXRoKHNlbGYsIGZpbGVuYW1lKToKICAgICAgICByZXR1cm4gb3MucGF0aC5qb2luKHNlbGYuY29yZV9kaXIsIGZpbGVuYW1lKQoKICAgIGRlZiBfYmFzZV9jbWQoc2VsZiwgc2NyaXB0KToKICAgICAgICAiIiLnu5/kuIDmnoTpgKAgUG93ZXJTaGVsbCDlkb3ku6TvvIzlubbpmYTluKbkuI7nlYzpnaLkuIDoh7TnmoTor63oqIDlj4LmlbDjgIIiIiIKICAgICAgICByZXR1cm4gWwogICAgICAgICAgICAicG93ZXJzaGVsbCIsICItTm9Qcm9maWxlIiwgIi1FeGVjdXRpb25Qb2xpY3kiLCAiQnlwYXNzIiwKICAgICAgICAgICAgIi1GaWxlIiwgc2NyaXB0LCAiLUxhbmciLCBzZWxmLmxhbmcsCiAgICAgICAgXQoKICAgIGRlZiBydW4oc2VsZiwgZmlsZW5hbWUsIGV4dHJhPU5vbmUsIHN0ZGluX3RleHQ9Tm9uZSk6CiAgICAgICAgIiIi5ZCM5q2l5omn6KGM77yM6L+U5ZueIChyZXR1cm5jb2RlLCBzdGRvdXQsIHN0ZGVycinjgIIiIiIKICAgICAgICBjbWQgPSBzZWxmLl9iYXNlX2NtZChzZWxmLnBhdGgoZmlsZW5hbWUpKSArIChleHRyYSBvciBbXSkKICAgICAgICBwcm9jID0gc3VicHJvY2Vzcy5Qb3BlbigKICAgICAgICAgICAgY21kLAogICAgICAgICAgICBzdGRpbj1zdWJwcm9jZXNzLlBJUEUgaWYgc3RkaW5fdGV4dCBpcyBub3QgTm9uZSBlbHNlIHN1YnByb2Nlc3MuREVWTlVMTCwKICAgICAgICAgICAgc3Rkb3V0PXN1YnByb2Nlc3MuUElQRSwgc3RkZXJyPXN1YnByb2Nlc3MuUElQRSwKICAgICAgICAgICAgdGV4dD1UcnVlLCBlbmNvZGluZz0idXRmLTgiLCBlcnJvcnM9InJlcGxhY2UiLAogICAgICAgICAgICBjcmVhdGlvbmZsYWdzPU5PX1dJTkRPVywKICAgICAgICApCiAgICAgICAgb3V0LCBlcnIgPSBwcm9jLmNvbW11bmljYXRlKGlucHV0PXN0ZGluX3RleHQsIHRpbWVvdXQ9MzYwMCkKICAgICAgICByZXR1cm4gcHJvYy5yZXR1cm5jb2RlLCBvdXQgb3IgIiIsIGVyciBvciAiIgoKICAgIGRlZiBzdHJlYW0oc2VsZiwgZmlsZW5hbWUsIGV4dHJhLCBtc2dfcXVldWUpOgogICAgICAgICIiIua1geW8j+aJp+ihjO+8jOmAkOihjOaOqOmAgSAoImxvZyIsIGxpbmUpIOWIsOmYn+WIl++8jOi/lOWbnumAgOWHuueggeOAgiIiIgogICAgICAgIGNtZCA9IHNlbGYuX2Jhc2VfY21kKHNlbGYucGF0aChmaWxlbmFtZSkpICsgKGV4dHJhIG9yIFtdKQogICAgICAgIHByb2MgPSBzdWJwcm9jZXNzLlBvcGVuKAogICAgICAgICAgICBjbWQsIHN0ZGluPXN1YnByb2Nlc3MuREVWTlVMTCwgc3Rkb3V0PXN1YnByb2Nlc3MuUElQRSwgc3RkZXJyPXN1YnByb2Nlc3MuU1RET1VULAogICAgICAgICAgICB0ZXh0PVRydWUsIGVuY29kaW5nPSJ1dGYtOCIsIGVycm9ycz0icmVwbGFjZSIsIGJ1ZnNpemU9MSwKICAgICAgICAgICAgY3JlYXRpb25mbGFncz1OT19XSU5ET1csCiAgICAgICAgKQogICAgICAgIGZvciBsaW5lIGluIHByb2Muc3Rkb3V0OgogICAgICAgICAgICBtc2dfcXVldWUucHV0KCgibG9nIiwgbGluZS5yc3RyaXAoIlxyXG4iKSkpCiAgICAgICAgcHJvYy53YWl0KHRpbWVvdXQ9MzYwMCkKICAgICAgICByZXR1cm4gcHJvYy5yZXR1cm5jb2RlCgogICAgZGVmIG1pZ3JhdGUoc2VsZiwgc291cmNlLCB0YXJnZXQsIGVudl9vbmx5LCBtc2dfcXVldWUsIG9wdGlvbnM9Tm9uZSk6CiAgICAgICAgZXh0cmEgPSBbIi1Tb3VyY2UiLCBzb3VyY2UsICItVGFyZ2V0IiwgdGFyZ2V0XQogICAgICAgIGlmIGVudl9vbmx5OgogICAgICAgICAgICBleHRyYS5hcHBlbmQoIi1FbnZPbmx5IikKICAgICAgICBvcHRzID0gb3B0aW9ucyBvciB7fQogICAgICAgIGZsYWdfbWFwID0gKAogICAgICAgICAgICAoInNraXBfZW52IiwgIi1Ta2lwRW52IiksCiAgICAgICAgICAgICgic2tpcF9jb2RlYnVkZHlfZW52IiwgIi1Ta2lwQ29kZUJ1ZGR5RW52IiksCiAgICAgICAgICAgICgic2tpcF9icm9hZGNhc3QiLCAiLVNraXBCcm9hZGNhc3QiKSwKICAgICAgICAgICAgKCJza2lwX2xvY2tfcHJvYmUiLCAiLVNraXBMb2NrUHJvYmUiKSwKICAgICAgICAgICAgKCJmYXN0X3ZlcmlmeSIsICItRmFzdFZlcmlmeSIpLAogICAgICAgICkKICAgICAgICBmb3Iga2V5LCBmbGFnIGluIGZsYWdfbWFwOgogICAgICAgICAgICBpZiBvcHRzLmdldChrZXkpOgogICAgICAgICAgICAgICAgZXh0cmEuYXBwZW5kKGZsYWcpCiAgICAgICAgcmV0dXJuIHNlbGYuc3RyZWFtKCJtaWdyYXRlLnBzMSIsIGV4dHJhLCBtc2dfcXVldWUpCgogICAgZGVmIHJvbGxiYWNrKHNlbGYsIHNvdXJjZSwgbXNnX3F1ZXVlKToKICAgICAgICByZXR1cm4gc2VsZi5zdHJlYW0oInJvbGxiYWNrLnBzMSIsIFsiLVNvdXJjZSIsIHNvdXJjZV0sIG1zZ19xdWV1ZSkKCiAgICBkZWYgc2Nhbl9jbGVhbnVwKHNlbGYsIHNvdXJjZSk6CiAgICAgICAgcmV0dXJuIHNlbGYucnVuKCJjbGVhbnVwLWMtZm9sZGVyLnBzMSIsIFsiLVNvdXJjZSIsIHNvdXJjZV0pCgogICAgZGVmIGFwcGx5X2NsZWFudXAoc2VsZiwgc291cmNlLCBwZXJtYW5lbnQ9RmFsc2UpOgogICAgICAgIGV4dHJhID0gWyItU291cmNlIiwgc291cmNlLCAiLUNvbmZpcm0iXQogICAgICAgIGlmIHBlcm1hbmVudDoKICAgICAgICAgICAgZXh0cmEuYXBwZW5kKCItUGVybWFuZW50IikKICAgICAgICByZXR1cm4gc2VsZi5ydW4oImNsZWFudXAtYy1mb2xkZXIucHMxIiwgZXh0cmEsIHN0ZGluX3RleHQ9IllFU1xuIikKCiAgICBAc3RhdGljbWV0aG9kCiAgICBkZWYgcGFyc2VfcHJvZ3Jlc3MobGluZSk6CiAgICAgICAgIiIi6Kej5p6QIGNvcmUvY2xlYW51cC1jLWZvbGRlci5wczEg55qEIFBST0dSRVNTfCDooYzvvIzov5Tlm54gZGljdCDmiJYgTm9uZeOAgiIiIgogICAgICAgIGlmIG5vdCBsaW5lLnN0YXJ0c3dpdGgoIlBST0dSRVNTfCIpOgogICAgICAgICAgICByZXR1cm4gTm9uZQogICAgICAgIGluZm8gPSB7fQogICAgICAgIGZvciBwYXJ0IGluIGxpbmUuc3BsaXQoInwiKVsxOl06CiAgICAgICAgICAgIGlmICI9IiBub3QgaW4gcGFydDoKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGtleSwgdmFsdWUgPSBwYXJ0LnNwbGl0KCI9IiwgMSkKICAgICAgICAgICAgaWYga2V5IGluICgiZGVsZXRlZCIsICJ0b3RhbCIsICJmcmVlZCIsICJza2lwcGVkIik6CiAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgaW5mb1trZXldID0gaW50KHZhbHVlKQogICAgICAgICAgICAgICAgZXhjZXB0IFZhbHVlRXJyb3I6CiAgICAgICAgICAgICAgICAgICAgaW5mb1trZXldID0gMAogICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgaW5mb1trZXldID0gdmFsdWUKICAgICAgICByZXR1cm4gaW5mbyBpZiAicGhhc2UiIGluIGluZm8gZWxzZSBOb25lCgogICAgZGVmIGFwcGx5X2NsZWFudXBfc3RyZWFtKHNlbGYsIHNvdXJjZSwgcGVybWFuZW50LCBtc2dfcXVldWUpOgogICAgICAgICIiIua1geW8j+a4heeQhu+8mumAkOihjOaOqOmAgeaXpeW/l++8jOW5tuaKiiBQUk9HUkVTU3wg6KGM6Kej5p6Q5Li6ICgiY2xlYW51cF9wcm9ncmVzcyIsIGluZm8p44CCIiIiCiAgICAgICAgY21kID0gc2VsZi5fYmFzZV9jbWQoc2VsZi5wYXRoKCJjbGVhbnVwLWMtZm9sZGVyLnBzMSIpKSArIFsiLVNvdXJjZSIsIHNvdXJjZSwgIi1Db25maXJtIl0KICAgICAgICBpZiBwZXJtYW5lbnQ6CiAgICAgICAgICAgIGNtZC5hcHBlbmQoIi1QZXJtYW5lbnQiKQogICAgICAgIHByb2MgPSBzdWJwcm9jZXNzLlBvcGVuKAogICAgICAgICAgICBjbWQsCiAgICAgICAgICAgIHN0ZGluPXN1YnByb2Nlc3MuUElQRSwgc3Rkb3V0PXN1YnByb2Nlc3MuUElQRSwgc3RkZXJyPXN1YnByb2Nlc3MuU1RET1VULAogICAgICAgICAgICB0ZXh0PVRydWUsIGVuY29kaW5nPSJ1dGYtOCIsIGVycm9ycz0icmVwbGFjZSIsIGJ1ZnNpemU9MSwKICAgICAgICAgICAgY3JlYXRpb25mbGFncz1OT19XSU5ET1csCiAgICAgICAgKQogICAgICAgIHRyeToKICAgICAgICAgICAgcHJvYy5zdGRpbi53cml0ZSgiWUVTXG4iKQogICAgICAgICAgICBwcm9jLnN0ZGluLmZsdXNoKCkKICAgICAgICBleGNlcHQgT1NFcnJvcjoKICAgICAgICAgICAgcGFzcwogICAgICAgIGZpbmFsbHk6CiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIHByb2Muc3RkaW4uY2xvc2UoKQogICAgICAgICAgICBleGNlcHQgT1NFcnJvcjoKICAgICAgICAgICAgICAgIHBhc3MKICAgICAgICBmb3IgbGluZSBpbiBwcm9jLnN0ZG91dDoKICAgICAgICAgICAgdGV4dCA9IGxpbmUucnN0cmlwKCJcclxuIikKICAgICAgICAgICAgaW5mbyA9IHNlbGYucGFyc2VfcHJvZ3Jlc3ModGV4dCkKICAgICAgICAgICAgaWYgaW5mbyBpcyBub3QgTm9uZToKICAgICAgICAgICAgICAgIG1zZ19xdWV1ZS5wdXQoKCJjbGVhbnVwX3Byb2dyZXNzIiwgaW5mbykpCiAgICAgICAgICAgIGVsaWYgdGV4dC5zdHJpcCgpOgogICAgICAgICAgICAgICAgbXNnX3F1ZXVlLnB1dCgoImxvZyIsIHRleHQpKQogICAgICAgIHByb2Mud2FpdCh0aW1lb3V0PTM2MDApCiAgICAgICAgcmV0dXJuIHByb2MucmV0dXJuY29kZQoKICAgIGRlZiBydW5fdG9vbChzZWxmLCBzY3JpcHQsIGV4dHJhPU5vbmUsIG1zZ19xdWV1ZT1Ob25lLCBzdGRpbl90ZXh0PU5vbmUsIHByb2dyZXNzX2tpbmQ9InRvb2xfcHJvZ3Jlc3MiKToKICAgICAgICAiIiLpgJrnlKjlt6XlhbfohJrmnKzmtYHlvI/osIPnlKjvvJrop6PmnpAgUFJPR1JFU1N8IOihjOW5tuaOqOmAgeWIsOmYn+WIl+OAgiIiIgogICAgICAgIGNtZCA9IHNlbGYuX2Jhc2VfY21kKHNlbGYucGF0aChzY3JpcHQpKSArIChleHRyYSBvciBbXSkKICAgICAgICBwcm9jID0gc3VicHJvY2Vzcy5Qb3BlbigKICAgICAgICAgICAgY21kLAogICAgICAgICAgICBzdGRpbj1zdWJwcm9jZXNzLlBJUEUgaWYgc3RkaW5fdGV4dCBpcyBub3QgTm9uZSBlbHNlIHN1YnByb2Nlc3MuREVWTlVMTCwKICAgICAgICAgICAgc3Rkb3V0PXN1YnByb2Nlc3MuUElQRSwgc3RkZXJyPXN1YnByb2Nlc3MuU1RET1VULAogICAgICAgICAgICB0ZXh0PVRydWUsIGVuY29kaW5nPSJ1dGYtOCIsIGVycm9ycz0icmVwbGFjZSIsIGJ1ZnNpemU9MSwKICAgICAgICAgICAgY3JlYXRpb25mbGFncz1OT19XSU5ET1csCiAgICAgICAgKQogICAgICAgIGlmIHN0ZGluX3RleHQgaXMgbm90IE5vbmU6CiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIHByb2Muc3RkaW4ud3JpdGUoc3RkaW5fdGV4dCkKICAgICAgICAgICAgICAgIHByb2Muc3RkaW4uZmx1c2goKQogICAgICAgICAgICBleGNlcHQgT1NFcnJvcjoKICAgICAgICAgICAgICAgIHBhc3MKICAgICAgICAgICAgZmluYWxseToKICAgICAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgICAgICBwcm9jLnN0ZGluLmNsb3NlKCkKICAgICAgICAgICAgICAgIGV4Y2VwdCBPU0Vycm9yOgogICAgICAgICAgICAgICAgICAgIHBhc3MKICAgICAgICBmb3IgbGluZSBpbiBwcm9jLnN0ZG91dDoKICAgICAgICAgICAgdGV4dCA9IGxpbmUucnN0cmlwKCJcclxuIikKICAgICAgICAgICAgaW5mbyA9IHNlbGYucGFyc2VfcHJvZ3Jlc3ModGV4dCkKICAgICAgICAgICAgaWYgaW5mbyBpcyBub3QgTm9uZSBhbmQgbXNnX3F1ZXVlIGlzIG5vdCBOb25lOgogICAgICAgICAgICAgICAgbXNnX3F1ZXVlLnB1dCgocHJvZ3Jlc3Nfa2luZCwgaW5mbykpCiAgICAgICAgICAgIGVsaWYgdGV4dC5zdHJpcCgpIGFuZCBtc2dfcXVldWUgaXMgbm90IE5vbmU6CiAgICAgICAgICAgICAgICBtc2dfcXVldWUucHV0KCgibG9nIiwgdGV4dCkpCiAgICAgICAgcHJvYy53YWl0KHRpbWVvdXQ9NzIwMCkKICAgICAgICByZXR1cm4gcHJvYy5yZXR1cm5jb2RlCgogICAgZGVmIHBhcnRpYWxfbGlzdChzZWxmLCBzb3VyY2UsIHByZXNldD0icmVjb21tZW5kZWQiKToKICAgICAgICByZXR1cm4gc2VsZi5ydW4oInBhcnRpYWwtbWlncmF0ZS5wczEiLCBbIi1Tb3VyY2UiLCBzb3VyY2UsICItUHJlc2V0IiwgcHJlc2V0LCAiLUxpc3QiXSkKCiAgICBkZWYgcGFydGlhbF9taWdyYXRlKHNlbGYsIHNvdXJjZSwgdGFyZ2V0LCBzZWxlY3RlZCwgcHJlc2V0LCBtc2dfcXVldWUpOgogICAgICAgIGV4dHJhID0gWyItU291cmNlIiwgc291cmNlLCAiLVRhcmdldCIsIHRhcmdldCwgIi1Db25maXJtIiwgIi1QcmVzZXQiLCBwcmVzZXRdCiAgICAgICAgaWYgc2VsZWN0ZWQ6CiAgICAgICAgICAgIGV4dHJhICs9IFsiLVNlbGVjdGVkIiwgIiwiLmpvaW4oc2VsZWN0ZWQpXQogICAgICAgIHJldHVybiBzZWxmLnJ1bl90b29sKCJwYXJ0aWFsLW1pZ3JhdGUucHMxIiwgZXh0cmEsIG1zZ19xdWV1ZSkKCiAgICBkZWYgcGFydGlhbF9yb2xsYmFjayhzZWxmLCBzb3VyY2UsIG1zZ19xdWV1ZSk6CiAgICAgICAgcmV0dXJuIHNlbGYucnVuX3Rvb2woInBhcnRpYWwtbWlncmF0ZS5wczEiLCBbIi1Tb3VyY2UiLCBzb3VyY2UsICItUm9sbGJhY2siXSwgbXNnX3F1ZXVlKQoKICAgIGRlZiBhcmNoaXZlX2JhY2t1cChzZWxmLCBzb3VyY2UsIGFyY2hpdmUsIGRlbGV0ZV9iYWNrdXAsIHBlcm1hbmVudCwgbXNnX3F1ZXVlKToKICAgICAgICBleHRyYSA9IFsiLVNvdXJjZSIsIHNvdXJjZSwgIi1Db25maXJtIiwgIi1TdHJlYW0iXQogICAgICAgIGlmIGFyY2hpdmU6CiAgICAgICAgICAgIGV4dHJhICs9IFsiLUFyY2hpdmUiLCBhcmNoaXZlXQogICAgICAgIGlmIGRlbGV0ZV9iYWNrdXA6CiAgICAgICAgICAgIGV4dHJhLmFwcGVuZCgiLURlbGV0ZUJhY2t1cCIpCiAgICAgICAgaWYgcGVybWFuZW50OgogICAgICAgICAgICBleHRyYS5hcHBlbmQoIi1QZXJtYW5lbnQiKQogICAgICAgIHJldHVybiBzZWxmLnJ1bl90b29sKCJhcmNoaXZlLWJhY2t1cC5wczEiLCBleHRyYSwgbXNnX3F1ZXVlLCBzdGRpbl90ZXh0PSJZRVNcbiIpCgogICAgZGVmIHJlc3RvcmVfZGVmYXVsdChzZWxmLCBzb3VyY2UsIHRhcmdldCwgbXNnX3F1ZXVlKToKICAgICAgICBleHRyYSA9IFsiLUNvbmZpcm0iXQogICAgICAgIGlmIHNvdXJjZToKICAgICAgICAgICAgZXh0cmEgKz0gWyItU291cmNlIiwgc291cmNlXQogICAgICAgIGlmIHRhcmdldDoKICAgICAgICAgICAgZXh0cmEgKz0gWyItVGFyZ2V0IiwgdGFyZ2V0XQogICAgICAgIHJldHVybiBzZWxmLnJ1bl90b29sKCJyZXN0b3JlLWRlZmF1bHQucHMxIiwgZXh0cmEsIG1zZ19xdWV1ZSwgc3RkaW5fdGV4dD0iWUVTXG4iKQoKICAgIGRlZiBlbmFibGVfanVuY3Rpb24oc2VsZiwgc291cmNlLCB0YXJnZXQsIG1zZ19xdWV1ZSk6CiAgICAgICAgZXh0cmEgPSBbIi1Db25maXJtIl0KICAgICAgICBpZiBzb3VyY2U6CiAgICAgICAgICAgIGV4dHJhICs9IFsiLVNvdXJjZSIsIHNvdXJjZV0KICAgICAgICBpZiB0YXJnZXQ6CiAgICAgICAgICAgIGV4dHJhICs9IFsiLVRhcmdldCIsIHRhcmdldF0KICAgICAgICByZXR1cm4gc2VsZi5ydW5fdG9vbCgiZW5hYmxlLWp1bmN0aW9uLnBzMSIsIGV4dHJhLCBtc2dfcXVldWUsIHN0ZGluX3RleHQ9IllFU1xuIikKCiAgICBkZWYgdmVyaWZ5X2xpbmtzKHNlbGYsIHNvdXJjZSwgdGFyZ2V0KToKICAgICAgICBleHRyYSA9IFtdCiAgICAgICAgaWYgc291cmNlOgogICAgICAgICAgICBleHRyYSArPSBbIi1Tb3VyY2UiLCBzb3VyY2VdCiAgICAgICAgaWYgdGFyZ2V0OgogICAgICAgICAgICBleHRyYSArPSBbIi1UYXJnZXQiLCB0YXJnZXRdCiAgICAgICAgcmV0dXJuIHNlbGYucnVuKCJ2ZXJpZnktbGlua3MucHMxIiwgZXh0cmEpCgogICAgZGVmIHNlbGZfdGVzdChzZWxmLCBtc2dfcXVldWUpOgogICAgICAgIHJldHVybiBzZWxmLnJ1bl90b29sKCJzZWxmLXRlc3QucHMxIiwgW10sIG1zZ19xdWV1ZSkK
+# -*- coding: utf-8 -*-
+"""PowerShell 核心脚本桥接层。
+
+GUI 不直接实现迁移逻辑，只负责调用 core/ 下经过验证的脚本，
+保证图形界面与命令行模式行为一致。
+"""
+
+import os
+import subprocess
+
+from i18n import get_lang
+
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+class ScriptRunner:
+    """封装核心脚本的同步与流式调用。"""
+
+    def __init__(self, core_dir, lang=None):
+        self.core_dir = core_dir
+        self.lang = lang or get_lang()
+
+    def path(self, filename):
+        return os.path.join(self.core_dir, filename)
+
+    def _base_cmd(self, script):
+        """统一构造 PowerShell 命令，并附带与界面一致的语言参数。"""
+        return [
+            "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
+            "-File", script, "-Lang", self.lang,
+        ]
+
+    def run(self, filename, extra=None, stdin_text=None):
+        """同步执行，返回 (returncode, stdout, stderr)。"""
+        cmd = self._base_cmd(self.path(filename)) + (extra or [])
+        proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, encoding="utf-8", errors="replace",
+            creationflags=NO_WINDOW,
+        )
+        out, err = proc.communicate(input=stdin_text, timeout=3600)
+        return proc.returncode, out or "", err or ""
+
+    def stream(self, filename, extra, msg_queue):
+        """流式执行，逐行推送 ("log", line) 到队列，返回退出码。"""
+        cmd = self._base_cmd(self.path(filename)) + (extra or [])
+        proc = subprocess.Popen(
+            cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, encoding="utf-8", errors="replace", bufsize=1,
+            creationflags=NO_WINDOW,
+        )
+        for line in proc.stdout:
+            msg_queue.put(("log", line.rstrip("\r\n")))
+        proc.wait(timeout=3600)
+        return proc.returncode
+
+    def migrate(self, source, target, env_only, msg_queue, options=None):
+        extra = ["-Source", source, "-Target", target]
+        if env_only:
+            extra.append("-EnvOnly")
+        opts = options or {}
+        flag_map = (
+            ("skip_env", "-SkipEnv"),
+            ("skip_codebuddy_env", "-SkipCodeBuddyEnv"),
+            ("skip_broadcast", "-SkipBroadcast"),
+            ("skip_lock_probe", "-SkipLockProbe"),
+            ("fast_verify", "-FastVerify"),
+        )
+        for key, flag in flag_map:
+            if opts.get(key):
+                extra.append(flag)
+        return self.stream("migrate.ps1", extra, msg_queue)
+
+    def rollback(self, source, msg_queue):
+        return self.stream("rollback.ps1", ["-Source", source], msg_queue)
+
+    def scan_cleanup(self, source):
+        return self.run("cleanup-c-folder.ps1", ["-Source", source])
+
+    def apply_cleanup(self, source, permanent=False):
+        extra = ["-Source", source, "-Confirm"]
+        if permanent:
+            extra.append("-Permanent")
+        return self.run("cleanup-c-folder.ps1", extra, stdin_text="YES\n")
+
+    @staticmethod
+    def parse_progress(line):
+        """解析 core/cleanup-c-folder.ps1 的 PROGRESS| 行，返回 dict 或 None。"""
+        if not line.startswith("PROGRESS|"):
+            return None
+        info = {}
+        for part in line.split("|")[1:]:
+            if "=" not in part:
+                continue
+            key, value = part.split("=", 1)
+            if key in ("deleted", "total", "freed", "skipped"):
+                try:
+                    info[key] = int(value)
+                except ValueError:
+                    info[key] = 0
+            else:
+                info[key] = value
+        return info if "phase" in info else None
+
+    def apply_cleanup_stream(self, source, permanent, msg_queue):
+        """流式清理：逐行推送日志，并把 PROGRESS| 行解析为 ("cleanup_progress", info)。"""
+        cmd = self._base_cmd(self.path("cleanup-c-folder.ps1")) + ["-Source", source, "-Confirm"]
+        if permanent:
+            cmd.append("-Permanent")
+        proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, encoding="utf-8", errors="replace", bufsize=1,
+            creationflags=NO_WINDOW,
+        )
+        try:
+            proc.stdin.write("YES\n")
+            proc.stdin.flush()
+        except OSError:
+            pass
+        finally:
+            try:
+                proc.stdin.close()
+            except OSError:
+                pass
+        for line in proc.stdout:
+            text = line.rstrip("\r\n")
+            info = self.parse_progress(text)
+            if info is not None:
+                msg_queue.put(("cleanup_progress", info))
+            elif text.strip():
+                msg_queue.put(("log", text))
+        proc.wait(timeout=3600)
+        return proc.returncode
+
+    def run_tool(self, script, extra=None, msg_queue=None, stdin_text=None, progress_kind="tool_progress"):
+        """通用工具脚本流式调用：解析 PROGRESS| 行并推送到队列。"""
+        cmd = self._base_cmd(self.path(script)) + (extra or [])
+        proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, encoding="utf-8", errors="replace", bufsize=1,
+            creationflags=NO_WINDOW,
+        )
+        if stdin_text is not None:
+            try:
+                proc.stdin.write(stdin_text)
+                proc.stdin.flush()
+            except OSError:
+                pass
+            finally:
+                try:
+                    proc.stdin.close()
+                except OSError:
+                    pass
+        for line in proc.stdout:
+            text = line.rstrip("\r\n")
+            info = self.parse_progress(text)
+            if info is not None and msg_queue is not None:
+                msg_queue.put((progress_kind, info))
+            elif text.strip() and msg_queue is not None:
+                msg_queue.put(("log", text))
+        proc.wait(timeout=7200)
+        return proc.returncode
+
+    def partial_list(self, source, preset="recommended"):
+        return self.run("partial-migrate.ps1", ["-Source", source, "-Preset", preset, "-List"])
+
+    def partial_migrate(self, source, target, selected, preset, msg_queue):
+        extra = ["-Source", source, "-Target", target, "-Confirm", "-Preset", preset]
+        if selected:
+            extra += ["-Selected", ",".join(selected)]
+        return self.run_tool("partial-migrate.ps1", extra, msg_queue)
+
+    def partial_rollback(self, source, msg_queue):
+        return self.run_tool("partial-migrate.ps1", ["-Source", source, "-Rollback"], msg_queue)
+
+    def archive_backup(self, source, archive, delete_backup, permanent, msg_queue):
+        extra = ["-Source", source, "-Confirm", "-Stream"]
+        if archive:
+            extra += ["-Archive", archive]
+        if delete_backup:
+            extra.append("-DeleteBackup")
+        if permanent:
+            extra.append("-Permanent")
+        return self.run_tool("archive-backup.ps1", extra, msg_queue, stdin_text="YES\n")
+
+    def restore_default(self, source, target, msg_queue):
+        extra = ["-Confirm"]
+        if source:
+            extra += ["-Source", source]
+        if target:
+            extra += ["-Target", target]
+        return self.run_tool("restore-default.ps1", extra, msg_queue, stdin_text="YES\n")
+
+    def enable_junction(self, source, target, msg_queue):
+        extra = ["-Confirm"]
+        if source:
+            extra += ["-Source", source]
+        if target:
+            extra += ["-Target", target]
+        return self.run_tool("enable-junction.ps1", extra, msg_queue, stdin_text="YES\n")
+
+    def verify_links(self, source, target):
+        extra = []
+        if source:
+            extra += ["-Source", source]
+        if target:
+            extra += ["-Target", target]
+        return self.run("verify-links.ps1", extra)
+
+    def self_test(self, msg_queue):
+        return self.run_tool("self-test.ps1", [], msg_queue)

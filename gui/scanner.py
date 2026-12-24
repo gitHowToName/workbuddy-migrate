@@ -1,1 +1,139 @@
-IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIi5rqQ55uu5b2V5L2T56ev5omr5o+P5LiO6L+B56e76aKE5rWL44CCCgrkvb/nlKggb3Muc2NhbmRpciDov63ku6PpgY3ljobvvIzot7Pov4fph43op6PmnpDngrnvvIzpgb/lhY3lhajph4/pgJLlvZLpgY3ljoblr7zoh7TnmoTljaHpob/jgIIKIiIiCgppbXBvcnQgb3MKZnJvbSBkYXRhY2xhc3NlcyBpbXBvcnQgZGF0YWNsYXNzLCBmaWVsZAoKZnJvbSBpMThuIGltcG9ydCB0CgojIOebruW9leWQjSAtPiBpMThuIOmUru+8m+WxleekuuaXtuaMieW9k+WJjeivreiogOino+aekApESVJfREVTQ1JJUFRJT05TID0gewogICAgIndvcmtzcGFjZSI6ICJzY2FubmVyLmRlc2Mud29ya3NwYWNlIiwKICAgICJiaW5hcmllcyI6ICJzY2FubmVyLmRlc2MuYmluYXJpZXMiLAogICAgInZlbmRvciI6ICJzY2FubmVyLmRlc2MudmVuZG9yIiwKICAgICJhcHAiOiAic2Nhbm5lci5kZXNjLmFwcCIsCiAgICAibG9ncyI6ICJzY2FubmVyLmRlc2MubG9ncyIsCiAgICAicGx1Z2lucyI6ICJzY2FubmVyLmRlc2MucGx1Z2lucyIsCiAgICAicHJvamVjdHMiOiAic2Nhbm5lci5kZXNjLnByb2plY3RzIiwKICAgICJibG9icyI6ICJzY2FubmVyLmRlc2MuYmxvYnMiLAogICAgImNhY2hlIjogInNjYW5uZXIuZGVzYy5jYWNoZSIsCiAgICAidHJhY2VzIjogInNjYW5uZXIuZGVzYy50cmFjZXMiLAogICAgInNlc3Npb25zIjogInNjYW5uZXIuZGVzYy5zZXNzaW9ucyIsCiAgICAibWVtb3J5IjogInNjYW5uZXIuZGVzYy5tZW1vcnkiLAogICAgImF1dGgiOiAic2Nhbm5lci5kZXNjLmF1dGgiLAogICAgInNraWxscyI6ICJzY2FubmVyLmRlc2Muc2tpbGxzIiwKICAgICJzZWN1cml0eSI6ICJzY2FubmVyLmRlc2Muc2VjdXJpdHkiLAogICAgImNsaXBib2FyZC1pbWFnZXMiOiAic2Nhbm5lci5kZXNjLmNsaXBib2FyZC1pbWFnZXMiLAogICAgImFydGlmYWN0LWluZGV4IjogInNjYW5uZXIuZGVzYy5hcnRpZmFjdC1pbmRleCIsCiAgICAiY2hhbmdlcy1kZXRhaWwiOiAic2Nhbm5lci5kZXNjLmNoYW5nZXMtZGV0YWlsIiwKICAgICJjaGFuZ2VzLWluZGV4IjogInNjYW5uZXIuZGVzYy5jaGFuZ2VzLWluZGV4IiwKICAgICJmaWxlLWhpc3RvcnkiOiAic2Nhbm5lci5kZXNjLmZpbGUtaGlzdG9yeSIsCiAgICAiZmlsZS10cmVlLW1hbmlmZXN0cyI6ICJzY2FubmVyLmRlc2MuZmlsZS10cmVlLW1hbmlmZXN0cyIsCiAgICAibmF0aXZlLXJ1bnRpbWVzIjogInNjYW5uZXIuZGVzYy5uYXRpdmUtcnVudGltZXMiLAogICAgImltYS1maWxlLXZpZXdlciI6ICJzY2FubmVyLmRlc2MuaW1hLWZpbGUtdmlld2VyIiwKICAgICJjb25uZWN0b3JzLW1hcmtldHBsYWNlIjogInNjYW5uZXIuZGVzYy5jb25uZWN0b3JzLW1hcmtldHBsYWNlIiwKICAgICJhdWRpdC1sb2ciOiAic2Nhbm5lci5kZXNjLmF1ZGl0LWxvZyIsCn0KCgpAZGF0YWNsYXNzCmNsYXNzIFNjYW5SZXN1bHQ6CiAgICAiIiLkuIDmrKHmiavmj4/nmoTnu5PmnpzjgIIiIiIKICAgIHJvd3M6IGxpc3QgPSBmaWVsZChkZWZhdWx0X2ZhY3Rvcnk9bGlzdCkKICAgIHJvb3RfYnl0ZXM6IGludCA9IDAKICAgIHJvb3RfZmlsZXM6IGludCA9IDAKICAgIHRvdGFsX2J5dGVzOiBpbnQgPSAwCiAgICB0b3RhbF9maWxlczogaW50ID0gMAogICAgZXJyb3JzOiBsaXN0ID0gZmllbGQoZGVmYXVsdF9mYWN0b3J5PWxpc3QpCgoKY2xhc3MgRGlyZWN0b3J5U2Nhbm5lcjoKICAgICIiIumhtuWxguWtkOebruW9leS9k+enr+e7n+iuoeWZqOOAgiIiIgoKICAgIGRlZiBfX2luaXRfXyhzZWxmLCByb290LCBkZXNjX21hcD1Ob25lKToKICAgICAgICBzZWxmLnJvb3QgPSByb290CiAgICAgICAgc2VsZi5kZXNjX21hcCA9IGRlc2NfbWFwIGlmIGRlc2NfbWFwIGlzIG5vdCBOb25lIGVsc2UgRElSX0RFU0NSSVBUSU9OUwoKICAgIGRlZiBzY2FuKHNlbGYpOgogICAgICAgICIiIui/lOWbniBTY2FuUmVzdWx077yb5peg5rOV6K+75Y+W55qE5p2h55uu5Lya6K6w5YWlIGVycm9yc++8jOe7neS4jemdmem7mOa8j+aJq+OAgiIiIgogICAgICAgIHJvd3MgPSBbXQogICAgICAgIHJvb3RfYnl0ZXMgPSAwCiAgICAgICAgcm9vdF9maWxlcyA9IDAKICAgICAgICBlcnJvcnMgPSBbXQogICAgICAgIHRyeToKICAgICAgICAgICAgZW50cmllcyA9IGxpc3Qob3Muc2NhbmRpcihzZWxmLnJvb3QpKQogICAgICAgIGV4Y2VwdCBPU0Vycm9yIGFzIGV4YzoKICAgICAgICAgICAgcmFpc2UgT1NFcnJvcih0KCJzY2FubmVyLnJlYWRfZmFpbGVkIiwgcGF0aD1zZWxmLnJvb3QsIGVycj1zdHIoZXhjKSkpCiAgICAgICAgZm9yIGVudHJ5IGluIGVudHJpZXM6CiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGlmIGVudHJ5LmlzX2Rpcihmb2xsb3dfc3ltbGlua3M9RmFsc2UpOgogICAgICAgICAgICAgICAgICAgIHNpemUsIGNvdW50LCBzdWJfZXJyb3JzID0gc2VsZi5fd2FsayhlbnRyeS5wYXRoKQogICAgICAgICAgICAgICAgICAgIGVycm9ycy5leHRlbmQoc3ViX2Vycm9ycykKICAgICAgICAgICAgICAgICAgICByb3dzLmFwcGVuZCh7CiAgICAgICAgICAgICAgICAgICAgICAgICJuYW1lIjogZW50cnkubmFtZSwKICAgICAgICAgICAgICAgICAgICAgICAgImRlc2MiOiB0KHNlbGYuZGVzY19tYXAuZ2V0KGVudHJ5Lm5hbWUsICJzY2FubmVyLmRlc2Mub3RoZXIiKSksCiAgICAgICAgICAgICAgICAgICAgICAgICJzaXplIjogc2l6ZSwKICAgICAgICAgICAgICAgICAgICAgICAgImZpbGVzIjogY291bnQsCiAgICAgICAgICAgICAgICAgICAgICAgICJzaGFyZSI6IDAuMCwKICAgICAgICAgICAgICAgICAgICB9KQogICAgICAgICAgICAgICAgZWxpZiBlbnRyeS5pc19maWxlKGZvbGxvd19zeW1saW5rcz1GYWxzZSk6CiAgICAgICAgICAgICAgICAgICAgcm9vdF9maWxlcyArPSAxCiAgICAgICAgICAgICAgICAgICAgcm9vdF9ieXRlcyArPSBlbnRyeS5zdGF0KGZvbGxvd19zeW1saW5rcz1GYWxzZSkuc3Rfc2l6ZQogICAgICAgICAgICBleGNlcHQgT1NFcnJvciBhcyBleGM6CiAgICAgICAgICAgICAgICBlcnJvcnMuYXBwZW5kKCIlc++8miVzIiAlIChlbnRyeS5wYXRoLCBleGMpKQogICAgICAgIHJvd3Muc29ydChrZXk9bGFtYmRhIHI6IHJbInNpemUiXSwgcmV2ZXJzZT1UcnVlKQogICAgICAgIHRvdGFsX2J5dGVzID0gcm9vdF9ieXRlcyArIHN1bShyWyJzaXplIl0gZm9yIHIgaW4gcm93cykKICAgICAgICB0b3RhbF9maWxlcyA9IHJvb3RfZmlsZXMgKyBzdW0oclsiZmlsZXMiXSBmb3IgciBpbiByb3dzKQogICAgICAgIGZvciByb3cgaW4gcm93czoKICAgICAgICAgICAgcm93WyJzaGFyZSJdID0gMTAwLjAgKiByb3dbInNpemUiXSAvIHRvdGFsX2J5dGVzIGlmIHRvdGFsX2J5dGVzIGVsc2UgMC4wCiAgICAgICAgcmV0dXJuIFNjYW5SZXN1bHQocm93cywgcm9vdF9ieXRlcywgcm9vdF9maWxlcywgdG90YWxfYnl0ZXMsIHRvdGFsX2ZpbGVzLCBlcnJvcnMpCgogICAgQHN0YXRpY21ldGhvZAogICAgZGVmIF93YWxrKHBhdGgpOgogICAgICAgICIiIui/reS7o+e7n+iuoeWNleS4quebruW9leagkeeahOWtl+iKguaVsOS4juaWh+S7tuaVsO+8jOW5tuaUtumbhuivu+WPlumUmeivr+OAgiIiIgogICAgICAgIHNpemUsIGNvdW50LCBlcnJvcnMgPSAwLCAwLCBbXQogICAgICAgIHN0YWNrID0gW3BhdGhdCiAgICAgICAgd2hpbGUgc3RhY2s6CiAgICAgICAgICAgIGN1ciA9IHN0YWNrLnBvcCgpCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIHdpdGggb3Muc2NhbmRpcihjdXIpIGFzIGl0OgogICAgICAgICAgICAgICAgICAgIGZvciBzdWIgaW4gaXQ6CiAgICAgICAgICAgICAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGlmIHN1Yi5pc19kaXIoZm9sbG93X3N5bWxpbmtzPUZhbHNlKToKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBzdGFjay5hcHBlbmQoc3ViLnBhdGgpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBlbGlmIHN1Yi5pc19maWxlKGZvbGxvd19zeW1saW5rcz1GYWxzZSk6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgY291bnQgKz0gMQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHNpemUgKz0gc3ViLnN0YXQoZm9sbG93X3N5bWxpbmtzPUZhbHNlKS5zdF9zaXplCiAgICAgICAgICAgICAgICAgICAgICAgIGV4Y2VwdCBPU0Vycm9yIGFzIGV4YzoKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGlmIGxlbihlcnJvcnMpIDwgMjA6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZXJyb3JzLmFwcGVuZCgiJXPvvJolcyIgJSAoc3ViLnBhdGgsIGV4YykpCiAgICAgICAgICAgIGV4Y2VwdCBPU0Vycm9yIGFzIGV4YzoKICAgICAgICAgICAgICAgIGlmIGxlbihlcnJvcnMpIDwgMjA6CiAgICAgICAgICAgICAgICAgICAgZXJyb3JzLmFwcGVuZCgiJXPvvJolcyIgJSAoY3VyLCBleGMpKQogICAgICAgIHJldHVybiBzaXplLCBjb3VudCwgZXJyb3JzCgogICAgQHN0YXRpY21ldGhvZAogICAgZGVmIGZvcm1hdF9zaXplKG5ieXRlcyk6CiAgICAgICAgIiIi5oqK5a2X6IqC5pWw5qC85byP5YyW5Li65piT6K+75Y2V5L2N44CCIiIiCiAgICAgICAgaWYgbmJ5dGVzID49IDEwMjQgKiogMzoKICAgICAgICAgICAgcmV0dXJuICIlLjJmIEdCIiAlIChuYnl0ZXMgLyAoMTAyNCAqKiAzKSkKICAgICAgICBpZiBuYnl0ZXMgPj0gMTAyNCAqKiAyOgogICAgICAgICAgICByZXR1cm4gIiUuMWYgTUIiICUgKG5ieXRlcyAvICgxMDI0ICoqIDIpKQogICAgICAgIHJldHVybiAiJS4xZiBLQiIgJSAobmJ5dGVzIC8gMTAyNCkKCiAgICBAc3RhdGljbWV0aG9kCiAgICBkZWYgZm9yZWNhc3QocmVzdWx0LCB0YXJnZXQsIGRpc2tfaW5mbyk6CiAgICAgICAgIiIi5qC55o2u5omr5o+P57uT5p6c5ZKM55uu5qCH55uY5L2Z6YeP55Sf5oiQ6aKE5rWL5paH5pys44CCIiIiCiAgICAgICAgc2l6ZV90ZXh0ID0gRGlyZWN0b3J5U2Nhbm5lci5mb3JtYXRfc2l6ZShyZXN1bHQudG90YWxfYnl0ZXMpCiAgICAgICAgdGV4dCA9IHQoInNjYW5uZXIuZm9yZWNhc3QudG90YWwiLCBzaXplPXNpemVfdGV4dCwgZmlsZXM9Ins6LH0iLmZvcm1hdChyZXN1bHQudG90YWxfZmlsZXMpKQogICAgICAgIGlmIGRpc2tfaW5mbzoKICAgICAgICAgICAgcmVtYWluID0gZGlza19pbmZvWyJmcmVlX2diIl0gLSByZXN1bHQudG90YWxfYnl0ZXMgLyAoMTAyNCAqKiAzKQogICAgICAgICAgICB0ZXh0ICs9IHQoInNjYW5uZXIuZm9yZWNhc3QucmVtYWluIiwgcmVtYWluPXJlbWFpbikKICAgICAgICAgICAgaWYgcmVtYWluIDwgMi4wNjQ6CiAgICAgICAgICAgICAgICB0ZXh0ICs9IHQoInNjYW5uZXIuZm9yZWNhc3QubG93X3NwYWNlIikKICAgICAgICBpZiBnZXRhdHRyKHJlc3VsdCwgImVycm9ycyIsIE5vbmUpOgogICAgICAgICAgICB0ZXh0ICs9IHQoInNjYW5uZXIuZm9yZWNhc3QuZXJyb3JzIiwgY291bnQ9bGVuKHJlc3VsdC5lcnJvcnMpKQogICAgICAgIHJldHVybiB0ZXh0Cg==
+# -*- coding: utf-8 -*-
+"""源目录体积扫描与迁移预测。
+
+使用 os.scandir 迭代遍历，跳过重解析点，避免全量递归遍历导致的卡顿。
+"""
+
+import os
+from dataclasses import dataclass, field
+
+from i18n import t
+
+# 目录名 -> i18n 键；展示时按当前语言解析
+DIR_DESCRIPTIONS = {
+    "workspace": "scanner.desc.workspace",
+    "binaries": "scanner.desc.binaries",
+    "vendor": "scanner.desc.vendor",
+    "app": "scanner.desc.app",
+    "logs": "scanner.desc.logs",
+    "plugins": "scanner.desc.plugins",
+    "projects": "scanner.desc.projects",
+    "blobs": "scanner.desc.blobs",
+    "cache": "scanner.desc.cache",
+    "traces": "scanner.desc.traces",
+    "sessions": "scanner.desc.sessions",
+    "memory": "scanner.desc.memory",
+    "auth": "scanner.desc.auth",
+    "skills": "scanner.desc.skills",
+    "security": "scanner.desc.security",
+    "clipboard-images": "scanner.desc.clipboard-images",
+    "artifact-index": "scanner.desc.artifact-index",
+    "changes-detail": "scanner.desc.changes-detail",
+    "changes-index": "scanner.desc.changes-index",
+    "file-history": "scanner.desc.file-history",
+    "file-tree-manifests": "scanner.desc.file-tree-manifests",
+    "native-runtimes": "scanner.desc.native-runtimes",
+    "ima-file-viewer": "scanner.desc.ima-file-viewer",
+    "connectors-marketplace": "scanner.desc.connectors-marketplace",
+    "audit-log": "scanner.desc.audit-log",
+}
+
+
+@dataclass
+class ScanResult:
+    """一次扫描的结果。"""
+    rows: list = field(default_factory=list)
+    root_bytes: int = 0
+    root_files: int = 0
+    total_bytes: int = 0
+    total_files: int = 0
+    errors: list = field(default_factory=list)
+
+
+class DirectoryScanner:
+    """顶层子目录体积统计器。"""
+
+    def __init__(self, root, desc_map=None):
+        self.root = root
+        self.desc_map = desc_map if desc_map is not None else DIR_DESCRIPTIONS
+
+    def scan(self):
+        """返回 ScanResult；无法读取的条目会记入 errors，绝不静默漏扫。"""
+        rows = []
+        root_bytes = 0
+        root_files = 0
+        errors = []
+        try:
+            entries = list(os.scandir(self.root))
+        except OSError as exc:
+            raise OSError(t("scanner.read_failed", path=self.root, err=str(exc)))
+        for entry in entries:
+            try:
+                if entry.is_dir(follow_symlinks=False):
+                    size, count, sub_errors = self._walk(entry.path)
+                    errors.extend(sub_errors)
+                    rows.append({
+                        "name": entry.name,
+                        "desc": t(self.desc_map.get(entry.name, "scanner.desc.other")),
+                        "size": size,
+                        "files": count,
+                        "share": 0.0,
+                    })
+                elif entry.is_file(follow_symlinks=False):
+                    root_files += 1
+                    root_bytes += entry.stat(follow_symlinks=False).st_size
+            except OSError as exc:
+                errors.append("%s：%s" % (entry.path, exc))
+        rows.sort(key=lambda r: r["size"], reverse=True)
+        total_bytes = root_bytes + sum(r["size"] for r in rows)
+        total_files = root_files + sum(r["files"] for r in rows)
+        for row in rows:
+            row["share"] = 100.0 * row["size"] / total_bytes if total_bytes else 0.0
+        return ScanResult(rows, root_bytes, root_files, total_bytes, total_files, errors)
+
+    @staticmethod
+    def _walk(path):
+        """迭代统计单个目录树的字节数与文件数，并收集读取错误。"""
+        size, count, errors = 0, 0, []
+        stack = [path]
+        while stack:
+            cur = stack.pop()
+            try:
+                with os.scandir(cur) as it:
+                    for sub in it:
+                        try:
+                            if sub.is_dir(follow_symlinks=False):
+                                stack.append(sub.path)
+                            elif sub.is_file(follow_symlinks=False):
+                                count += 1
+                                size += sub.stat(follow_symlinks=False).st_size
+                        except OSError as exc:
+                            if len(errors) < 20:
+                                errors.append("%s：%s" % (sub.path, exc))
+            except OSError as exc:
+                if len(errors) < 20:
+                    errors.append("%s：%s" % (cur, exc))
+        return size, count, errors
+
+    @staticmethod
+    def format_size(nbytes):
+        """把字节数格式化为易读单位。"""
+        if nbytes >= 1024 ** 3:
+            return "%.2f GB" % (nbytes / (1024 ** 3))
+        if nbytes >= 1024 ** 2:
+            return "%.1f MB" % (nbytes / (1024 ** 2))
+        return "%.1f KB" % (nbytes / 1024)
+
+    @staticmethod
+    def forecast(result, target, disk_info):
+        """根据扫描结果和目标盘余量生成预测文本。"""
+        size_text = DirectoryScanner.format_size(result.total_bytes)
+        text = t("scanner.forecast.total", size=size_text, files="{:,}".format(result.total_files))
+        if disk_info:
+            remain = disk_info["free_gb"] - result.total_bytes / (1024 ** 3)
+            text += t("scanner.forecast.remain", remain=remain)
+            if remain < 2.064:
+                text += t("scanner.forecast.low_space")
+        if getattr(result, "errors", None):
+            text += t("scanner.forecast.errors", count=len(result.errors))
+        return text

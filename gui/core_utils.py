@@ -1,1 +1,240 @@
-IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIi57O757uf546v5aKD44CB56OB55uY44CB6L+b56iL5LiO55uu5b2V6ZSB5o6i5rWL44CCCgrlhajpg6jkuLrml6Dlia/kvZznlKjnmoTlj6ror7vmn6Xor6LvvIhMb2NrUHJvYmUg6Zmk5aSW77yM5YW25pS55ZCN5ZCO56uL5Y2z6L+Y5Y6f77yJ44CCCiIiIgoKaW1wb3J0IGN0eXBlcwppbXBvcnQgb3MKaW1wb3J0IHNodXRpbAppbXBvcnQgc3VicHJvY2VzcwppbXBvcnQgdGltZQoKZnJvbSBpMThuIGltcG9ydCB0CgpOT19XSU5ET1cgPSBnZXRhdHRyKHN1YnByb2Nlc3MsICJDUkVBVEVfTk9fV0lORE9XIiwgMCkKCgpjbGFzcyBFbnZIZWxwZXI6CiAgICAiIiLnlKjmiLfnuqfnjq/looPlj5jph4/or7vlj5bvvIzpgbXlvqrlupTnlKjlkK/liqjml7bnmoTkvJjlhYjnuqfpk77jgIIiIiIKCiAgICBAc3RhdGljbWV0aG9kCiAgICBkZWYgZ2V0KG5hbWUpOgogICAgICAgIHRyeToKICAgICAgICAgICAgaW1wb3J0IHdpbnJlZwogICAgICAgICAgICB3aXRoIHdpbnJlZy5PcGVuS2V5KHdpbnJlZy5IS0VZX0NVUlJFTlRfVVNFUiwgIkVudmlyb25tZW50IikgYXMga2V5OgogICAgICAgICAgICAgICAgdmFsdWUsIF8gPSB3aW5yZWcuUXVlcnlWYWx1ZUV4KGtleSwgbmFtZSkKICAgICAgICAgICAgICAgIHJldHVybiB2YWx1ZQogICAgICAgIGV4Y2VwdCAoT1NFcnJvciwgRmlsZU5vdEZvdW5kRXJyb3IpOgogICAgICAgICAgICByZXR1cm4gIiIKCiAgICBAc3RhdGljbWV0aG9kCiAgICBkZWYgY29uZmlnX2RpcigpOgogICAgICAgICIiIuaMiSBXT1JLQlVERFlfQ09ORklHX0RJUiAtPiBDT0RFQlVERFlfQ09ORklHX0RJUiDnmoTkvJjlhYjnuqfov5Tlm57mnInmlYjnm67lvZXjgIIiIiIKICAgICAgICByZXR1cm4gRW52SGVscGVyLmdldCgiV09SS0JVRERZX0NPTkZJR19ESVIiKSBvciBFbnZIZWxwZXIuZ2V0KCJDT0RFQlVERFlfQ09ORklHX0RJUiIpCgogICAgQHN0YXRpY21ldGhvZAogICAgZGVmIGNvbmZpZ192YXJzKCk6CiAgICAgICAgIiIi6L+U5Zue5Lik5Liq6YWN572u5Y+Y6YeP55qE5Y6f5aeL5YC877yM55So5LqO5Yay56qB5qOA5p+l44CCIiIiCiAgICAgICAgcmV0dXJuIHsKICAgICAgICAgICAgIldPUktCVUREWV9DT05GSUdfRElSIjogRW52SGVscGVyLmdldCgiV09SS0JVRERZX0NPTkZJR19ESVIiKSwKICAgICAgICAgICAgIkNPREVCVUREWV9DT05GSUdfRElSIjogRW52SGVscGVyLmdldCgiQ09ERUJVRERZX0NPTkZJR19ESVIiKSwKICAgICAgICB9CgoKY2xhc3MgUHJvY2Vzc0d1YXJkOgogICAgIiIi5Yy65YiGIFdvcmtCdWRkeSDkuLvov5vnqIvkuI7mtY/op4jlmajmianlsZXovoXliqnov5vnqIvjgIIKCiAgICDkuLvov5vnqIvkvJrlubblj5HlhpnlhaXmlbDmja7lupPvvIzlv4XpobvlhbPpl63vvJvovoXliqnov5vnqIvnlLHmtY/op4jlmajmjInpnIDph43mlrDmi4notbfvvIwKICAgIOWPquWPr+iDvemUgeWumuiHqui6qyBleGXvvIzkuI3kvJrlhpnmlbDmja7lupPvvIzlm6DmraTlj6rlkYrorabjgIHkuI3pmLvmlq3jgIIKICAgICIiIgoKICAgIENPUkVfS0VZV09SRFMgPSAoIndvcmtidWRkeSIsKQogICAgSEVMUEVSX0tFWVdPUkRTID0gKCJicm93c2VyLWV4dGVuc2lvbi1uYXRpdmUtaG9zdCIsKQoKICAgIEBzdGF0aWNtZXRob2QKICAgIGRlZiBfc2NhbihrZXl3b3Jkcyk6CiAgICAgICAgdHJ5OgogICAgICAgICAgICBwcm9jID0gc3VicHJvY2Vzcy5ydW4oCiAgICAgICAgICAgICAgICBbInRhc2tsaXN0IiwgIi9GTyIsICJDU1YiLCAiL05IIl0sCiAgICAgICAgICAgICAgICBjYXB0dXJlX291dHB1dD1UcnVlLCB0ZXh0PVRydWUsIGVuY29kaW5nPSJ1dGYtOCIsIGVycm9ycz0icmVwbGFjZSIsCiAgICAgICAgICAgICAgICBjcmVhdGlvbmZsYWdzPU5PX1dJTkRPVywgdGltZW91dD0yMCwKICAgICAgICAgICAgKQogICAgICAgICAgICBuYW1lcyA9IFtdCiAgICAgICAgICAgIGZvciBsaW5lIGluIHByb2Muc3Rkb3V0LnNwbGl0bGluZXMoKToKICAgICAgICAgICAgICAgIGlmIG5vdCBsaW5lLnN0cmlwKCk6CiAgICAgICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgICAgIGZpcnN0ID0gbGluZS5zcGxpdCgnIiwiJywgMSlbMF0uc3RyaXAoJyInKQogICAgICAgICAgICAgICAgbG93ID0gZmlyc3QubG93ZXIoKQogICAgICAgICAgICAgICAgaWYgYW55KGtleSBpbiBsb3cgZm9yIGtleSBpbiBrZXl3b3Jkcyk6CiAgICAgICAgICAgICAgICAgICAgbmFtZXMuYXBwZW5kKGZpcnN0KQogICAgICAgICAgICByZXR1cm4gc29ydGVkKHNldChuYW1lcykpCiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgcmV0dXJuIFtdCgogICAgQHN0YXRpY21ldGhvZAogICAgZGVmIGxpc3Rfd29ya2J1ZGR5KCk6CiAgICAgICAgIiIi6L+U5Zue5b+F6aG75YWz6Zet55qEIFdvcmtCdWRkeSDkuLvov5vnqIvlkI3jgIIiIiIKICAgICAgICByZXR1cm4gUHJvY2Vzc0d1YXJkLl9zY2FuKFByb2Nlc3NHdWFyZC5DT1JFX0tFWVdPUkRTKQoKICAgIEBzdGF0aWNtZXRob2QKICAgIGRlZiBsaXN0X2hlbHBlcnMoKToKICAgICAgICAiIiLov5Tlm57lj6/og73plIHlrproh6rouqvmlofku7bnmoTovoXliqnov5vnqIvlkI3vvIjku4XlkYrorabvvInjgIIiIiIKICAgICAgICByZXR1cm4gUHJvY2Vzc0d1YXJkLl9zY2FuKFByb2Nlc3NHdWFyZC5IRUxQRVJfS0VZV09SRFMpCgoKY2xhc3MgV29ya0J1ZGR5Q2xvc2VyOgogICAgIiIi6Ieq5Yqo57uT5p2fIFdvcmtCdWRkeSDkuLvov5vnqIvvvIzlubblsL3lipvmuIXnkIbovoXliqnov5vnqIvjgIIiIiIKCiAgICBAc3RhdGljbWV0aG9kCiAgICBkZWYgY2xvc2UodGltZW91dD0yMCk6CiAgICAgICAgIiIi5YWI5rip5ZKM5YWz6Zet77yM6LaF5pe25ZCO5by65Yi257uT5p2f6L+b56iL5qCR44CC5LuF5Li76L+b56iL5pyq5riF6Zu25omN566X5aSx6LSl44CCIiIiCiAgICAgICAgY29yZSA9IFByb2Nlc3NHdWFyZC5saXN0X3dvcmtidWRkeSgpCiAgICAgICAgaGVscGVycyA9IFByb2Nlc3NHdWFyZC5saXN0X2hlbHBlcnMoKQogICAgICAgIGlmIG5vdCBjb3JlIGFuZCBub3QgaGVscGVyczoKICAgICAgICAgICAgcmV0dXJuIFRydWUsIHQoImNvcmUubm90X3J1bm5pbmciKQoKICAgICAgICBkZWYgX3N0b3AobmFtZXMsIGZvcmNlKToKICAgICAgICAgICAgZm9yIG5hbWUgaW4gbmFtZXM6CiAgICAgICAgICAgICAgICBjbWQgPSBbInRhc2traWxsIiwgIi9GIiwgIi9UIiwgIi9JTSIsIG5hbWVdIGlmIGZvcmNlIGVsc2UgWyJ0YXNra2lsbCIsICIvSU0iLCBuYW1lXQogICAgICAgICAgICAgICAgc3VicHJvY2Vzcy5ydW4oY21kLCBjYXB0dXJlX291dHB1dD1UcnVlLCBjcmVhdGlvbmZsYWdzPU5PX1dJTkRPVykKCiAgICAgICAgaWYgY29yZToKICAgICAgICAgICAgX3N0b3AoY29yZSwgRmFsc2UpCiAgICAgICAgICAgIGRlYWRsaW5lID0gdGltZS50aW1lKCkgKyBtaW4oNiwgdGltZW91dCkKICAgICAgICAgICAgd2hpbGUgdGltZS50aW1lKCkgPCBkZWFkbGluZToKICAgICAgICAgICAgICAgIGlmIG5vdCBQcm9jZXNzR3VhcmQubGlzdF93b3JrYnVkZHkoKToKICAgICAgICAgICAgICAgICAgICBicmVhawogICAgICAgICAgICAgICAgdGltZS5zbGVlcCgwLjMpCiAgICAgICAgICAgIGVsc2U6CiAgICAgICAgICAgICAgICBfc3RvcChjb3JlLCBUcnVlKQogICAgICAgICAgICAgICAgZGVhZGxpbmUgPSB0aW1lLnRpbWUoKSArIHRpbWVvdXQKICAgICAgICAgICAgICAgIHdoaWxlIHRpbWUudGltZSgpIDwgZGVhZGxpbmU6CiAgICAgICAgICAgICAgICAgICAgaWYgbm90IFByb2Nlc3NHdWFyZC5saXN0X3dvcmtidWRkeSgpOgogICAgICAgICAgICAgICAgICAgICAgICBicmVhawogICAgICAgICAgICAgICAgICAgIHRpbWUuc2xlZXAoMC4zKQogICAgICAgICAgICByZW1haW4gPSBQcm9jZXNzR3VhcmQubGlzdF93b3JrYnVkZHkoKQogICAgICAgICAgICBpZiByZW1haW46CiAgICAgICAgICAgICAgICByZXR1cm4gRmFsc2UsIHQoImNvcmUuY29yZV9yZW1haW4iLCBuYW1lcz0iLCAiLmpvaW4ocmVtYWluKSkKCiAgICAgICAgIyDovoXliqnov5vnqIvlsL3lipvlhbPpl63kuIDmrKHvvJvoi6XooqvmtY/op4jlmajnq4vljbPph43mlrDmi4notbfvvIzkuI3pmLvmlq3mtYHnqIsKICAgICAgICBpZiBoZWxwZXJzOgogICAgICAgICAgICBfc3RvcChoZWxwZXJzLCBUcnVlKQogICAgICAgICAgICB0aW1lLnNsZWVwKDAuMykKICAgICAgICBzdGlsbF9oZWxwZXJzID0gUHJvY2Vzc0d1YXJkLmxpc3RfaGVscGVycygpCiAgICAgICAgaWYgc3RpbGxfaGVscGVyczoKICAgICAgICAgICAgcmV0dXJuIFRydWUsIHQoImNvcmUuaGVscGVyX3N0aWxsIiwgbmFtZXM9IiwgIi5qb2luKHN0aWxsX2hlbHBlcnMpKQogICAgICAgIHJldHVybiBUcnVlLCB0KCJjb3JlLmNsb3NlZF9hbGwiKQoKCmNsYXNzIERpc2tIZWxwZXI6CiAgICAiIiLno4Hnm5jlrrnph4/mn6Xor6LjgIIiIiIKCiAgICBAc3RhdGljbWV0aG9kCiAgICBkZWYgaW5mbyhwYXRoKToKICAgICAgICAiIiLov5Tlm54gZGljdChkcml2ZSwgZnJlZV9nYiwgdG90YWxfZ2IsIHVzZWRfcGN0Ke+8jOWksei0pei/lOWbniBOb25l44CCIiIiCiAgICAgICAgZHJpdmUgPSBvcy5wYXRoLnNwbGl0ZHJpdmUob3MucGF0aC5hYnNwYXRoKHBhdGgpKVswXQogICAgICAgIHJvb3QgPSAoZHJpdmUgKyAiXFwiKSBpZiBkcml2ZSBlbHNlIE5vbmUKICAgICAgICBpZiBub3Qgcm9vdCBvciBub3Qgb3MucGF0aC5pc2Rpcihyb290KToKICAgICAgICAgICAgcmV0dXJuIE5vbmUKICAgICAgICB0cnk6CiAgICAgICAgICAgIHVzYWdlID0gc2h1dGlsLmRpc2tfdXNhZ2Uocm9vdCkKICAgICAgICAgICAgdG90YWwgPSB1c2FnZS50b3RhbCAvICgxMDI0ICoqIDMpCiAgICAgICAgICAgIGZyZWUgPSB1c2FnZS5mcmVlIC8gKDEwMjQgKiogMykKICAgICAgICAgICAgcmV0dXJuIHsKICAgICAgICAgICAgICAgICJkcml2ZSI6IGRyaXZlLAogICAgICAgICAgICAgICAgImZyZWVfZ2IiOiBmcmVlLAogICAgICAgICAgICAgICAgInRvdGFsX2diIjogdG90YWwsCiAgICAgICAgICAgICAgICAidXNlZF9wY3QiOiAxMDAuMCAqICgxIC0gZnJlZSAvIHRvdGFsKSBpZiB0b3RhbCBlbHNlIDAsCiAgICAgICAgICAgIH0KICAgICAgICBleGNlcHQgT1NFcnJvcjoKICAgICAgICAgICAgcmV0dXJuIE5vbmUKCgpjbGFzcyBQYXRoSGVscGVyOgogICAgIiIi6Lev5b6E5ZCI5rOV5oCn5LiO6YeN6Kej5p6Q54K55qOA5p+l44CCIiIiCgogICAgQHN0YXRpY21ldGhvZAogICAgZGVmIGlzX3JlcGFyc2VfcG9pbnQocGF0aCk6CiAgICAgICAgdHJ5OgogICAgICAgICAgICBhdHRycyA9IGN0eXBlcy53aW5kbGwua2VybmVsMzIuR2V0RmlsZUF0dHJpYnV0ZXNXKHBhdGgpCiAgICAgICAgICAgIHJldHVybiBhdHRycyAhPSAtMSBhbmQgYm9vbChhdHRycyAmIDB4NDAwKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgIHJldHVybiBGYWxzZQoKICAgIEBzdGF0aWNtZXRob2QKICAgIGRlZiBkZWZhdWx0X3RhcmdldChzb3VyY2UpOgogICAgICAgIGVudiA9IEVudkhlbHBlci5jb25maWdfZGlyKCkKICAgICAgICBpZiBlbnYgYW5kIG9zLnBhdGgubm9ybWNhc2Uob3MucGF0aC5ub3JtcGF0aChlbnYpKSAhPSBvcy5wYXRoLm5vcm1jYXNlKG9zLnBhdGgubm9ybXBhdGgoc291cmNlKSk6CiAgICAgICAgICAgIHJldHVybiBlbnYKICAgICAgICByZXR1cm4gIkQ6XFxXb3JrQnVkZHlEYXRhXFwud29ya2J1ZGR5IgoKICAgIEBzdGF0aWNtZXRob2QKICAgIGRlZiBwcmVmbGlnaHQoc291cmNlLCB0YXJnZXQsIHJlcXVpcmVkX2diPTAuMCk6CiAgICAgICAgIiIi6L+U5ZueICjpmLvmlq3mlbDph48sIFso5piv5ZCm6YCa6L+HLCDor7TmmI4pLCAuLi5dKeOAgiIiIgogICAgICAgIGNoZWNrcyA9IFtdCiAgICAgICAgcHJvY3MgPSBQcm9jZXNzR3VhcmQubGlzdF93b3JrYnVkZHkoKQogICAgICAgIGNoZWNrcy5hcHBlbmQoKG5vdCBwcm9jcywKICAgICAgICAgICAgICAgICAgICAgICB0KCJjb3JlLnByZWZsaWdodC5wcm9jX29rIikgaWYgbm90IHByb2NzCiAgICAgICAgICAgICAgICAgICAgICAgZWxzZSB0KCJjb3JlLnByZWZsaWdodC5wcm9jX2JhZCIsIG5hbWVzPSIsICIuam9pbihwcm9jcykpKSkKCiAgICAgICAgc3JjX29rID0gb3MucGF0aC5pc2Rpcihzb3VyY2UpIGFuZCBub3QgUGF0aEhlbHBlci5pc19yZXBhcnNlX3BvaW50KHNvdXJjZSkKICAgICAgICBjaGVja3MuYXBwZW5kKChzcmNfb2ssIHQoImNvcmUucHJlZmxpZ2h0LnNyY19vayIpIGlmIHNyY19vawogICAgICAgICAgICAgICAgICAgICAgIGVsc2UgdCgiY29yZS5wcmVmbGlnaHQuc3JjX2JhZCIpKSkKCiAgICAgICAgc3JjX25vcm0gPSBvcy5wYXRoLm5vcm1jYXNlKG9zLnBhdGgubm9ybXBhdGgoc291cmNlIG9yICIiKSkKICAgICAgICB0Z3Rfbm9ybSA9IG9zLnBhdGgubm9ybWNhc2Uob3MucGF0aC5ub3JtcGF0aCh0YXJnZXQgb3IgIiIpKQogICAgICAgIHNhbWUgPSB0Z3Rfbm9ybSA9PSBzcmNfbm9ybQogICAgICAgIGluc2lkZSA9IHRndF9ub3JtLnN0YXJ0c3dpdGgoc3JjX25vcm0gKyBvcy5zZXApIG9yIHNyY19ub3JtLnN0YXJ0c3dpdGgodGd0X25vcm0gKyBvcy5zZXApCiAgICAgICAgaXNfdW5jID0gKHRhcmdldCBvciAiIikuc3RhcnRzd2l0aCgiXFxcXCIpCiAgICAgICAgcGF0aF9vayA9IGJvb2wodGFyZ2V0KSBhbmQgbm90IHNhbWUgYW5kIG5vdCBpbnNpZGUgYW5kIGJvb2wob3MucGF0aC5zcGxpdGRyaXZlKHRhcmdldClbMF0pIGFuZCBub3QgaXNfdW5jCiAgICAgICAgY2hlY2tzLmFwcGVuZCgocGF0aF9vaywgdCgiY29yZS5wcmVmbGlnaHQucGF0aF9vayIpIGlmIHBhdGhfb2sKICAgICAgICAgICAgICAgICAgICAgICBlbHNlIHQoImNvcmUucHJlZmxpZ2h0LnBhdGhfYmFkIikpKQoKICAgICAgICBub3RfZmlsZSA9IG5vdCBvcy5wYXRoLmlzZmlsZSh0YXJnZXQpCiAgICAgICAgY2hlY2tzLmFwcGVuZCgobm90X2ZpbGUsIHQoImNvcmUucHJlZmxpZ2h0LmZpbGVfb2siKSBpZiBub3RfZmlsZQogICAgICAgICAgICAgICAgICAgICAgIGVsc2UgdCgiY29yZS5wcmVmbGlnaHQuZmlsZV9iYWQiKSkpCgogICAgICAgIGRpc2sgPSBEaXNrSGVscGVyLmluZm8odGFyZ2V0KQogICAgICAgIG5lZWRfZ2IgPSBtYXgoMi4wLCByZXF1aXJlZF9nYiArIDAuMDY0KQogICAgICAgIHNwYWNlX29rID0gZGlzayBpcyBub3QgTm9uZSBhbmQgZGlza1siZnJlZV9nYiJdID49IG5lZWRfZ2IKICAgICAgICBjaGVja3MuYXBwZW5kKChzcGFjZV9vaywKICAgICAgICAgICAgICAgICAgICAgICB0KCJjb3JlLnByZWZsaWdodC5zcGFjZV9vayIsIGZyZWU9ZGlza1siZnJlZV9nYiJdLCBuZWVkPW5lZWRfZ2IpCiAgICAgICAgICAgICAgICAgICAgICAgaWYgc3BhY2Vfb2sgZWxzZSB0KCJjb3JlLnByZWZsaWdodC5zcGFjZV9iYWQiLCBuZWVkPW5lZWRfZ2IpKSkKCiAgICAgICAgZW52X3ZhcnMgPSBFbnZIZWxwZXIuY29uZmlnX3ZhcnMoKQogICAgICAgIGNvbmZsaWN0cyA9IFtdCiAgICAgICAgZm9yIG5hbWUsIHZhbHVlIGluIGVudl92YXJzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIHZhbHVlIGFuZCBvcy5wYXRoLm5vcm1jYXNlKG9zLnBhdGgubm9ybXBhdGgodmFsdWUpKSBub3QgaW4gKHNyY19ub3JtLCB0Z3Rfbm9ybSk6CiAgICAgICAgICAgICAgICBjb25mbGljdHMuYXBwZW5kKCIlcz0lcyIgJSAobmFtZSwgdmFsdWUpKQogICAgICAgIGNoZWNrcy5hcHBlbmQoKG5vdCBjb25mbGljdHMsCiAgICAgICAgICAgICAgICAgICAgICAgdCgiY29yZS5wcmVmbGlnaHQuZW52X29rIikKICAgICAgICAgICAgICAgICAgICAgICBpZiBub3QgY29uZmxpY3RzIGVsc2UgdCgiY29yZS5wcmVmbGlnaHQuZW52X2JhZCIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgY29uZmxpY3RzPSIsICIuam9pbihjb25mbGljdHMpKSkpCiAgICAgICAgcmV0dXJuIHN1bSgxIGZvciBvaywgXyBpbiBjaGVja3MgaWYgbm90IG9rKSwgY2hlY2tzCgoKY2xhc3MgTG9ja1Byb2JlOgogICAgIiIi6YCa6L+H556s5pe25pS55ZCN5YaN6L+Y5Y6f77yM5qOA5rWL55uu5b2V5piv5ZCm6KKr5YW25LuW6L+b56iL5Y2g55So44CCIiIiCgogICAgQHN0YXRpY21ldGhvZAogICAgZGVmIGNoZWNrKHBhdGgpOgogICAgICAgIHBhcmVudCA9IG9zLnBhdGguZGlybmFtZShwYXRoKQogICAgICAgIGJhc2UgPSBvcy5wYXRoLmJhc2VuYW1lKHBhdGgpCiAgICAgICAgcHJvYmUgPSBiYXNlICsgIi5sb2NrcHJvYmUtZ3VpIgogICAgICAgIHByb2JlX3BhdGggPSBvcy5wYXRoLmpvaW4ocGFyZW50LCBwcm9iZSkKICAgICAgICBpZiBvcy5wYXRoLmV4aXN0cyhwcm9iZV9wYXRoKToKICAgICAgICAgICAgcmV0dXJuIEZhbHNlLCB0KCJjb3JlLmxvY2sucmVzaWR1ZSIsIHBhdGg9cHJvYmVfcGF0aCkKICAgICAgICB0cnk6CiAgICAgICAgICAgIG9zLnJlbmFtZShwYXRoLCBwcm9iZV9wYXRoKQogICAgICAgIGV4Y2VwdCBPU0Vycm9yIGFzIGV4YzoKICAgICAgICAgICAgcmV0dXJuIEZhbHNlLCB0KCJjb3JlLmxvY2subG9ja2VkIiwgZXJyPXN0cihleGMpKQogICAgICAgIHRyeToKICAgICAgICAgICAgb3MucmVuYW1lKHByb2JlX3BhdGgsIHBhdGgpCiAgICAgICAgICAgIHJldHVybiBUcnVlLCB0KCJjb3JlLmxvY2suZnJlZSIpCiAgICAgICAgZXhjZXB0IE9TRXJyb3IgYXMgZXhjOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBvcy5yZW5hbWUocHJvYmVfcGF0aCwgcGF0aCkKICAgICAgICAgICAgZXhjZXB0IE9TRXJyb3I6CiAgICAgICAgICAgICAgICBwYXNzCiAgICAgICAgICAgIHJldHVybiBGYWxzZSwgdCgiY29yZS5sb2NrLnJlc3RvcmVfZmFpbGVkIiwgZXJyPXN0cihleGMpKQo=
+# -*- coding: utf-8 -*-
+"""系统环境、磁盘、进程与目录锁探测。
+
+全部为无副作用的只读查询（LockProbe 除外，其改名后立即还原）。
+"""
+
+import ctypes
+import os
+import shutil
+import subprocess
+import time
+
+from i18n import t
+
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+class EnvHelper:
+    """用户级环境变量读取，遵循应用启动时的优先级链。"""
+
+    @staticmethod
+    def get(name):
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
+                value, _ = winreg.QueryValueEx(key, name)
+                return value
+        except (OSError, FileNotFoundError):
+            return ""
+
+    @staticmethod
+    def config_dir():
+        """按 WORKBUDDY_CONFIG_DIR -> CODEBUDDY_CONFIG_DIR 的优先级返回有效目录。"""
+        return EnvHelper.get("WORKBUDDY_CONFIG_DIR") or EnvHelper.get("CODEBUDDY_CONFIG_DIR")
+
+    @staticmethod
+    def config_vars():
+        """返回两个配置变量的原始值，用于冲突检查。"""
+        return {
+            "WORKBUDDY_CONFIG_DIR": EnvHelper.get("WORKBUDDY_CONFIG_DIR"),
+            "CODEBUDDY_CONFIG_DIR": EnvHelper.get("CODEBUDDY_CONFIG_DIR"),
+        }
+
+
+class ProcessGuard:
+    """区分 WorkBuddy 主进程与浏览器扩展辅助进程。
+
+    主进程会并发写入数据库，必须关闭；辅助进程由浏览器按需重新拉起，
+    只可能锁定自身 exe，不会写数据库，因此只告警、不阻断。
+    """
+
+    CORE_KEYWORDS = ("workbuddy",)
+    HELPER_KEYWORDS = ("browser-extension-native-host",)
+
+    @staticmethod
+    def _scan(keywords):
+        try:
+            proc = subprocess.run(
+                ["tasklist", "/FO", "CSV", "/NH"],
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+                creationflags=NO_WINDOW, timeout=20,
+            )
+            names = []
+            for line in proc.stdout.splitlines():
+                if not line.strip():
+                    continue
+                first = line.split('","', 1)[0].strip('"')
+                low = first.lower()
+                if any(key in low for key in keywords):
+                    names.append(first)
+            return sorted(set(names))
+        except Exception:
+            return []
+
+    @staticmethod
+    def list_workbuddy():
+        """返回必须关闭的 WorkBuddy 主进程名。"""
+        return ProcessGuard._scan(ProcessGuard.CORE_KEYWORDS)
+
+    @staticmethod
+    def list_helpers():
+        """返回可能锁定自身文件的辅助进程名（仅告警）。"""
+        return ProcessGuard._scan(ProcessGuard.HELPER_KEYWORDS)
+
+
+class WorkBuddyCloser:
+    """自动结束 WorkBuddy 主进程，并尽力清理辅助进程。"""
+
+    @staticmethod
+    def close(timeout=20):
+        """先温和关闭，超时后强制结束进程树。仅主进程未清零才算失败。"""
+        core = ProcessGuard.list_workbuddy()
+        helpers = ProcessGuard.list_helpers()
+        if not core and not helpers:
+            return True, t("core.not_running")
+
+        def _stop(names, force):
+            for name in names:
+                cmd = ["taskkill", "/F", "/T", "/IM", name] if force else ["taskkill", "/IM", name]
+                subprocess.run(cmd, capture_output=True, creationflags=NO_WINDOW)
+
+        if core:
+            _stop(core, False)
+            deadline = time.time() + min(6, timeout)
+            while time.time() < deadline:
+                if not ProcessGuard.list_workbuddy():
+                    break
+                time.sleep(0.3)
+            else:
+                _stop(core, True)
+                deadline = time.time() + timeout
+                while time.time() < deadline:
+                    if not ProcessGuard.list_workbuddy():
+                        break
+                    time.sleep(0.3)
+            remain = ProcessGuard.list_workbuddy()
+            if remain:
+                return False, t("core.core_remain", names=", ".join(remain))
+
+        # 辅助进程尽力关闭一次；若被浏览器立即重新拉起，不阻断流程
+        if helpers:
+            _stop(helpers, True)
+            time.sleep(0.3)
+        still_helpers = ProcessGuard.list_helpers()
+        if still_helpers:
+            return True, t("core.helper_still", names=", ".join(still_helpers))
+        return True, t("core.closed_all")
+
+
+class DiskHelper:
+    """磁盘容量查询。"""
+
+    @staticmethod
+    def info(path):
+        """返回 dict(drive, free_gb, total_gb, used_pct)，失败返回 None。"""
+        drive = os.path.splitdrive(os.path.abspath(path))[0]
+        root = (drive + "\\") if drive else None
+        if not root or not os.path.isdir(root):
+            return None
+        try:
+            usage = shutil.disk_usage(root)
+            total = usage.total / (1024 ** 3)
+            free = usage.free / (1024 ** 3)
+            return {
+                "drive": drive,
+                "free_gb": free,
+                "total_gb": total,
+                "used_pct": 100.0 * (1 - free / total) if total else 0,
+            }
+        except OSError:
+            return None
+
+
+class PathHelper:
+    """路径合法性与重解析点检查。"""
+
+    @staticmethod
+    def is_reparse_point(path):
+        try:
+            attrs = ctypes.windll.kernel32.GetFileAttributesW(path)
+            return attrs != -1 and bool(attrs & 0x400)
+        except Exception:
+            return False
+
+    @staticmethod
+    def default_target(source):
+        env = EnvHelper.config_dir()
+        if env and os.path.normcase(os.path.normpath(env)) != os.path.normcase(os.path.normpath(source)):
+            return env
+        return "D:\\WorkBuddyData\\.workbuddy"
+
+    @staticmethod
+    def preflight(source, target, required_gb=0.0):
+        """返回 (阻断数量, [(是否通过, 说明), ...])。"""
+        checks = []
+        procs = ProcessGuard.list_workbuddy()
+        checks.append((not procs,
+                       t("core.preflight.proc_ok") if not procs
+                       else t("core.preflight.proc_bad", names=", ".join(procs))))
+
+        src_ok = os.path.isdir(source) and not PathHelper.is_reparse_point(source)
+        checks.append((src_ok, t("core.preflight.src_ok") if src_ok
+                       else t("core.preflight.src_bad")))
+
+        src_norm = os.path.normcase(os.path.normpath(source or ""))
+        tgt_norm = os.path.normcase(os.path.normpath(target or ""))
+        same = tgt_norm == src_norm
+        inside = tgt_norm.startswith(src_norm + os.sep) or src_norm.startswith(tgt_norm + os.sep)
+        is_unc = (target or "").startswith("\\\\")
+        path_ok = bool(target) and not same and not inside and bool(os.path.splitdrive(target)[0]) and not is_unc
+        checks.append((path_ok, t("core.preflight.path_ok") if path_ok
+                       else t("core.preflight.path_bad")))
+
+        not_file = not os.path.isfile(target)
+        checks.append((not_file, t("core.preflight.file_ok") if not_file
+                       else t("core.preflight.file_bad")))
+
+        disk = DiskHelper.info(target)
+        need_gb = max(2.0, required_gb + 0.064)
+        space_ok = disk is not None and disk["free_gb"] >= need_gb
+        checks.append((space_ok,
+                       t("core.preflight.space_ok", free=disk["free_gb"], need=need_gb)
+                       if space_ok else t("core.preflight.space_bad", need=need_gb)))
+
+        env_vars = EnvHelper.config_vars()
+        conflicts = []
+        for name, value in env_vars.items():
+            if value and os.path.normcase(os.path.normpath(value)) not in (src_norm, tgt_norm):
+                conflicts.append("%s=%s" % (name, value))
+        checks.append((not conflicts,
+                       t("core.preflight.env_ok")
+                       if not conflicts else t("core.preflight.env_bad",
+                                               conflicts=", ".join(conflicts))))
+        return sum(1 for ok, _ in checks if not ok), checks
+
+
+class LockProbe:
+    """通过瞬时改名再还原，检测目录是否被其他进程占用。"""
+
+    @staticmethod
+    def check(path):
+        parent = os.path.dirname(path)
+        base = os.path.basename(path)
+        probe = base + ".lockprobe-gui"
+        probe_path = os.path.join(parent, probe)
+        if os.path.exists(probe_path):
+            return False, t("core.lock.residue", path=probe_path)
+        try:
+            os.rename(path, probe_path)
+        except OSError as exc:
+            return False, t("core.lock.locked", err=str(exc))
+        try:
+            os.rename(probe_path, path)
+            return True, t("core.lock.free")
+        except OSError as exc:
+            try:
+                os.rename(probe_path, path)
+            except OSError:
+                pass
+            return False, t("core.lock.restore_failed", err=str(exc))

@@ -1,1 +1,398 @@
-IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIi5bel5YW3566x77ya6YOo5YiG6L+B56e744CB5b2S5qGj5aSH5Lu944CB5pCs5Zue6buY6K6k5L2N572u44CB6Ieq5qOA5LiO6aqM6K+B44CCIiIiCgppbXBvcnQgb3MKaW1wb3J0IHJlCmltcG9ydCB0a2ludGVyIGFzIHRrCmZyb20gdGtpbnRlciBpbXBvcnQgZmlsZWRpYWxvZywgdHRrCgpmcm9tIGNvcmVfdXRpbHMgaW1wb3J0IEVudkhlbHBlcgpmcm9tIGkxOG4gaW1wb3J0IFRleHRSZWdpc3RyeSwgdApmcm9tIHRoZW1lIGltcG9ydCBGb250cywgUGFsZXR0ZQoKQ0FDSEVfTkFNRVMgPSB7CiAgICAiY2FjaGUiLCAiYmxvYnMiLCAiZmlsZS10cmVlLW1hbmlmZXN0cyIsICJjbGlwYm9hcmQtaW1hZ2VzIiwKICAgICJhcnRpZmFjdC1pbmRleCIsICJjaGFuZ2VzLWRldGFpbCIsICJjaGFuZ2VzLWluZGV4IiwgImZpbGUtaGlzdG9yeSIsCiAgICAidG1wIiwgInRlbXAiLCAidGh1bWJuYWlscyIsICJjcmFzaC1kdW1wcyIsCn0KUkVET1dOTE9BRF9OQU1FUyA9IHsKICAgICJiaW5hcmllcyIsICJ2ZW5kb3IiLCAiYXBwIiwgIm5hdGl2ZS1ydW50aW1lcyIsICJpbWEtZmlsZS12aWV3ZXIiLAogICAgImNvbm5lY3RvcnMtbWFya2V0cGxhY2UiLCAibG9ncyIsICJ0cmFjZXMiLCAiYXVkaXQtbG9nIiwgInRlbGVtZXRyeSIsCn0KU1RBVEVGVUxfTkFNRVMgPSB7CiAgICAid29ya3NwYWNlIiwgInNlc3Npb25zIiwgInByb2plY3RzIiwgInBsdWdpbnMiLCAic2tpbGxzIiwgIm1jcC1jYWNoZSIsCn0KQ09SRV9OQU1FUyA9IHsKICAgICJhdXRoIiwgInNlY3VyaXR5IiwgIm1lbW9yeSIsICJzZXR0aW5ncyIsICJjb25maWciLCAiZGV2aWNlLWlkIiwgImtleWJsb2IiLAp9CkdVSURfUkUgPSByZS5jb21waWxlKHIiXlswLTlhLWZBLUYtXXszNn0kIikKUEVSU09OQUxfUkUgPSByZS5jb21waWxlKHIiXnVzZXItWzAtOWEtZkEtRi1dezM2fS1wZXJzb25hbCQiKQoKVElFUl9LRVlTID0gewogICAgImNhY2hlIjogKCJ0b29scy50aWVyLmNhY2hlIiwgUGFsZXR0ZS5TVUNDRVNTKSwKICAgICJyZWRvd25sb2FkIjogKCJ0b29scy50aWVyLnJlZG93bmxvYWQiLCBQYWxldHRlLkFDQ0VOVCksCiAgICAic3RhdGVmdWwiOiAoInRvb2xzLnRpZXIuc3RhdGVmdWwiLCBQYWxldHRlLldBUk5JTkcpLAogICAgImNvcmUiOiAoInRvb2xzLnRpZXIuY29yZSIsIFBhbGV0dGUuREFOR0VSKSwKICAgICJ1bmtub3duIjogKCJ0b29scy50aWVyLnVua25vd24iLCBQYWxldHRlLk1VVEVEKSwKfQoKCmRlZiB0aWVyX2xhYmVscyhsYW5nPU5vbmUpOgogICAgIiIi5oyJ5b2T5YmN6K+t6KiA6L+U5ZueICjliIbnuqfor7TmmI4sIOminOiJsinjgIIiIiIKICAgIHJldHVybiB7a2V5OiAodCh0ZXh0X2tleSwgbGFuZz1sYW5nKSwgY29sb3IpCiAgICAgICAgICAgIGZvciBrZXksICh0ZXh0X2tleSwgY29sb3IpIGluIFRJRVJfS0VZUy5pdGVtcygpfQoKClRJRVJfTEFCRUxTID0gdGllcl9sYWJlbHMoKQoKCmRlZiBjbGFzc2lmeShuYW1lKToKICAgICIiIuS4jiBjb3JlL3BhcnRpYWwtbWlncmF0ZS5wczEg5L+d5oyB5LiA6Ie055qE5YiG57qn6KeE5YiZ44CCIiIiCiAgICBpZiBuYW1lIGluIENPUkVfTkFNRVM6CiAgICAgICAgcmV0dXJuICJjb3JlIgogICAgaWYgbmFtZSBpbiBDQUNIRV9OQU1FUzoKICAgICAgICByZXR1cm4gImNhY2hlIgogICAgaWYgbmFtZSBpbiBSRURPV05MT0FEX05BTUVTOgogICAgICAgIHJldHVybiAicmVkb3dubG9hZCIKICAgIGlmIG5hbWUgaW4gU1RBVEVGVUxfTkFNRVM6CiAgICAgICAgcmV0dXJuICJzdGF0ZWZ1bCIKICAgIGlmIEdVSURfUkUubWF0Y2gobmFtZSkgb3IgUEVSU09OQUxfUkUubWF0Y2gobmFtZSkgb3IgbmFtZS5lbmRzd2l0aCgiLXRtcCIpOgogICAgICAgIHJldHVybiAiY2FjaGUiCiAgICByZXR1cm4gInVua25vd24iCgoKY2xhc3MgVG9vbHNWaWV3KHRrLkZyYW1lKToKICAgICIiIuS7peagh+etvumhtee7hOe7h+eahOaJqeWxleW3peWFt+mbhuWQiOOAgiIiIgoKICAgIGRlZiBfX2luaXRfXyhzZWxmLCBtYXN0ZXIsIHNvdXJjZV92YXIsIHRhcmdldF92YXIsIGNhbGxiYWNrcyk6CiAgICAgICAgc3VwZXIoKS5fX2luaXRfXyhtYXN0ZXIsIGJnPVBhbGV0dGUuQ0FOVkFTKQogICAgICAgIHNlbGYuc291cmNlX3ZhciA9IHNvdXJjZV92YXIKICAgICAgICBzZWxmLnRhcmdldF92YXIgPSB0YXJnZXRfdmFyCiAgICAgICAgc2VsZi5jYWxsYmFja3MgPSBjYWxsYmFja3MKICAgICAgICBzZWxmLnJlZ2lzdHJ5ID0gVGV4dFJlZ2lzdHJ5KCkKICAgICAgICBzZWxmLmNoZWNrX3ZhcnMgPSB7fQogICAgICAgIHNlbGYuX3RhYl9zcGVjcyA9IFtdCiAgICAgICAgc2VsZi5fYnVpbGQoKQoKICAgIGRlZiBfaGVhZChzZWxmLCBwYXJlbnQsIHRpdGxlX2tleSwgc3VidGl0bGVfa2V5LCBtYWpvcj1GYWxzZSk6CiAgICAgICAgYm94ID0gdGsuRnJhbWUocGFyZW50LCBiZz1QYWxldHRlLkNBTlZBUykKICAgICAgICBib3gucGFjayhmaWxsPSJ4IiwgcGFkeD0yMCwgcGFkeT0oMTQgaWYgbWFqb3IgZWxzZSAxMCwgOCkpCiAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICB0ay5MYWJlbChib3gsIGJnPVBhbGV0dGUuQ0FOVkFTLCBmZz1QYWxldHRlLklOSywKICAgICAgICAgICAgICAgICAgICAgZm9udD1Gb250cy5IMSBpZiBtYWpvciBlbHNlIEZvbnRzLkgyKSwKICAgICAgICAgICAgdGl0bGVfa2V5LAogICAgICAgICkucGFjayhhbmNob3I9InciKQogICAgICAgIHNlbGYucmVnaXN0cnkuYmluZCgKICAgICAgICAgICAgdGsuTGFiZWwoYm94LCBiZz1QYWxldHRlLkNBTlZBUywgZmc9UGFsZXR0ZS5NVVRFRCwgZm9udD1Gb250cy5TTUFMTCksCiAgICAgICAgICAgIHN1YnRpdGxlX2tleSwKICAgICAgICApLnBhY2soYW5jaG9yPSJ3IiwgcGFkeT0oMiwgMCkpCgogICAgZGVmIF9jYXJkKHNlbGYsIHBhcmVudCk6CiAgICAgICAgY2FyZCA9IHRrLkZyYW1lKHBhcmVudCwgYmc9UGFsZXR0ZS5TVVJGQUNFLCBoaWdobGlnaHRiYWNrZ3JvdW5kPVBhbGV0dGUuQk9SREVSLAogICAgICAgICAgICAgICAgICAgICAgICBoaWdobGlnaHR0aGlja25lc3M9MSkKICAgICAgICBjYXJkLnBhY2soZmlsbD0iYm90aCIsIGV4cGFuZD1UcnVlLCBwYWR4PTIwLCBwYWR5PSgwLCAxNCkpCiAgICAgICAgcmV0dXJuIGNhcmQKCiAgICBkZWYgX2J1aWxkKHNlbGYpOgogICAgICAgIHNlbGYuX2hlYWQoc2VsZiwgInRvb2xzLnRpdGxlIiwgInRvb2xzLnN1YnRpdGxlIiwgbWFqb3I9VHJ1ZSkKICAgICAgICBzZWxmLm5vdGVib29rID0gdHRrLk5vdGVib29rKHNlbGYpCiAgICAgICAgc2VsZi5ub3RlYm9vay5wYWNrKGZpbGw9ImJvdGgiLCBleHBhbmQ9VHJ1ZSwgcGFkeD0yMCwgcGFkeT0oMCwgMTQpKQogICAgICAgIHNlbGYudGFiX3BhcnRpYWwgPSB0ay5GcmFtZShzZWxmLm5vdGVib29rLCBiZz1QYWxldHRlLkNBTlZBUykKICAgICAgICBzZWxmLnRhYl9hcmNoaXZlID0gdGsuRnJhbWUoc2VsZi5ub3RlYm9vaywgYmc9UGFsZXR0ZS5DQU5WQVMpCiAgICAgICAgc2VsZi50YWJfcmVzdG9yZSA9IHRrLkZyYW1lKHNlbGYubm90ZWJvb2ssIGJnPVBhbGV0dGUuQ0FOVkFTKQogICAgICAgIHNlbGYudGFiX2p1bmN0aW9uID0gdGsuRnJhbWUoc2VsZi5ub3RlYm9vaywgYmc9UGFsZXR0ZS5DQU5WQVMpCiAgICAgICAgc2VsZi50YWJfY2hlY2sgPSB0ay5GcmFtZShzZWxmLm5vdGVib29rLCBiZz1QYWxldHRlLkNBTlZBUykKICAgICAgICBzZWxmLl90YWJfc3BlY3MgPSAoCiAgICAgICAgICAgIChzZWxmLnRhYl9wYXJ0aWFsLCAidG9vbHMudGFiLnBhcnRpYWwiKSwKICAgICAgICAgICAgKHNlbGYudGFiX2FyY2hpdmUsICJ0b29scy50YWIuYXJjaGl2ZSIpLAogICAgICAgICAgICAoc2VsZi50YWJfcmVzdG9yZSwgInRvb2xzLnRhYi5yZXN0b3JlIiksCiAgICAgICAgICAgIChzZWxmLnRhYl9qdW5jdGlvbiwgInRvb2xzLnRhYi5qdW5jdGlvbiIpLAogICAgICAgICAgICAoc2VsZi50YWJfY2hlY2ssICJ0b29scy50YWIuY2hlY2siKSwKICAgICAgICApCiAgICAgICAgZm9yIHRhYiwgdGl0bGVfa2V5IGluIHNlbGYuX3RhYl9zcGVjczoKICAgICAgICAgICAgc2VsZi5ub3RlYm9vay5hZGQodGFiLCB0ZXh0PXQodGl0bGVfa2V5KSkKICAgICAgICBzZWxmLl9idWlsZF9wYXJ0aWFsKCkKICAgICAgICBzZWxmLl9idWlsZF9hcmNoaXZlKCkKICAgICAgICBzZWxmLl9idWlsZF9yZXN0b3JlKCkKICAgICAgICBzZWxmLl9idWlsZF9qdW5jdGlvbigpCiAgICAgICAgc2VsZi5fYnVpbGRfY2hlY2soKQoKICAgIGRlZiByZWZyZXNoX2xhbmd1YWdlKHNlbGYpOgogICAgICAgIHNlbGYucmVnaXN0cnkucmVmcmVzaCgpCiAgICAgICAgZm9yIHRhYiwgdGl0bGVfa2V5IGluIHNlbGYuX3RhYl9zcGVjczoKICAgICAgICAgICAgc2VsZi5ub3RlYm9vay50YWIodGFiLCB0ZXh0PXQodGl0bGVfa2V5KSkKICAgICAgICBzZWxmLnJlZnJlc2hfcGFydGlhbCgpCgogICAgZGVmIF9idWlsZF9wYXJ0aWFsKHNlbGYpOgogICAgICAgIHNlbGYuX2hlYWQoc2VsZi50YWJfcGFydGlhbCwgInRvb2xzLnBhcnRpYWwudGl0bGUiLCAidG9vbHMucGFydGlhbC5zdWJ0aXRsZSIpCiAgICAgICAgY2FyZCA9IHNlbGYuX2NhcmQoc2VsZi50YWJfcGFydGlhbCkKICAgICAgICBiYXIgPSB0ay5GcmFtZShjYXJkLCBiZz1QYWxldHRlLlNVUkZBQ0UpCiAgICAgICAgYmFyLnBhY2soZmlsbD0ieCIsIHBhZHg9MTQsIHBhZHk9KDEyLCA2KSkKICAgICAgICBmb3IgbGFiZWxfa2V5LCBwcmVzZXQgaW4gKCgidG9vbHMucGFydGlhbC5idG5fcmVmcmVzaCIsICJfcmVmcmVzaCIpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKCJ0b29scy5wYXJ0aWFsLmJ0bl9hY3RpdmUiLCAiX2VudiIpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKCJ0b29scy5wYXJ0aWFsLmJ0bl9jYWNoZSIsICJjYWNoZSIpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKCJ0b29scy5wYXJ0aWFsLmJ0bl9yZWNvbW1lbmRlZCIsICJyZWNvbW1lbmRlZCIpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKCJ0b29scy5wYXJ0aWFsLmJ0bl9ub25lIiwgIm5vbmUiKSk6CiAgICAgICAgICAgIGlmIHByZXNldCA9PSAiX2VudiI6CiAgICAgICAgICAgICAgICBjbWQgPSBzZWxmLl91c2VfYWN0aXZlX2RpcgogICAgICAgICAgICBlbGlmIHByZXNldCA9PSAiX3JlZnJlc2giOgogICAgICAgICAgICAgICAgY21kID0gc2VsZi5yZWZyZXNoX3BhcnRpYWwKICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgIGNtZCA9IGxhbWJkYSBwPXByZXNldDogc2VsZi5hcHBseV9wcmVzZXQocCkKICAgICAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICAgICAgdGsuQnV0dG9uKGJhciwgY29tbWFuZD1jbWQsCiAgICAgICAgICAgICAgICAgICAgICAgICAgYmc9UGFsZXR0ZS5BQ0NFTlRfU09GVCwgZmc9UGFsZXR0ZS5BQ0NFTlQsCiAgICAgICAgICAgICAgICAgICAgICAgICAgYWN0aXZlYmFja2dyb3VuZD0iI0RCRUFGRSIsIGFjdGl2ZWZvcmVncm91bmQ9UGFsZXR0ZS5BQ0NFTlQsCiAgICAgICAgICAgICAgICAgICAgICAgICAgcmVsaWVmPSJmbGF0IiwgY3Vyc29yPSJoYW5kMiIsIGZvbnQ9Rm9udHMuU01BTEwsCiAgICAgICAgICAgICAgICAgICAgICAgICAgcGFkeD04LCBwYWR5PTQpLAogICAgICAgICAgICAgICAgbGFiZWxfa2V5LAogICAgICAgICAgICApLnBhY2soc2lkZT0ibGVmdCIsIHBhZHg9KDAsIDYpKQoKICAgICAgICAjIOWFiOaUvuaTjeS9nOaMiemSru+8jOWGjeaUvuWPr+S8uOe8qea4heWNle+8jOS/neivgeeqhOeql+WPo+S4i+aMiemSruS4jeS8muiiq+aMpOWHuuWPr+inhuWMuuWfnwogICAgICAgIGFjdGlvbnMgPSB0ay5GcmFtZShjYXJkLCBiZz1QYWxldHRlLlNVUkZBQ0UpCiAgICAgICAgYWN0aW9ucy5wYWNrKGZpbGw9IngiLCBwYWR4PTE0LCBwYWR5PSgwLCA4KSkKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkJ1dHRvbihhY3Rpb25zLCBjb21tYW5kPXNlbGYuX29uX3BhcnRpYWwsCiAgICAgICAgICAgICAgICAgICAgICBiZz1QYWxldHRlLlNVQ0NFU1MsIGZnPVBhbGV0dGUuU1VSRkFDRSwgcmVsaWVmPSJmbGF0IiwgY3Vyc29yPSJoYW5kMiIsCiAgICAgICAgICAgICAgICAgICAgICBmb250PUZvbnRzLkJVVFRPTiwgcGFkeD0xMiwgcGFkeT02KSwKICAgICAgICAgICAgInRvb2xzLnBhcnRpYWwuYnRuX3J1biIsCiAgICAgICAgKS5wYWNrKHNpZGU9ImxlZnQiLCBwYWR4PSgwLCA4KSkKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkJ1dHRvbihhY3Rpb25zLCBjb21tYW5kPXNlbGYuY2FsbGJhY2tzWyJwYXJ0aWFsX3JvbGxiYWNrIl0sCiAgICAgICAgICAgICAgICAgICAgICBiZz1QYWxldHRlLldBUk5JTkcsIGZnPVBhbGV0dGUuU1VSRkFDRSwgcmVsaWVmPSJmbGF0IiwgY3Vyc29yPSJoYW5kMiIsCiAgICAgICAgICAgICAgICAgICAgICBmb250PUZvbnRzLkJVVFRPTiwgcGFkeD0xMiwgcGFkeT02KSwKICAgICAgICAgICAgInRvb2xzLnBhcnRpYWwuYnRuX3VuZG8iLAogICAgICAgICkucGFjayhzaWRlPSJsZWZ0IikKCiAgICAgICAgbGlzdF9mcmFtZSA9IHRrLkZyYW1lKGNhcmQsIGJnPVBhbGV0dGUuU1VSRkFDRSkKICAgICAgICBsaXN0X2ZyYW1lLnBhY2soZmlsbD0iYm90aCIsIGV4cGFuZD1UcnVlLCBwYWR4PTE0LCBwYWR5PSgwLCAxMCkpCiAgICAgICAgY2FudmFzID0gdGsuQ2FudmFzKGxpc3RfZnJhbWUsIGJnPVBhbGV0dGUuU1VSRkFDRSwgaGlnaGxpZ2h0dGhpY2tuZXNzPTAsIGhlaWdodD0xNjApCiAgICAgICAgc2IgPSB0dGsuU2Nyb2xsYmFyKGxpc3RfZnJhbWUsIG9yaWVudD0idmVydGljYWwiLCBjb21tYW5kPWNhbnZhcy55dmlldykKICAgICAgICBzZWxmLnBhcnRpYWxfcm93cyA9IHRrLkZyYW1lKGNhbnZhcywgYmc9UGFsZXR0ZS5TVVJGQUNFKQogICAgICAgIGNhbnZhcy5jb25maWd1cmUoeXNjcm9sbGNvbW1hbmQ9c2Iuc2V0KQogICAgICAgIGNhbnZhcy5wYWNrKHNpZGU9ImxlZnQiLCBmaWxsPSJib3RoIiwgZXhwYW5kPVRydWUpCiAgICAgICAgc2IucGFjayhzaWRlPSJsZWZ0IiwgZmlsbD0ieSIpCiAgICAgICAgY2FudmFzLmNyZWF0ZV93aW5kb3coKDAsIDApLCB3aW5kb3c9c2VsZi5wYXJ0aWFsX3Jvd3MsIGFuY2hvcj0ibnciKQogICAgICAgIHNlbGYucGFydGlhbF9yb3dzLmJpbmQoIjxDb25maWd1cmU+IiwgbGFtYmRhIF9lOiBjYW52YXMuY29uZmlndXJlKHNjcm9sbHJlZ2lvbj1jYW52YXMuYmJveCgiYWxsIikpKQogICAgICAgIHNlbGYuX3BhcnRpYWxfY2FudmFzID0gY2FudmFzCiAgICAgICAgY2FudmFzLl9zY3JvbGxfdGFyZ2V0ID0gY2FudmFzCgogICAgICAgIHNlbGYucmVmcmVzaF9wYXJ0aWFsKCkKCiAgICBkZWYgX3VzZV9hY3RpdmVfZGlyKHNlbGYpOgogICAgICAgIGFjdGl2ZSA9IEVudkhlbHBlci5jb25maWdfZGlyKCkKICAgICAgICBpZiBhY3RpdmU6CiAgICAgICAgICAgIHNlbGYuc291cmNlX3Zhci5zZXQoYWN0aXZlKQogICAgICAgICAgICBzZWxmLnJlZnJlc2hfcGFydGlhbCgpCgogICAgZGVmIHJlZnJlc2hfcGFydGlhbChzZWxmKToKICAgICAgICBmb3IgY2hpbGQgaW4gc2VsZi5wYXJ0aWFsX3Jvd3Mud2luZm9fY2hpbGRyZW4oKToKICAgICAgICAgICAgY2hpbGQuZGVzdHJveSgpCiAgICAgICAgb2xkX3ZhcnMgPSBzZWxmLmNoZWNrX3ZhcnMKICAgICAgICBzZWxmLmNoZWNrX3ZhcnMgPSB7fQogICAgICAgIHNvdXJjZSA9IHNlbGYuc291cmNlX3Zhci5nZXQoKS5zdHJpcCgpLnN0cmlwKCciJykKICAgICAgICBpZiByZS5tYXRjaChyIl5bQS1aYS16XTpbXFwvXSQiLCBzb3VyY2UpOgogICAgICAgICAgICBzb3VyY2UgPSBzb3VyY2VbMF0gKyAiOlxcIgogICAgICAgIGVsc2U6CiAgICAgICAgICAgIHNvdXJjZSA9IHNvdXJjZS5yc3RyaXAoIlxcLyIpCiAgICAgICAgdHJ5OgogICAgICAgICAgICBuYW1lcyA9IHNvcnRlZChlLm5hbWUgZm9yIGUgaW4gb3Muc2NhbmRpcihzb3VyY2UpCiAgICAgICAgICAgICAgICAgICAgICAgICAgIGlmIGUuaXNfZGlyKGZvbGxvd19zeW1saW5rcz1GYWxzZSkpCiAgICAgICAgZXhjZXB0IE9TRXJyb3I6CiAgICAgICAgICAgIG5hbWVzID0gW10KICAgICAgICBpZiBub3QgbmFtZXM6CiAgICAgICAgICAgIHNlbGYucmVnaXN0cnkuYmluZCgKICAgICAgICAgICAgICAgIHRrLkxhYmVsKHNlbGYucGFydGlhbF9yb3dzLCBiZz1QYWxldHRlLlNVUkZBQ0UsIGZnPVBhbGV0dGUuTVVURUQsCiAgICAgICAgICAgICAgICAgICAgICAgICBmb250PUZvbnRzLkJPRFksIHBhZHg9MTAsIHBhZHk9MTIpLAogICAgICAgICAgICAgICAgInRvb2xzLnBhcnRpYWwubm9fc291cmNlIiwKICAgICAgICAgICAgKS5wYWNrKGFuY2hvcj0idyIpCiAgICAgICAgICAgIHJldHVybgogICAgICAgIGZvciBuYW1lIGluIG5hbWVzOgogICAgICAgICAgICB0aWVyID0gY2xhc3NpZnkobmFtZSkKICAgICAgICAgICAgbGFiZWxfdGV4dCwgY29sb3IgPSBUSUVSX0tFWVNbdGllcl0KICAgICAgICAgICAgcm93ID0gdGsuRnJhbWUoc2VsZi5wYXJ0aWFsX3Jvd3MsIGJnPVBhbGV0dGUuU1VSRkFDRSkKICAgICAgICAgICAgcm93LnBhY2soZmlsbD0ieCIsIHBhZHg9NiwgcGFkeT0yKQogICAgICAgICAgICBkZWZhdWx0ID0gKG9sZF92YXJzW25hbWVdLmdldCgpIGlmIG5hbWUgaW4gb2xkX3ZhcnMKICAgICAgICAgICAgICAgICAgICAgICBlbHNlICh0aWVyIGluICgiY2FjaGUiLCAicmVkb3dubG9hZCIpKSkKICAgICAgICAgICAgdmFyID0gdGsuQm9vbGVhblZhcih2YWx1ZT1kZWZhdWx0KQogICAgICAgICAgICBjYiA9IHRrLkNoZWNrYnV0dG9uKHJvdywgdmFyaWFibGU9dmFyLCBzdGF0ZT0iZGlzYWJsZWQiIGlmIHRpZXIgPT0gImNvcmUiIGVsc2UgIm5vcm1hbCIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYmc9UGFsZXR0ZS5TVVJGQUNFLCBhY3RpdmViYWNrZ3JvdW5kPVBhbGV0dGUuU1VSRkFDRSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB0ZXh0PW5hbWUsIGZvbnQ9Rm9udHMuTU9OTywgYW5jaG9yPSJ3Iiwgd2lkdGg9MzYpCiAgICAgICAgICAgIGNiLnBhY2soc2lkZT0ibGVmdCIpCiAgICAgICAgICAgIHRpZXJfbGJsID0gdGsuTGFiZWwocm93LCBiZz1QYWxldHRlLlNVUkZBQ0UsIGZnPWNvbG9yLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGZvbnQ9Rm9udHMuU01BTEwsIHdpZHRoPTIwLCBhbmNob3I9InciKQogICAgICAgICAgICB0aWVyX2xibC5jb25maWd1cmUodGV4dD10KGxhYmVsX3RleHQpKQogICAgICAgICAgICB0aWVyX2xibC5wYWNrKHNpZGU9ImxlZnQiKQogICAgICAgICAgICBzZWxmLmNoZWNrX3ZhcnNbbmFtZV0gPSB2YXIKICAgICAgICBzZWxmLl9wYXJ0aWFsX2NhbnZhcy5jb25maWd1cmUoc2Nyb2xscmVnaW9uPXNlbGYucGFydGlhbF9yb3dzLmJib3goImFsbCIpKQoKICAgIGRlZiBhcHBseV9wcmVzZXQoc2VsZiwgcHJlc2V0KToKICAgICAgICBmb3IgbmFtZSwgdmFyIGluIHNlbGYuY2hlY2tfdmFycy5pdGVtcygpOgogICAgICAgICAgICB0aWVyID0gY2xhc3NpZnkobmFtZSkKICAgICAgICAgICAgaWYgdGllciA9PSAiY29yZSI6CiAgICAgICAgICAgICAgICB2YXIuc2V0KEZhbHNlKQogICAgICAgICAgICBlbGlmIHByZXNldCA9PSAiY2FjaGUiOgogICAgICAgICAgICAgICAgdmFyLnNldCh0aWVyID09ICJjYWNoZSIpCiAgICAgICAgICAgIGVsaWYgcHJlc2V0ID09ICJyZWNvbW1lbmRlZCI6CiAgICAgICAgICAgICAgICB2YXIuc2V0KHRpZXIgaW4gKCJjYWNoZSIsICJyZWRvd25sb2FkIikpCiAgICAgICAgICAgIGVsc2U6CiAgICAgICAgICAgICAgICB2YXIuc2V0KEZhbHNlKQoKICAgIGRlZiBfb25fcGFydGlhbChzZWxmKToKICAgICAgICBzZWxlY3RlZCA9IFtuYW1lIGZvciBuYW1lLCB2YXIgaW4gc2VsZi5jaGVja192YXJzLml0ZW1zKCkgaWYgdmFyLmdldCgpXQogICAgICAgIHNlbGYuY2FsbGJhY2tzWyJwYXJ0aWFsIl0oc2VsZWN0ZWQpCgogICAgZGVmIF9idWlsZF9hcmNoaXZlKHNlbGYpOgogICAgICAgIHNlbGYuX2hlYWQoc2VsZi50YWJfYXJjaGl2ZSwgInRvb2xzLmFyY2hpdmUudGl0bGUiLCAidG9vbHMuYXJjaGl2ZS5zdWJ0aXRsZSIpCiAgICAgICAgY2FyZCA9IHNlbGYuX2NhcmQoc2VsZi50YWJfYXJjaGl2ZSkKICAgICAgICBib3ggPSB0ay5GcmFtZShjYXJkLCBiZz1QYWxldHRlLlNVUkZBQ0UpCiAgICAgICAgYm94LnBhY2soZmlsbD0ieCIsIHBhZHg9MTYsIHBhZHk9KDE0LCA4KSkKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkxhYmVsKGJveCwgYmc9UGFsZXR0ZS5TVVJGQUNFLCBmZz1QYWxldHRlLk1VVEVELCBmb250PUZvbnRzLkJPRFkpLAogICAgICAgICAgICAidG9vbHMuYXJjaGl2ZS5wYXRoX2xhYmVsIiwKICAgICAgICApLnBhY2soYW5jaG9yPSJ3IikKICAgICAgICByb3cgPSB0ay5GcmFtZShib3gsIGJnPVBhbGV0dGUuU1VSRkFDRSkKICAgICAgICByb3cucGFjayhmaWxsPSJ4IiwgcGFkeT0oNCwgMCkpCiAgICAgICAgc2VsZi5hcmNoaXZlX3ZhciA9IHRrLlN0cmluZ1ZhcigpCiAgICAgICAgdGsuRW50cnkocm93LCB0ZXh0dmFyaWFibGU9c2VsZi5hcmNoaXZlX3ZhciwgcmVsaWVmPSJzb2xpZCIsCiAgICAgICAgICAgICAgICAgYmc9UGFsZXR0ZS5TVVJGQUNFLCBmZz1QYWxldHRlLklOSywgZm9udD1Gb250cy5NT05PKS5wYWNrKAogICAgICAgICAgICAgICAgICAgICBzaWRlPSJsZWZ0IiwgZmlsbD0ieCIsIGV4cGFuZD1UcnVlLCBpcGFkeT0zKQogICAgICAgIHNlbGYucmVnaXN0cnkuYmluZCgKICAgICAgICAgICAgdGsuQnV0dG9uKHJvdywgY29tbWFuZD1zZWxmLl9icm93c2VfYXJjaGl2ZSwKICAgICAgICAgICAgICAgICAgICAgIGJnPVBhbGV0dGUuQUNDRU5UX1NPRlQsIGZnPVBhbGV0dGUuQUNDRU5ULCByZWxpZWY9ImZsYXQiLAogICAgICAgICAgICAgICAgICAgICAgY3Vyc29yPSJoYW5kMiIsIGZvbnQ9Rm9udHMuQk9EWSwgcGFkeD0xMCwgcGFkeT00KSwKICAgICAgICAgICAgInRvb2xzLmFyY2hpdmUuYnJvd3NlIiwKICAgICAgICApLnBhY2soc2lkZT0ibGVmdCIsIHBhZHg9KDgsIDApKQoKICAgICAgICBvcHRzID0gdGsuRnJhbWUoY2FyZCwgYmc9UGFsZXR0ZS5TVVJGQUNFKQogICAgICAgIG9wdHMucGFjayhmaWxsPSJ4IiwgcGFkeD0xNiwgcGFkeT0oMTAsIDApKQogICAgICAgIHNlbGYuZGVsZXRlX2JhY2t1cF92YXIgPSB0ay5Cb29sZWFuVmFyKHZhbHVlPUZhbHNlKQogICAgICAgIHNlbGYucGVybWFuZW50X3ZhciA9IHRrLkJvb2xlYW5WYXIodmFsdWU9RmFsc2UpCiAgICAgICAgc2VsZi5kZWxldGVfYmFja3VwX3Zhci50cmFjZV9hZGQoIndyaXRlIiwgbGFtYmRhICpfYTogc2VsZi5fc3luY19kZWxldGVfb3B0aW9ucygpKQogICAgICAgIHNlbGYucGVybWFuZW50X3Zhci50cmFjZV9hZGQoIndyaXRlIiwgbGFtYmRhICpfYTogc2VsZi5fc3luY19kZWxldGVfb3B0aW9ucygpKQogICAgICAgIHNlbGYuZGVsZXRlX2NiID0gdGsuQ2hlY2tidXR0b24oCiAgICAgICAgICAgIG9wdHMsIHZhcmlhYmxlPXNlbGYuZGVsZXRlX2JhY2t1cF92YXIsIGJnPVBhbGV0dGUuU1VSRkFDRSwKICAgICAgICAgICAgYWN0aXZlYmFja2dyb3VuZD1QYWxldHRlLlNVUkZBQ0UsIGZvbnQ9Rm9udHMuQk9EWSwgYW5jaG9yPSJ3IikKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoc2VsZi5kZWxldGVfY2IsICJ0b29scy5hcmNoaXZlLmRlbGV0ZV9jYiIpCiAgICAgICAgc2VsZi5kZWxldGVfY2IucGFjayhhbmNob3I9InciLCBwYWR5PTIpCiAgICAgICAgc2VsZi5wZXJtYW5lbnRfY2IgPSB0ay5DaGVja2J1dHRvbigKICAgICAgICAgICAgb3B0cywgdmFyaWFibGU9c2VsZi5wZXJtYW5lbnRfdmFyLCBiZz1QYWxldHRlLlNVUkZBQ0UsCiAgICAgICAgICAgIGFjdGl2ZWJhY2tncm91bmQ9UGFsZXR0ZS5TVVJGQUNFLCBmb250PUZvbnRzLkJPRFksCiAgICAgICAgICAgIGZnPVBhbGV0dGUuREFOR0VSLCBhbmNob3I9InciKQogICAgICAgIHNlbGYucmVnaXN0cnkuYmluZChzZWxmLnBlcm1hbmVudF9jYiwgInRvb2xzLmFyY2hpdmUucGVybWFuZW50X2NiIikKICAgICAgICBzZWxmLnBlcm1hbmVudF9jYi5wYWNrKGFuY2hvcj0idyIsIHBhZHk9MikKICAgICAgICBzZWxmLl9zeW5jX2RlbGV0ZV9vcHRpb25zKCkKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkJ1dHRvbihjYXJkLCBjb21tYW5kPXNlbGYuX29uX2FyY2hpdmUsCiAgICAgICAgICAgICAgICAgICAgICBiZz1QYWxldHRlLkFDQ0VOVCwgZmc9UGFsZXR0ZS5TVVJGQUNFLCByZWxpZWY9ImZsYXQiLAogICAgICAgICAgICAgICAgICAgICAgY3Vyc29yPSJoYW5kMiIsIGZvbnQ9Rm9udHMuQlVUVE9OLCBwYWR4PTE0LCBwYWR5PTcpLAogICAgICAgICAgICAidG9vbHMuYXJjaGl2ZS5idG5fY3JlYXRlIiwKICAgICAgICApLnBhY2soYW5jaG9yPSJ3IiwgcGFkeD0xNiwgcGFkeT0xNCkKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkxhYmVsKGNhcmQsIGJnPVBhbGV0dGUuV0FSTklOR19TT0ZULCBmZz0iIzlBMzQxMiIsIGZvbnQ9Rm9udHMuU01BTEwsCiAgICAgICAgICAgICAgICAgICAgIHdyYXBsZW5ndGg9NzIwLCBqdXN0aWZ5PSJsZWZ0IiwgcGFkeD0xMCwgcGFkeT04KSwKICAgICAgICAgICAgInRvb2xzLmFyY2hpdmUubm90ZSIsCiAgICAgICAgKS5wYWNrKGZpbGw9IngiLCBwYWR4PTE2LCBwYWR5PSgwLCAxNCkpCgogICAgZGVmIF9zeW5jX2RlbGV0ZV9vcHRpb25zKHNlbGYpOgogICAgICAgICIiIuiuqeOAjOawuOS5heWIoOmZpOOAjeS4juOAjOWIoOmZpOWOn+Wkh+S7veOAjeiBlOWKqO+8jOS/neivgeeVjOmdouS4juWunumZheaJp+ihjOS4gOiHtOOAgiIiIgogICAgICAgIHBlcm1hbmVudCA9IHNlbGYucGVybWFuZW50X3Zhci5nZXQoKQogICAgICAgIGRlbGV0ZSA9IHNlbGYuZGVsZXRlX2JhY2t1cF92YXIuZ2V0KCkKICAgICAgICBpZiBwZXJtYW5lbnQgYW5kIG5vdCBkZWxldGU6CiAgICAgICAgICAgIHNlbGYuZGVsZXRlX2JhY2t1cF92YXIuc2V0KFRydWUpCiAgICAgICAgICAgIHJldHVybgogICAgICAgIGlmIG5vdCBkZWxldGUgYW5kIHBlcm1hbmVudDoKICAgICAgICAgICAgc2VsZi5wZXJtYW5lbnRfdmFyLnNldChGYWxzZSkKICAgICAgICAgICAgcmV0dXJuCiAgICAgICAgc2VsZi5kZWxldGVfY2IuY29uZmlndXJlKHN0YXRlPSJkaXNhYmxlZCIgaWYgcGVybWFuZW50IGVsc2UgIm5vcm1hbCIpCiAgICAgICAgc2VsZi5wZXJtYW5lbnRfY2IuY29uZmlndXJlKHN0YXRlPSJub3JtYWwiIGlmIGRlbGV0ZSBlbHNlICJkaXNhYmxlZCIpCgogICAgZGVmIF9icm93c2VfYXJjaGl2ZShzZWxmKToKICAgICAgICBwYXRoID0gZmlsZWRpYWxvZy5hc2tzYXZlYXNmaWxlbmFtZSgKICAgICAgICAgICAgdGl0bGU9dCgidG9vbHMuYXJjaGl2ZS5kaWFsb2dfdGl0bGUiKSwgZGVmYXVsdGV4dGVuc2lvbj0iLjd6IiwKICAgICAgICAgICAgZmlsZXR5cGVzPVsodCgidG9vbHMuYXJjaGl2ZS5mdF83eiIpLCAiKi43eiIpLAogICAgICAgICAgICAgICAgICAgICAgICh0KCJ0b29scy5hcmNoaXZlLmZ0X3ppcCIpLCAiKi56aXAiKV0sCiAgICAgICAgKQogICAgICAgIGlmIHBhdGg6CiAgICAgICAgICAgIHNlbGYuYXJjaGl2ZV92YXIuc2V0KHBhdGgpCgogICAgZGVmIF9vbl9hcmNoaXZlKHNlbGYpOgogICAgICAgIHNlbGYuY2FsbGJhY2tzWyJhcmNoaXZlIl0oc2VsZi5hcmNoaXZlX3Zhci5nZXQoKS5zdHJpcCgpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc2VsZi5kZWxldGVfYmFja3VwX3Zhci5nZXQoKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHNlbGYucGVybWFuZW50X3Zhci5nZXQoKSkKCiAgICBkZWYgX2J1aWxkX3Jlc3RvcmUoc2VsZik6CiAgICAgICAgc2VsZi5faGVhZChzZWxmLnRhYl9yZXN0b3JlLCAidG9vbHMucmVzdG9yZS50aXRsZSIsICJ0b29scy5yZXN0b3JlLnN1YnRpdGxlIikKICAgICAgICBjYXJkID0gc2VsZi5fY2FyZChzZWxmLnRhYl9yZXN0b3JlKQogICAgICAgIHNlbGYucmVnaXN0cnkuYmluZCgKICAgICAgICAgICAgdGsuTGFiZWwoY2FyZCwgYmc9UGFsZXR0ZS5TVVJGQUNFLCBmZz1QYWxldHRlLklOSywgZm9udD1Gb250cy5CT0RZLAogICAgICAgICAgICAgICAgICAgICB3cmFwbGVuZ3RoPTcyMCwganVzdGlmeT0ibGVmdCIsIHBhZHg9MTYsIHBhZHk9MTQpLAogICAgICAgICAgICAidG9vbHMucmVzdG9yZS5kZXNjIiwKICAgICAgICApLnBhY2soYW5jaG9yPSJ3IikKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkJ1dHRvbihjYXJkLCBjb21tYW5kPXNlbGYuY2FsbGJhY2tzWyJyZXN0b3JlIl0sCiAgICAgICAgICAgICAgICAgICAgICBiZz1QYWxldHRlLldBUk5JTkcsIGZnPVBhbGV0dGUuU1VSRkFDRSwgcmVsaWVmPSJmbGF0IiwKICAgICAgICAgICAgICAgICAgICAgIGN1cnNvcj0iaGFuZDIiLCBmb250PUZvbnRzLkJVVFRPTiwgcGFkeD0xNCwgcGFkeT03KSwKICAgICAgICAgICAgInRvb2xzLnJlc3RvcmUuYnRuIiwKICAgICAgICApLnBhY2soYW5jaG9yPSJ3IiwgcGFkeD0xNiwgcGFkeT0oNCwgMTQpKQoKICAgIGRlZiBfYnVpbGRfanVuY3Rpb24oc2VsZik6CiAgICAgICAgc2VsZi5faGVhZChzZWxmLnRhYl9qdW5jdGlvbiwgInRvb2xzLmp1bmN0aW9uLnRpdGxlIiwgInRvb2xzLmp1bmN0aW9uLnN1YnRpdGxlIikKICAgICAgICBjYXJkID0gc2VsZi5fY2FyZChzZWxmLnRhYl9qdW5jdGlvbikKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkxhYmVsKGNhcmQsIGJnPVBhbGV0dGUuU1VSRkFDRSwgZmc9UGFsZXR0ZS5JTkssIGZvbnQ9Rm9udHMuQk9EWSwKICAgICAgICAgICAgICAgICAgICAgd3JhcGxlbmd0aD03MjAsIGp1c3RpZnk9ImxlZnQiLCBwYWR4PTE2LCBwYWR5PTE0KSwKICAgICAgICAgICAgInRvb2xzLmp1bmN0aW9uLmRlc2MiLAogICAgICAgICkucGFjayhhbmNob3I9InciKQogICAgICAgIHNlbGYucmVnaXN0cnkuYmluZCgKICAgICAgICAgICAgdGsuQnV0dG9uKGNhcmQsIGNvbW1hbmQ9c2VsZi5jYWxsYmFja3NbImp1bmN0aW9uIl0sCiAgICAgICAgICAgICAgICAgICAgICBiZz1QYWxldHRlLkFDQ0VOVCwgZmc9UGFsZXR0ZS5TVVJGQUNFLCByZWxpZWY9ImZsYXQiLAogICAgICAgICAgICAgICAgICAgICAgY3Vyc29yPSJoYW5kMiIsIGZvbnQ9Rm9udHMuQlVUVE9OLCBwYWR4PTE0LCBwYWR5PTcpLAogICAgICAgICAgICAidG9vbHMuanVuY3Rpb24uYnRuIiwKICAgICAgICApLnBhY2soYW5jaG9yPSJ3IiwgcGFkeD0xNiwgcGFkeT0oMCwgMTQpKQoKICAgIGRlZiBfYnVpbGRfY2hlY2soc2VsZik6CiAgICAgICAgc2VsZi5faGVhZChzZWxmLnRhYl9jaGVjaywgInRvb2xzLmNoZWNrLnRpdGxlIiwgInRvb2xzLmNoZWNrLnN1YnRpdGxlIikKICAgICAgICBjYXJkID0gc2VsZi5fY2FyZChzZWxmLnRhYl9jaGVjaykKICAgICAgICBiYXIgPSB0ay5GcmFtZShjYXJkLCBiZz1QYWxldHRlLlNVUkZBQ0UpCiAgICAgICAgYmFyLnBhY2soZmlsbD0ieCIsIHBhZHg9MTYsIHBhZHk9KDE0LCA4KSkKICAgICAgICBzZWxmLnJlZ2lzdHJ5LmJpbmQoCiAgICAgICAgICAgIHRrLkJ1dHRvbihiYXIsIGNvbW1hbmQ9c2VsZi5jYWxsYmFja3NbInZlcmlmeSJdLAogICAgICAgICAgICAgICAgICAgICAgYmc9UGFsZXR0ZS5BQ0NFTlQsIGZnPVBhbGV0dGUuU1VSRkFDRSwgcmVsaWVmPSJmbGF0IiwKICAgICAgICAgICAgICAgICAgICAgIGN1cnNvcj0iaGFuZDIiLCBmb250PUZvbnRzLkJVVFRPTiwgcGFkeD0xMiwgcGFkeT02KSwKICAgICAgICAgICAgInRvb2xzLmNoZWNrLmJ0bl92ZXJpZnkiLAogICAgICAgICkucGFjayhzaWRlPSJsZWZ0IiwgcGFkeD0oMCwgOCkpCiAgICAgICAgc2VsZi5yZWdpc3RyeS5iaW5kKAogICAgICAgICAgICB0ay5CdXR0b24oYmFyLCBjb21tYW5kPXNlbGYuY2FsbGJhY2tzWyJzZWxmdGVzdCJdLAogICAgICAgICAgICAgICAgICAgICAgYmc9UGFsZXR0ZS5TVVJGQUNFLCBmZz1QYWxldHRlLklOSywgcmVsaWVmPSJzb2xpZCIsCiAgICAgICAgICAgICAgICAgICAgICBjdXJzb3I9ImhhbmQyIiwgZm9udD1Gb250cy5CVVRUT04sIHBhZHg9MTIsIHBhZHk9NiksCiAgICAgICAgICAgICJ0b29scy5jaGVjay5idG5fc2VsZnRlc3QiLAogICAgICAgICkucGFjayhzaWRlPSJsZWZ0IikKICAgICAgICB0ZXh0ID0gdGsuVGV4dChjYXJkLCB3cmFwPSJ3b3JkIiwgYmc9IiMwRjE3MkEiLCBmZz0iI0UyRThGMCIsCiAgICAgICAgICAgICAgICAgICAgICAgZm9udD1Gb250cy5NT05PLCBwYWR4PTEyLCBwYWR5PTEwLCBoZWlnaHQ9MTIsIHN0YXRlPSJkaXNhYmxlZCIpCiAgICAgICAgc2IgPSB0dGsuU2Nyb2xsYmFyKGNhcmQsIG9yaWVudD0idmVydGljYWwiLCBjb21tYW5kPXRleHQueXZpZXcpCiAgICAgICAgdGV4dC5jb25maWd1cmUoeXNjcm9sbGNvbW1hbmQ9c2Iuc2V0KQogICAgICAgIHRleHQucGFjayhzaWRlPSJsZWZ0IiwgZmlsbD0iYm90aCIsIGV4cGFuZD1UcnVlLCBwYWR4PSgxNiwgMCksIHBhZHk9KDAsIDE0KSkKICAgICAgICBzYi5wYWNrKHNpZGU9ImxlZnQiLCBmaWxsPSJ5IiwgcGFkeT0oMCwgMTQpKQogICAgICAgIHNlbGYuY2hlY2tfdGV4dCA9IHRleHQKICAgICAgICB0ZXh0Ll9zY3JvbGxfdGFyZ2V0ID0gdGV4dAoKICAgIGRlZiBzZWxlY3RfY2hlY2tfdGFiKHNlbGYpOgogICAgICAgICIiIuWIh+WIsOOAjOiHquajgOS4jumqjOivgeOAjeagh+etvumhteOAgiIiIgogICAgICAgIHNlbGYubm90ZWJvb2suc2VsZWN0KHNlbGYudGFiX2NoZWNrKQoKICAgIGRlZiBjbGVhcl9jaGVjayhzZWxmKToKICAgICAgICAiIiLlvIDlp4vmlrDkuIDova7pqozor4HmiJboh6rmo4DliY3muIXnqbrml6fnu5PmnpzjgIIiIiIKICAgICAgICBzZWxmLmNoZWNrX3RleHQuY29uZmlndXJlKHN0YXRlPSJub3JtYWwiKQogICAgICAgIHNlbGYuY2hlY2tfdGV4dC5kZWxldGUoIjEuMCIsICJlbmQiKQogICAgICAgIHNlbGYuY2hlY2tfdGV4dC5jb25maWd1cmUoc3RhdGU9ImRpc2FibGVkIikKCiAgICBkZWYgYXBwZW5kX2NoZWNrKHNlbGYsIGxpbmUpOgogICAgICAgIHNlbGYuY2hlY2tfdGV4dC5jb25maWd1cmUoc3RhdGU9Im5vcm1hbCIpCiAgICAgICAgc2VsZi5jaGVja190ZXh0Lmluc2VydCgiZW5kIiwgbGluZSArICJcbiIpCiAgICAgICAgdG90YWwgPSBpbnQoc2VsZi5jaGVja190ZXh0LmluZGV4KCJlbmQtMWMiKS5zcGxpdCgiLiIpWzBdKQogICAgICAgIGlmIHRvdGFsID4gMzAwMDoKICAgICAgICAgICAgc2VsZi5jaGVja190ZXh0LmRlbGV0ZSgiMS4wIiwgIjUwMS4wIikKICAgICAgICAgICAgc2VsZi5jaGVja190ZXh0Lmluc2VydCgiMS4wIiwgdCgidG9vbHMuY2hlY2sudHJpbW1lZCIsIGNvdW50PTUwMCkpCiAgICAgICAgc2VsZi5jaGVja190ZXh0LnNlZSgiZW5kIikKICAgICAgICBzZWxmLmNoZWNrX3RleHQuY29uZmlndXJlKHN0YXRlPSJkaXNhYmxlZCIpCg==
+# -*- coding: utf-8 -*-
+"""工具箱：部分迁移、归档备份、搬回默认位置、自检与验证。"""
+
+import os
+import re
+import tkinter as tk
+from tkinter import filedialog, ttk
+
+from core_utils import EnvHelper
+from i18n import TextRegistry, t
+from theme import Fonts, Palette
+
+CACHE_NAMES = {
+    "cache", "blobs", "file-tree-manifests", "clipboard-images",
+    "artifact-index", "changes-detail", "changes-index", "file-history",
+    "tmp", "temp", "thumbnails", "crash-dumps",
+}
+REDOWNLOAD_NAMES = {
+    "binaries", "vendor", "app", "native-runtimes", "ima-file-viewer",
+    "connectors-marketplace", "logs", "traces", "audit-log", "telemetry",
+}
+STATEFUL_NAMES = {
+    "workspace", "sessions", "projects", "plugins", "skills", "mcp-cache",
+}
+CORE_NAMES = {
+    "auth", "security", "memory", "settings", "config", "device-id", "keyblob",
+}
+GUID_RE = re.compile(r"^[0-9a-fA-F-]{36}$")
+PERSONAL_RE = re.compile(r"^user-[0-9a-fA-F-]{36}-personal$")
+
+TIER_KEYS = {
+    "cache": ("tools.tier.cache", Palette.SUCCESS),
+    "redownload": ("tools.tier.redownload", Palette.ACCENT),
+    "stateful": ("tools.tier.stateful", Palette.WARNING),
+    "core": ("tools.tier.core", Palette.DANGER),
+    "unknown": ("tools.tier.unknown", Palette.MUTED),
+}
+
+
+def tier_labels(lang=None):
+    """按当前语言返回 (分级说明, 颜色)。"""
+    return {key: (t(text_key, lang=lang), color)
+            for key, (text_key, color) in TIER_KEYS.items()}
+
+
+TIER_LABELS = tier_labels()
+
+
+def classify(name):
+    """与 core/partial-migrate.ps1 保持一致的分级规则。"""
+    if name in CORE_NAMES:
+        return "core"
+    if name in CACHE_NAMES:
+        return "cache"
+    if name in REDOWNLOAD_NAMES:
+        return "redownload"
+    if name in STATEFUL_NAMES:
+        return "stateful"
+    if GUID_RE.match(name) or PERSONAL_RE.match(name) or name.endswith("-tmp"):
+        return "cache"
+    return "unknown"
+
+
+class ToolsView(tk.Frame):
+    """以标签页组织的扩展工具集合。"""
+
+    def __init__(self, master, source_var, target_var, callbacks):
+        super().__init__(master, bg=Palette.CANVAS)
+        self.source_var = source_var
+        self.target_var = target_var
+        self.callbacks = callbacks
+        self.registry = TextRegistry()
+        self.check_vars = {}
+        self._tab_specs = []
+        self._build()
+
+    def _head(self, parent, title_key, subtitle_key, major=False):
+        box = tk.Frame(parent, bg=Palette.CANVAS)
+        box.pack(fill="x", padx=20, pady=(14 if major else 10, 8))
+        self.registry.bind(
+            tk.Label(box, bg=Palette.CANVAS, fg=Palette.INK,
+                     font=Fonts.H1 if major else Fonts.H2),
+            title_key,
+        ).pack(anchor="w")
+        self.registry.bind(
+            tk.Label(box, bg=Palette.CANVAS, fg=Palette.MUTED, font=Fonts.SMALL),
+            subtitle_key,
+        ).pack(anchor="w", pady=(2, 0))
+
+    def _card(self, parent):
+        card = tk.Frame(parent, bg=Palette.SURFACE, highlightbackground=Palette.BORDER,
+                        highlightthickness=1)
+        card.pack(fill="both", expand=True, padx=20, pady=(0, 14))
+        return card
+
+    def _build(self):
+        self._head(self, "tools.title", "tools.subtitle", major=True)
+        self.notebook = ttk.Notebook(self)
+        self.notebook.pack(fill="both", expand=True, padx=20, pady=(0, 14))
+        self.tab_partial = tk.Frame(self.notebook, bg=Palette.CANVAS)
+        self.tab_archive = tk.Frame(self.notebook, bg=Palette.CANVAS)
+        self.tab_restore = tk.Frame(self.notebook, bg=Palette.CANVAS)
+        self.tab_junction = tk.Frame(self.notebook, bg=Palette.CANVAS)
+        self.tab_check = tk.Frame(self.notebook, bg=Palette.CANVAS)
+        self._tab_specs = (
+            (self.tab_partial, "tools.tab.partial"),
+            (self.tab_archive, "tools.tab.archive"),
+            (self.tab_restore, "tools.tab.restore"),
+            (self.tab_junction, "tools.tab.junction"),
+            (self.tab_check, "tools.tab.check"),
+        )
+        for tab, title_key in self._tab_specs:
+            self.notebook.add(tab, text=t(title_key))
+        self._build_partial()
+        self._build_archive()
+        self._build_restore()
+        self._build_junction()
+        self._build_check()
+
+    def refresh_language(self):
+        self.registry.refresh()
+        for tab, title_key in self._tab_specs:
+            self.notebook.tab(tab, text=t(title_key))
+        self.refresh_partial()
+
+    def _build_partial(self):
+        self._head(self.tab_partial, "tools.partial.title", "tools.partial.subtitle")
+        card = self._card(self.tab_partial)
+        bar = tk.Frame(card, bg=Palette.SURFACE)
+        bar.pack(fill="x", padx=14, pady=(12, 6))
+        for label_key, preset in (("tools.partial.btn_refresh", "_refresh"),
+                                  ("tools.partial.btn_active", "_env"),
+                                  ("tools.partial.btn_cache", "cache"),
+                                  ("tools.partial.btn_recommended", "recommended"),
+                                  ("tools.partial.btn_none", "none")):
+            if preset == "_env":
+                cmd = self._use_active_dir
+            elif preset == "_refresh":
+                cmd = self.refresh_partial
+            else:
+                cmd = lambda p=preset: self.apply_preset(p)
+            self.registry.bind(
+                tk.Button(bar, command=cmd,
+                          bg=Palette.ACCENT_SOFT, fg=Palette.ACCENT,
+                          activebackground="#DBEAFE", activeforeground=Palette.ACCENT,
+                          relief="flat", cursor="hand2", font=Fonts.SMALL,
+                          padx=8, pady=4),
+                label_key,
+            ).pack(side="left", padx=(0, 6))
+
+        # 先放操作按钮，再放可伸缩清单，保证窄窗口下按钮不会被挤出可视区域
+        actions = tk.Frame(card, bg=Palette.SURFACE)
+        actions.pack(fill="x", padx=14, pady=(0, 8))
+        self.registry.bind(
+            tk.Button(actions, command=self._on_partial,
+                      bg=Palette.SUCCESS, fg=Palette.SURFACE, relief="flat", cursor="hand2",
+                      font=Fonts.BUTTON, padx=12, pady=6),
+            "tools.partial.btn_run",
+        ).pack(side="left", padx=(0, 8))
+        self.registry.bind(
+            tk.Button(actions, command=self.callbacks["partial_rollback"],
+                      bg=Palette.WARNING, fg=Palette.SURFACE, relief="flat", cursor="hand2",
+                      font=Fonts.BUTTON, padx=12, pady=6),
+            "tools.partial.btn_undo",
+        ).pack(side="left")
+
+        list_frame = tk.Frame(card, bg=Palette.SURFACE)
+        list_frame.pack(fill="both", expand=True, padx=14, pady=(0, 10))
+        canvas = tk.Canvas(list_frame, bg=Palette.SURFACE, highlightthickness=0, height=160)
+        sb = ttk.Scrollbar(list_frame, orient="vertical", command=canvas.yview)
+        self.partial_rows = tk.Frame(canvas, bg=Palette.SURFACE)
+        canvas.configure(yscrollcommand=sb.set)
+        canvas.pack(side="left", fill="both", expand=True)
+        sb.pack(side="left", fill="y")
+        canvas.create_window((0, 0), window=self.partial_rows, anchor="nw")
+        self.partial_rows.bind("<Configure>", lambda _e: canvas.configure(scrollregion=canvas.bbox("all")))
+        self._partial_canvas = canvas
+        canvas._scroll_target = canvas
+
+        self.refresh_partial()
+
+    def _use_active_dir(self):
+        active = EnvHelper.config_dir()
+        if active:
+            self.source_var.set(active)
+            self.refresh_partial()
+
+    def refresh_partial(self):
+        for child in self.partial_rows.winfo_children():
+            child.destroy()
+        old_vars = self.check_vars
+        self.check_vars = {}
+        source = self.source_var.get().strip().strip('"')
+        if re.match(r"^[A-Za-z]:[\\/]$", source):
+            source = source[0] + ":\\"
+        else:
+            source = source.rstrip("\\/")
+        try:
+            names = sorted(e.name for e in os.scandir(source)
+                           if e.is_dir(follow_symlinks=False))
+        except OSError:
+            names = []
+        if not names:
+            self.registry.bind(
+                tk.Label(self.partial_rows, bg=Palette.SURFACE, fg=Palette.MUTED,
+                         font=Fonts.BODY, padx=10, pady=12),
+                "tools.partial.no_source",
+            ).pack(anchor="w")
+            return
+        for name in names:
+            tier = classify(name)
+            label_text, color = TIER_KEYS[tier]
+            row = tk.Frame(self.partial_rows, bg=Palette.SURFACE)
+            row.pack(fill="x", padx=6, pady=2)
+            default = (old_vars[name].get() if name in old_vars
+                       else (tier in ("cache", "redownload")))
+            var = tk.BooleanVar(value=default)
+            cb = tk.Checkbutton(row, variable=var, state="disabled" if tier == "core" else "normal",
+                                bg=Palette.SURFACE, activebackground=Palette.SURFACE,
+                                text=name, font=Fonts.MONO, anchor="w", width=36)
+            cb.pack(side="left")
+            tier_lbl = tk.Label(row, bg=Palette.SURFACE, fg=color,
+                                font=Fonts.SMALL, width=20, anchor="w")
+            tier_lbl.configure(text=t(label_text))
+            tier_lbl.pack(side="left")
+            self.check_vars[name] = var
+        self._partial_canvas.configure(scrollregion=self.partial_rows.bbox("all"))
+
+    def apply_preset(self, preset):
+        for name, var in self.check_vars.items():
+            tier = classify(name)
+            if tier == "core":
+                var.set(False)
+            elif preset == "cache":
+                var.set(tier == "cache")
+            elif preset == "recommended":
+                var.set(tier in ("cache", "redownload"))
+            else:
+                var.set(False)
+
+    def _on_partial(self):
+        selected = [name for name, var in self.check_vars.items() if var.get()]
+        self.callbacks["partial"](selected)
+
+    def _build_archive(self):
+        self._head(self.tab_archive, "tools.archive.title", "tools.archive.subtitle")
+        card = self._card(self.tab_archive)
+        box = tk.Frame(card, bg=Palette.SURFACE)
+        box.pack(fill="x", padx=16, pady=(14, 8))
+        self.registry.bind(
+            tk.Label(box, bg=Palette.SURFACE, fg=Palette.MUTED, font=Fonts.BODY),
+            "tools.archive.path_label",
+        ).pack(anchor="w")
+        row = tk.Frame(box, bg=Palette.SURFACE)
+        row.pack(fill="x", pady=(4, 0))
+        self.archive_var = tk.StringVar()
+        tk.Entry(row, textvariable=self.archive_var, relief="solid",
+                 bg=Palette.SURFACE, fg=Palette.INK, font=Fonts.MONO).pack(
+                     side="left", fill="x", expand=True, ipady=3)
+        self.registry.bind(
+            tk.Button(row, command=self._browse_archive,
+                      bg=Palette.ACCENT_SOFT, fg=Palette.ACCENT, relief="flat",
+                      cursor="hand2", font=Fonts.BODY, padx=10, pady=4),
+            "tools.archive.browse",
+        ).pack(side="left", padx=(8, 0))
+
+        opts = tk.Frame(card, bg=Palette.SURFACE)
+        opts.pack(fill="x", padx=16, pady=(10, 0))
+        self.delete_backup_var = tk.BooleanVar(value=False)
+        self.permanent_var = tk.BooleanVar(value=False)
+        self.delete_backup_var.trace_add("write", lambda *_a: self._sync_delete_options())
+        self.permanent_var.trace_add("write", lambda *_a: self._sync_delete_options())
+        self.delete_cb = tk.Checkbutton(
+            opts, variable=self.delete_backup_var, bg=Palette.SURFACE,
+            activebackground=Palette.SURFACE, font=Fonts.BODY, anchor="w")
+        self.registry.bind(self.delete_cb, "tools.archive.delete_cb")
+        self.delete_cb.pack(anchor="w", pady=2)
+        self.permanent_cb = tk.Checkbutton(
+            opts, variable=self.permanent_var, bg=Palette.SURFACE,
+            activebackground=Palette.SURFACE, font=Fonts.BODY,
+            fg=Palette.DANGER, anchor="w")
+        self.registry.bind(self.permanent_cb, "tools.archive.permanent_cb")
+        self.permanent_cb.pack(anchor="w", pady=2)
+        self._sync_delete_options()
+        self.registry.bind(
+            tk.Button(card, command=self._on_archive,
+                      bg=Palette.ACCENT, fg=Palette.SURFACE, relief="flat",
+                      cursor="hand2", font=Fonts.BUTTON, padx=14, pady=7),
+            "tools.archive.btn_create",
+        ).pack(anchor="w", padx=16, pady=14)
+        self.registry.bind(
+            tk.Label(card, bg=Palette.WARNING_SOFT, fg="#9A3412", font=Fonts.SMALL,
+                     wraplength=720, justify="left", padx=10, pady=8),
+            "tools.archive.note",
+        ).pack(fill="x", padx=16, pady=(0, 14))
+
+    def _sync_delete_options(self):
+        """让「永久删除」与「删除原备份」联动，保证界面与实际执行一致。"""
+        permanent = self.permanent_var.get()
+        delete = self.delete_backup_var.get()
+        if permanent and not delete:
+            self.delete_backup_var.set(True)
+            return
+        if not delete and permanent:
+            self.permanent_var.set(False)
+            return
+        self.delete_cb.configure(state="disabled" if permanent else "normal")
+        self.permanent_cb.configure(state="normal" if delete else "disabled")
+
+    def _browse_archive(self):
+        path = filedialog.asksaveasfilename(
+            title=t("tools.archive.dialog_title"), defaultextension=".7z",
+            filetypes=[(t("tools.archive.ft_7z"), "*.7z"),
+                       (t("tools.archive.ft_zip"), "*.zip")],
+        )
+        if path:
+            self.archive_var.set(path)
+
+    def _on_archive(self):
+        self.callbacks["archive"](self.archive_var.get().strip(),
+                                  self.delete_backup_var.get(),
+                                  self.permanent_var.get())
+
+    def _build_restore(self):
+        self._head(self.tab_restore, "tools.restore.title", "tools.restore.subtitle")
+        card = self._card(self.tab_restore)
+        self.registry.bind(
+            tk.Label(card, bg=Palette.SURFACE, fg=Palette.INK, font=Fonts.BODY,
+                     wraplength=720, justify="left", padx=16, pady=14),
+            "tools.restore.desc",
+        ).pack(anchor="w")
+        self.registry.bind(
+            tk.Button(card, command=self.callbacks["restore"],
+                      bg=Palette.WARNING, fg=Palette.SURFACE, relief="flat",
+                      cursor="hand2", font=Fonts.BUTTON, padx=14, pady=7),
+            "tools.restore.btn",
+        ).pack(anchor="w", padx=16, pady=(4, 14))
+
+    def _build_junction(self):
+        self._head(self.tab_junction, "tools.junction.title", "tools.junction.subtitle")
+        card = self._card(self.tab_junction)
+        self.registry.bind(
+            tk.Label(card, bg=Palette.SURFACE, fg=Palette.INK, font=Fonts.BODY,
+                     wraplength=720, justify="left", padx=16, pady=14),
+            "tools.junction.desc",
+        ).pack(anchor="w")
+        self.registry.bind(
+            tk.Button(card, command=self.callbacks["junction"],
+                      bg=Palette.ACCENT, fg=Palette.SURFACE, relief="flat",
+                      cursor="hand2", font=Fonts.BUTTON, padx=14, pady=7),
+            "tools.junction.btn",
+        ).pack(anchor="w", padx=16, pady=(0, 14))
+
+    def _build_check(self):
+        self._head(self.tab_check, "tools.check.title", "tools.check.subtitle")
+        card = self._card(self.tab_check)
+        bar = tk.Frame(card, bg=Palette.SURFACE)
+        bar.pack(fill="x", padx=16, pady=(14, 8))
+        self.registry.bind(
+            tk.Button(bar, command=self.callbacks["verify"],
+                      bg=Palette.ACCENT, fg=Palette.SURFACE, relief="flat",
+                      cursor="hand2", font=Fonts.BUTTON, padx=12, pady=6),
+            "tools.check.btn_verify",
+        ).pack(side="left", padx=(0, 8))
+        self.registry.bind(
+            tk.Button(bar, command=self.callbacks["selftest"],
+                      bg=Palette.SURFACE, fg=Palette.INK, relief="solid",
+                      cursor="hand2", font=Fonts.BUTTON, padx=12, pady=6),
+            "tools.check.btn_selftest",
+        ).pack(side="left")
+        text = tk.Text(card, wrap="word", bg="#0F172A", fg="#E2E8F0",
+                       font=Fonts.MONO, padx=12, pady=10, height=12, state="disabled")
+        sb = ttk.Scrollbar(card, orient="vertical", command=text.yview)
+        text.configure(yscrollcommand=sb.set)
+        text.pack(side="left", fill="both", expand=True, padx=(16, 0), pady=(0, 14))
+        sb.pack(side="left", fill="y", pady=(0, 14))
+        self.check_text = text
+        text._scroll_target = text
+
+    def select_check_tab(self):
+        """切到「自检与验证」标签页。"""
+        self.notebook.select(self.tab_check)
+
+    def clear_check(self):
+        """开始新一轮验证或自检前清空旧结果。"""
+        self.check_text.configure(state="normal")
+        self.check_text.delete("1.0", "end")
+        self.check_text.configure(state="disabled")
+
+    def append_check(self, line):
+        self.check_text.configure(state="normal")
+        self.check_text.insert("end", line + "\n")
+        total = int(self.check_text.index("end-1c").split(".")[0])
+        if total > 3000:
+            self.check_text.delete("1.0", "501.0")
+            self.check_text.insert("1.0", t("tools.check.trimmed", count=500))
+        self.check_text.see("end")
+        self.check_text.configure(state="disabled")

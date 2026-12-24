@@ -1,1 +1,186 @@
-PCMKLlNZTk9QU0lTCiAgICBSb2xsIGJhY2sgdGhlIFdvcmtCdWRkeSBkaXJlY3RvcnkgbWlncmF0aW9uLgoKLkRFU0NSSVBUSU9OCiAgICBSdW4gdGhpcyBPTkxZIGFmdGVyIFdvcmtCdWRkeSBpcyBDT01QTEVURUxZIGNsb3NlZC4KCiAgICBJdCByZXZlcnNlcyB3aGF0IG1pZ3JhdGUucHMxIGRpZDoKICAgICAgMS4gUHJlZmVyIHRoZSBiYWNrdXAgcGF0aCByZWNvcmRlZCBpbiAlVEVNUCVcd29ya2J1ZGR5LW1pZ3JhdGUtc3RhdGUuanNvbgogICAgICAyLiBSZW1vdmUgdGhlIGp1bmN0aW9uIGF0IHRoZSBvcmlnaW5hbCBwYXRoICh0YXJnZXQgZGF0YSBpcyBOT1QgZGVsZXRlZCkKICAgICAgMy4gUmVzdG9yZSB0aGUgIjxsZWFmPi5iYWstPHRpbWVzdGFtcD4iIGZvbGRlciBiYWNrIHRvICI8bGVhZj4iCiAgICAgIDQuIFJlbW92ZSB1c2VyLWxldmVsIGVudiB2YXJzIFdPUktCVUREWV9DT05GSUdfRElSIC8gQ09ERUJVRERZX0NPTkZJR19ESVIKICAgICAgNS4gQnJvYWRjYXN0IFdNX1NFVFRJTkdDSEFOR0UgYW5kIGNsZWFyIHRoZSBzdGF0ZSByZWNvcmQgT05MWSBvbiBzdWNjZXNzCgogICAgSWYgYW55IHJlc3RvcmUgc3RlcCBmYWlscywgdGhlIHN0YXRlIHJlY29yZCBpcyBkZWxpYmVyYXRlbHkgcHJlc2VydmVkIGFuZCB0aGUKICAgIHNjcmlwdCByZXBvcnRzIGFuIGVycm9yIHJhdGhlciB0aGFuIGZhbHNlbHkgY2xhaW1pbmcgdGhlIHJvbGxiYWNrIHN1Y2NlZWRlZC4KCi5QQVJBTUVURVIgU291cmNlCiAgICBPcmlnaW5hbCBsb2dpY2FsIGRpcmVjdG9yeS4gRGVmYXVsdHMgdG8gJVVTRVJQUk9GSUxFJVwud29ya2J1ZGR5LgoKLk5PVEVTCiAgICBWZXJzaW9uOiAyLjAgKHN0YXRlLWRyaXZlbiByb2xsYmFjaywgaG9uZXN0IGZhaWx1cmUgcmVwb3J0aW5nKQojPgoKcGFyYW0oCiAgICBbc3RyaW5nXSRTb3VyY2UgPSAnJywKICAgIFtWYWxpZGF0ZVNldCgnemgnLCdlbicpXVtzdHJpbmddJExhbmcgPSAnJwopCgpmdW5jdGlvbiBSZXNvbHZlLUxhbmd1YWdlIHsKICAgIGlmICgtbm90IFtzdHJpbmddOjpJc051bGxPcldoaXRlU3BhY2UoJHNjcmlwdDpMYW5nKSkgeyByZXR1cm4gJHNjcmlwdDpMYW5nLlRvTG93ZXJJbnZhcmlhbnQoKSB9CiAgICAkZW52TGFuZyA9ICRlbnY6V09SS0JVRERZX01JR1JBVEVfTEFORwogICAgaWYgKC1ub3QgW3N0cmluZ106OklzTnVsbE9yV2hpdGVTcGFjZSgkZW52TGFuZykpIHsKICAgICAgICBpZiAoJGVudkxhbmcuVHJpbSgpLlRvTG93ZXJJbnZhcmlhbnQoKS5TdGFydHNXaXRoKCd6aCcpKSB7IHJldHVybiAnemgnIH0KICAgICAgICByZXR1cm4gJ2VuJwogICAgfQogICAgdHJ5IHsKICAgICAgICAkdWkgPSBbU3lzdGVtLkdsb2JhbGl6YXRpb24uQ3VsdHVyZUluZm9dOjpDdXJyZW50VUlDdWx0dXJlLk5hbWUuVG9Mb3dlckludmFyaWFudCgpCiAgICAgICAgaWYgKCR1aS5TdGFydHNXaXRoKCd6aCcpKSB7IHJldHVybiAnemgnIH0KICAgIH0gY2F0Y2gge30KICAgIHJldHVybiAnZW4nCn0KJHNjcmlwdDpMb2dMYW5nID0gUmVzb2x2ZS1MYW5ndWFnZQpmdW5jdGlvbiBUKFtzdHJpbmddJHpoLCBbc3RyaW5nXSRlbikgewogICAgaWYgKCRzY3JpcHQ6TG9nTGFuZyAtZXEgJ3poJykgeyByZXR1cm4gJHpoIH0KICAgIHJldHVybiAkZW4KfQoKJEVycm9yQWN0aW9uUHJlZmVyZW5jZSA9ICdTdG9wJwpbQ29uc29sZV06Ok91dHB1dEVuY29kaW5nID0gW1N5c3RlbS5UZXh0LkVuY29kaW5nXTo6VVRGOAokT3V0cHV0RW5jb2RpbmcgPSBbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpVVEY4CgokU3RhdGVGaWxlID0gSm9pbi1QYXRoICRlbnY6VEVNUCAnd29ya2J1ZGR5LW1pZ3JhdGUtc3RhdGUuanNvbicKJExvZ0ZpbGUgPSBKb2luLVBhdGggJGVudjpURU1QICd3b3JrYnVkZHktbWlncmF0ZS5sb2cnCgpmdW5jdGlvbiBMb2coW3N0cmluZ10kbXNnKSB7CiAgICAkbGluZSA9ICJbcm9sbGJhY2tdICRtc2ciCiAgICBXcml0ZS1Ib3N0ICRsaW5lCiAgICBBZGQtQ29udGVudCAtTGl0ZXJhbFBhdGggJExvZ0ZpbGUgLVZhbHVlICRsaW5lIC1FbmNvZGluZyBVVEY4Cn0KZnVuY3Rpb24gRmFpbChbc3RyaW5nXSRtc2cpIHsKICAgICRsaW5lID0gIltyb2xsYmFja11bRVJST1JdICRtc2ciCiAgICBXcml0ZS1Ib3N0ICRsaW5lIC1Gb3JlZ3JvdW5kQ29sb3IgUmVkCiAgICBBZGQtQ29udGVudCAtTGl0ZXJhbFBhdGggJExvZ0ZpbGUgLVZhbHVlICRsaW5lIC1FbmNvZGluZyBVVEY4CiAgICBleGl0IDEKfQpmdW5jdGlvbiBOb3JtYWxpemUtRGlyUGF0aChbc3RyaW5nXSRwYXRoKSB7CiAgICAkcmF3ID0gJHBhdGguVHJpbSgpLlRyaW0oJyInKQogICAgJGZ1bGwgPSBbU3lzdGVtLklPLlBhdGhdOjpHZXRGdWxsUGF0aCgkcmF3KQogICAgaWYgKCRmdWxsIC1tYXRjaCAnXltBLVphLXpdOiQnKSB7ICRmdWxsICs9ICdcJyB9CiAgICByZXR1cm4gJGZ1bGwuVHJpbUVuZCgnXCcpIC1yZXBsYWNlICdeKFtBLVphLXpdOikkJywgJyQxXCcKfQoKJFNyYyA9IE5vcm1hbGl6ZS1EaXJQYXRoICQoaWYgKFtzdHJpbmddOjpJc051bGxPcldoaXRlU3BhY2UoJFNvdXJjZSkpIHsgSm9pbi1QYXRoICRlbnY6VVNFUlBST0ZJTEUgJy53b3JrYnVkZHknIH0gZWxzZSB7ICRTb3VyY2UgfSkKJHNyY1BhcmVudCA9IFNwbGl0LVBhdGggLVBhcmVudCAkU3JjCiRzcmNMZWFmID0gU3BsaXQtUGF0aCAtTGVhZiAkU3JjCgpMb2cgKFQgIj09PT09PT09PT0g6aKE5qOAID09PT09PT09PT0iICI9PT09PT09PT09IFByZWZsaWdodCA9PT09PT09PT09IikKCiRwcm9jcyA9IEAoR2V0LVByb2Nlc3MgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfCBXaGVyZS1PYmplY3QgewogICAgJF8uUHJvY2Vzc05hbWUgLWxpa2UgJypXb3JrQnVkZHkqJyAtb3IgJF8uUHJvY2Vzc05hbWUgLWxpa2UgJyp3b3JrYnVkZHkqJwp9KQppZiAoJHByb2NzLkNvdW50IC1ndCAwKSB7CiAgICBGYWlsIChUICJXb3JrQnVkZHkg5LuN5Zyo6L+Q6KGM77yIJCgkcHJvY3MuQ291bnQpIOS4qui/m+eoi++8miQoKCRwcm9jcy5Qcm9jZXNzTmFtZSB8IFNlbGVjdC1PYmplY3QgLVVuaXF1ZSkgLWpvaW4gJywgJynvvInjgILor7flrozlhajlhbPpl63lkI7ph43mlrDov5DooYzmnKzohJrmnKzjgIIiICJXb3JrQnVkZHkgaXMgc3RpbGwgcnVubmluZyAoJCgkcHJvY3MuQ291bnQpIHByb2Nlc3NlczogJCgoJHByb2NzLlByb2Nlc3NOYW1lIHwgU2VsZWN0LU9iamVjdCAtVW5pcXVlKSAtam9pbiAnLCAnKSkuIENsb3NlIGl0IGNvbXBsZXRlbHkgYW5kIHJ1biB0aGlzIHNjcmlwdCBhZ2Fpbi4iKQp9CiRoZWxwZXJzID0gQChHZXQtUHJvY2VzcyAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB8IFdoZXJlLU9iamVjdCB7CiAgICAkXy5Qcm9jZXNzTmFtZSAtbGlrZSAnKmJyb3dzZXItZXh0ZW5zaW9uLW5hdGl2ZS1ob3N0KicKfSkKaWYgKCRoZWxwZXJzLkNvdW50IC1ndCAwKSB7CiAgICBMb2cgKFQgIuitpuWRiu+8mmJyb3dzZXItZXh0ZW5zaW9uLW5hdGl2ZS1ob3N0LmV4ZSDku43lnKjov5DooYzvvJvku7vkvZXooqvplIHlrprnmoTmlofku7bpg73lsIbooqvot7Pov4flubbmiqXlkYrjgIIiICJXQVJOSU5HOiBicm93c2VyLWV4dGVuc2lvbi1uYXRpdmUtaG9zdC5leGUgaXMgc3RpbGwgYWN0aXZlOyBhbnkgbG9ja2VkIGZpbGUgd2lsbCBiZSBza2lwcGVkIGFuZCByZXBvcnRlZC4iKQp9CkxvZyAoVCAi5pyq5qOA5rWL5YiwIFdvcmtCdWRkeSDmoLjlv4Pov5vnqIvjgILmraPluLjjgIIiICJObyBXb3JrQnVkZHkgY29yZSBwcm9jZXNzIGRldGVjdGVkLiBPSy4iKQoKIyBQcmVmZXIgdGhlIGV4YWN0IGJhY2t1cCByZWNvcmRlZCBieSBtaWdyYXRlLnBzMTsgZmFsbCBiYWNrIHRvIG5ld2VzdCBiYWNrdXAgZm9sZGVyCiRCYWsgPSAkbnVsbAppZiAoVGVzdC1QYXRoIC1MaXRlcmFsUGF0aCAkU3RhdGVGaWxlKSB7CiAgICB0cnkgewogICAgICAgICRzdGF0ZSA9IEdldC1Db250ZW50IC1MaXRlcmFsUGF0aCAkU3RhdGVGaWxlIC1SYXcgLUVuY29kaW5nIFVURjggfCBDb252ZXJ0RnJvbS1Kc29uCiAgICAgICAgaWYgKCRzdGF0ZS5iYWNrdXAgLWFuZCAoVGVzdC1QYXRoIC1MaXRlcmFsUGF0aCAkc3RhdGUuYmFja3VwIC1QYXRoVHlwZSBDb250YWluZXIpKSB7CiAgICAgICAgICAgICRjYW5kaWRhdGUgPSBHZXQtSXRlbSAtTGl0ZXJhbFBhdGggJHN0YXRlLmJhY2t1cCAtRm9yY2UKICAgICAgICAgICAgaWYgKCRjYW5kaWRhdGUuTGlua1R5cGUpIHsKICAgICAgICAgICAgICAgIExvZyAoVCAi6K2m5ZGK77ya54q25oCB6K6w5b2V5Lit55qE5aSH5Lu9ICckKCRzdGF0ZS5iYWNrdXApJyDmmK/pk77mjqXvvIzlt7Llv73nlaXjgIIiICJXQVJOSU5HOiByZWNvcmRlZCBiYWNrdXAgJyQoJHN0YXRlLmJhY2t1cCknIGlzIGEgbGluaywgaWdub3JpbmcgaXQuIikKICAgICAgICAgICAgfSBlbHNlaWYgKCRjYW5kaWRhdGUuUGFyZW50LkZ1bGxOYW1lIC1lcSAkc3JjUGFyZW50KSB7CiAgICAgICAgICAgICAgICAkQmFrID0gJGNhbmRpZGF0ZQogICAgICAgICAgICAgICAgTG9nIChUICLnirbmgIHorrDlvZXkuK3nmoTlpIfku73vvJokKCRCYWsuRnVsbE5hbWUpIiAiQmFja3VwIGZyb20gc3RhdGUgcmVjb3JkOiAkKCRCYWsuRnVsbE5hbWUpIikKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0gY2F0Y2ggewogICAgICAgIExvZyAoVCAi6K2m5ZGK77ya5peg5rOV6K+75Y+W54q25oCB6K6w5b2V77yaJCgkXy5FeGNlcHRpb24uTWVzc2FnZSkiICJXQVJOSU5HOiBjb3VsZCBub3QgcmVhZCBzdGF0ZSByZWNvcmQ6ICQoJF8uRXhjZXB0aW9uLk1lc3NhZ2UpIikKICAgIH0KfQppZiAoLW5vdCAkQmFrKSB7CiAgICAkYmFrcyA9IEAoR2V0LUNoaWxkSXRlbSAtTGl0ZXJhbFBhdGggJHNyY1BhcmVudCAtRGlyZWN0b3J5IC1Gb3JjZSAtRmlsdGVyICIkc3JjTGVhZi5iYWstKiIgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfAogICAgICAgICAgICAgIFdoZXJlLU9iamVjdCB7IC1ub3QgJF8uTGlua1R5cGUgfSB8IFNvcnQtT2JqZWN0IE5hbWUgLURlc2NlbmRpbmcpCiAgICBpZiAoJGJha3MuQ291bnQgLWVxIDApIHsKICAgICAgICBMb2cgKFQgIuacquaJvuWIsCAkc3JjTGVhZi5iYWstKiDlpIfku73mlofku7blpLnvvIhFbnZPbmx5IOaooeW8j+aIluaXoOmcgOaBouWkje+8ieOAgiIgIk5vICRzcmNMZWFmLmJhay0qIGJhY2t1cCBmb2xkZXIgZm91bmQgKEVudk9ubHkgbW9kZSBvciBub3RoaW5nIHRvIHJlc3RvcmUpLiIpCiAgICAgICAgTG9nIChUICLku4Xnp7vpmaTnlKjmiLfnjq/looPlj5jph4/vvJvmupDmlofku7blpLnkv53mjIHkuI3lj5jjgIIiICJPbmx5IHRoZSB1c2VyIGVudmlyb25tZW50IHZhcmlhYmxlcyB3aWxsIGJlIHJlbW92ZWQ7IHNvdXJjZSBmb2xkZXIgaXMgbGVmdCB1bnRvdWNoZWQuIikKICAgIH0gZWxzZSB7CiAgICAgICAgJEJhayA9ICRiYWtzWzBdCiAgICAgICAgTG9nIChUICLlvoXmgaLlpI3nmoTlpIfku73mlofku7blpLnvvJokKCRCYWsuRnVsbE5hbWUpIiAiQmFja3VwIGZvbGRlciB0byByZXN0b3JlOiAkKCRCYWsuRnVsbE5hbWUpIikKICAgIH0KfQoKJHJlc3RvcmVkID0gJHRydWUKaWYgKCRCYWspIHsKICAgICMgMSkgSGFuZGxlIHdoYXRldmVyIGN1cnJlbnRseSBzaXRzIGF0IHRoZSBvcmlnaW5hbCBwYXRoCiAgICBpZiAoVGVzdC1QYXRoIC1MaXRlcmFsUGF0aCAkU3JjKSB7CiAgICAgICAgJGl0ZW0gPSBHZXQtSXRlbSAtTGl0ZXJhbFBhdGggJFNyYyAtRm9yY2UKICAgICAgICBpZiAoJGl0ZW0uTGlua1R5cGUgLWVxICdKdW5jdGlvbicpIHsKICAgICAgICAgICAgTG9nIChUICLmraPlnKjnp7vpmaQgSnVuY3Rpb27vvJokU3Jj77yI55uu5qCH6amx5Yqo5Zmo5LiK55qE5pWw5o2u5LiN5Lya6KKr5Yig6Zmk77yJIiAiUmVtb3ZpbmcganVuY3Rpb24gYXQ6ICRTcmMgKHRhcmdldCBkYXRhIG9uIGRlc3RpbmF0aW9uIGRyaXZlIGlzIE5PVCBkZWxldGVkKSIpCiAgICAgICAgICAgIHRyeSB7CiAgICAgICAgICAgICAgICBbU3lzdGVtLklPLkRpcmVjdG9yeV06OkRlbGV0ZSgkU3JjLCAkZmFsc2UpCiAgICAgICAgICAgIH0gY2F0Y2ggewogICAgICAgICAgICAgICAgRmFpbCAoVCAi5peg5rOV56e76ZmkIEp1bmN0aW9uICckU3JjJ++8iCQoJF8uRXhjZXB0aW9uLk1lc3NhZ2Up77yJ44CC54q25oCB6K6w5b2V5bey5L+d55WZ77yb5pyq5oGi5aSN5Lu75L2V5YaF5a6544CCIiAiRmFpbGVkIHRvIHJlbW92ZSBqdW5jdGlvbiAnJFNyYycgKCQoJF8uRXhjZXB0aW9uLk1lc3NhZ2UpKS4gU3RhdGUgcmVjb3JkIHByZXNlcnZlZDsgbm90aGluZyB3YXMgcmVzdG9yZWQuIikKICAgICAgICAgICAgfQogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgIEZhaWwgKFQgIiRTcmMg5aSE5a2Y5Zyo55yf5a6e55uu5b2V5oiW6Z2eIEp1bmN0aW9uIOmTvuaOpe+8iExpbmtUeXBlPSQoJGl0ZW0uTGlua1R5cGUp77yJ44CC5ouS57ud6KaG55uW44CC54q25oCB6K6w5b2V5bey5L+d55WZ44CCIiAiQSByZWFsIGRpcmVjdG9yeSBvciBub24tanVuY3Rpb24gbGluayBleGlzdHMgYXQgJFNyYyAoTGlua1R5cGU9JCgkaXRlbS5MaW5rVHlwZSkpLiBSZWZ1c2luZyB0byBvdmVyd3JpdGUgaXQuIFN0YXRlIHJlY29yZCBwcmVzZXJ2ZWQuIikKICAgICAgICB9CiAgICB9CgogICAgIyAyKSBSZXN0b3JlIHRoZSBiYWNrdXAgZm9sZGVyIG5hbWUKICAgIExvZyAoVCAi5q2j5Zyo5bCG5aSH5Lu95oGi5aSN5Yiw77yaJFNyYyIgIlJlc3RvcmluZyBiYWNrdXAgdG86ICRTcmMiKQogICAgdHJ5IHsKICAgICAgICBSZW5hbWUtSXRlbSAtTGl0ZXJhbFBhdGggJEJhay5GdWxsTmFtZSAtTmV3TmFtZSAkc3JjTGVhZiAtRXJyb3JBY3Rpb24gU3RvcAogICAgfSBjYXRjaCB7CiAgICAgICAgJHJlc3RvcmVkID0gJGZhbHNlCiAgICAgICAgTG9nIChUICLplJnor6/vvJrml6Dms5XlsIYgJyQoJEJhay5GdWxsTmFtZSknIOaBouWkjeS4uiAnJHNyY0xlYWYn77yaJCgkXy5FeGNlcHRpb24uTWVzc2FnZSkiICJFUlJPUjogY291bGQgbm90IHJlc3RvcmUgJyQoJEJhay5GdWxsTmFtZSknIC0+ICckc3JjTGVhZic6ICQoJF8uRXhjZXB0aW9uLk1lc3NhZ2UpIikKICAgICAgICBMb2cgKFQgIuWkh+S7veaWh+S7tuWkueS7jeWujOaVtOS/neWtmOWcqCAnJCgkQmFrLkZ1bGxOYW1lKSfjgILnirbmgIHorrDlvZXlt7Lkv53nlZnku6Xkvr/nqI3lkI7ph43or5XjgIIiICJUaGUgYmFja3VwIGZvbGRlciBpcyBzdGlsbCBpbnRhY3QgYXQgJyQoJEJhay5GdWxsTmFtZSknLiBTdGF0ZSByZWNvcmQgcHJlc2VydmVkIGZvciBhIGxhdGVyIHJldHJ5LiIpCiAgICB9Cn0KCiMgMykgUmVtb3ZlIGVudiB2YXJzIChvbmx5IGFmdGVyIGEgc3VjY2Vzc2Z1bCBmb2xkZXIgcmVzdG9yZSwgb3Igd2hlbiBubyBiYWNrdXAgZXhpc3RzKQppZiAoJHJlc3RvcmVkKSB7CiAgICBMb2cgKFQgIuato+WcqOenu+mZpOeUqOaIt+eOr+Wig+WPmOmHjy4uLiIgIlJlbW92aW5nIHVzZXIgZW52aXJvbm1lbnQgdmFyaWFibGVzLi4uIikKICAgIFtFbnZpcm9ubWVudF06OlNldEVudmlyb25tZW50VmFyaWFibGUoJ1dPUktCVUREWV9DT05GSUdfRElSJywgJG51bGwsICdVc2VyJykKICAgIFtFbnZpcm9ubWVudF06OlNldEVudmlyb25tZW50VmFyaWFibGUoJ0NPREVCVUREWV9DT05GSUdfRElSJywgJG51bGwsICdVc2VyJykKfSBlbHNlIHsKICAgIExvZyAoVCAi6K2m5ZGK77ya55Sx5LqO5paH5Lu25aS55oGi5aSN5aSx6LSl77yM546v5aKD5Y+Y6YeP5pyq5YGa5pu05pS544CCIiAiV0FSTklORzogZW52aXJvbm1lbnQgdmFyaWFibGVzIHdlcmUgTk9UIGNoYW5nZWQgYmVjYXVzZSBmb2xkZXIgcmVzdG9yZSBmYWlsZWQuIikKfQoKIyA0KSBCcm9hZGNhc3QgZW52aXJvbm1lbnQgY2hhbmdlCnRyeSB7CiAgICBpZiAoLW5vdCAoJ1dpbjMyV0IuUm9sbGJhY2tCcm9hZGNhc3QnIC1hcyBbdHlwZV0pKSB7CiAgICAgICAgQWRkLVR5cGUgLU5hbWVzcGFjZSBXaW4zMldCIC1OYW1lIFJvbGxiYWNrQnJvYWRjYXN0IC1NZW1iZXJEZWZpbml0aW9uIEAnCltEbGxJbXBvcnQoInVzZXIzMi5kbGwiLCBTZXRMYXN0RXJyb3I9dHJ1ZSwgQ2hhclNldD1DaGFyU2V0LkF1dG8pXQpwdWJsaWMgc3RhdGljIGV4dGVybiBJbnRQdHIgU2VuZE1lc3NhZ2VUaW1lb3V0KEludFB0ciBoV25kLCB1aW50IE1zZywgSW50UHRyIHdQYXJhbSwgc3RyaW5nIGxQYXJhbSwgdWludCBmdUZsYWdzLCB1aW50IHVUaW1lb3V0LCBvdXQgSW50UHRyIGxwZHdSZXN1bHQpOwonQAogICAgfQogICAgJHJlcyA9IFtJbnRQdHJdOjpaZXJvCiAgICBbdm9pZF1bV2luMzJXQi5Sb2xsYmFja0Jyb2FkY2FzdF06OlNlbmRNZXNzYWdlVGltZW91dChbSW50UHRyXTB4RkZGRiwgMHgwMDFBLCBbSW50UHRyXTo6WmVybywgJ0Vudmlyb25tZW50JywgMHgwMDAyLCAzMDAwLCBbcmVmXSRyZXMpCiAgICBMb2cgKFQgIuW3suWPkemAgSBXTV9TRVRUSU5HQ0hBTkdFIOW5v+aSreOAgiIgIldNX1NFVFRJTkdDSEFOR0UgYnJvYWRjYXN0IHNlbnQuIikKfSBjYXRjaCB7CiAgICBMb2cgKFQgIuW3sui3s+i/hyBXTV9TRVRUSU5HQ0hBTkdFIOW5v+aSre+8iOivt+mHjeWQryBXaW5kb3dzIOS7peS9v+eOr+Wig+WPmOmHj+eUn+aViO+8ieOAgiIgIldNX1NFVFRJTkdDSEFOR0UgYnJvYWRjYXN0IHNraXBwZWQgKHJlc3RhcnQgV2luZG93cyB0byBhcHBseSkuIikKfQoKIyA1KSBDbGVhciBzdGF0ZSByZWNvcmQgb25seSBvbiBmdWxsIHN1Y2Nlc3MKaWYgKCRyZXN0b3JlZCkgewogICAgaWYgKFRlc3QtUGF0aCAtTGl0ZXJhbFBhdGggJFN0YXRlRmlsZSkgewogICAgICAgIFJlbW92ZS1JdGVtIC1MaXRlcmFsUGF0aCAkU3RhdGVGaWxlIC1Gb3JjZSAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZQogICAgfQogICAgTG9nIChUICI9PT09PT09PT09IOWujOaIkCA9PT09PT09PT09IiAiPT09PT09PT09PSBET05FID09PT09PT09PT0iKQogICAgV3JpdGUtSG9zdCAoVCAi5Zue5rua5a6M5oiQ44CC5LiL5qyh5ZCv5YqoIFdvcmtCdWRkeSDml7blsIblho3mrKHku47pu5jorqTphY3nva7kvY3nva7or7vlj5bjgIIiICJSb2xsYmFjayBmaW5pc2hlZC4gT24gbmV4dCBsYXVuY2ggV29ya0J1ZGR5IHdpbGwgcmVhZCBmcm9tIHRoZSBkZWZhdWx0IHByb2ZpbGUgbG9jYXRpb24gYWdhaW4uIikKICAgIFdyaXRlLUhvc3QgKFQgIuebruagh+mpseWKqOWZqOS4iueahOWkjeWItuaVsOaNruacieaEj+S/neeVmeacquWKqOOAguehruiupOaXoOivr+WQjuivt+iHquihjOWIoOmZpOOAgiIgIlRoZSBjb3BpZWQgZGF0YSBvbiB0aGUgZGVzdGluYXRpb24gZHJpdmUgd2FzIGxlZnQgdW50b3VjaGVkIG9uIHB1cnBvc2UuIERlbGV0ZSBpdCB5b3Vyc2VsZiBvbmNlIGNvbmZpcm1lZC4iKQp9IGVsc2UgewogICAgRmFpbCAoVCAi5Zue5rua5pyq5a6M5oiQ44CC54q25oCB6K6w5b2V5LiO5aSH5Lu95paH5Lu25aS55bey5L+d55WZ77yb6K+36Kej5Yaz5Yay56qB5ZCO6YeN6K+V44CCIiAiUm9sbGJhY2sgZGlkIE5PVCBjb21wbGV0ZS4gVGhlIHN0YXRlIHJlY29yZCBhbmQgYmFja3VwIGZvbGRlciB3ZXJlIHByZXNlcnZlZDsgcmVzb2x2ZSB0aGUgY29uZmxpY3QgYW5kIHJldHJ5LiIpCn0K
+<#
+.SYNOPSIS
+    Roll back the WorkBuddy directory migration.
+
+.DESCRIPTION
+    Run this ONLY after WorkBuddy is COMPLETELY closed.
+
+    It reverses what migrate.ps1 did:
+      1. Prefer the backup path recorded in %TEMP%\workbuddy-migrate-state.json
+      2. Remove the junction at the original path (target data is NOT deleted)
+      3. Restore the "<leaf>.bak-<timestamp>" folder back to "<leaf>"
+      4. Remove user-level env vars WORKBUDDY_CONFIG_DIR / CODEBUDDY_CONFIG_DIR
+      5. Broadcast WM_SETTINGCHANGE and clear the state record ONLY on success
+
+    If any restore step fails, the state record is deliberately preserved and the
+    script reports an error rather than falsely claiming the rollback succeeded.
+
+.PARAMETER Source
+    Original logical directory. Defaults to %USERPROFILE%\.workbuddy.
+
+.NOTES
+    Version: 2.0 (state-driven rollback, honest failure reporting)
+#>
+
+param(
+    [string]$Source = '',
+    [ValidateSet('zh','en')][string]$Lang = ''
+)
+
+function Resolve-Language {
+    if (-not [string]::IsNullOrWhiteSpace($script:Lang)) { return $script:Lang.ToLowerInvariant() }
+    $envLang = $env:WORKBUDDY_MIGRATE_LANG
+    if (-not [string]::IsNullOrWhiteSpace($envLang)) {
+        if ($envLang.Trim().ToLowerInvariant().StartsWith('zh')) { return 'zh' }
+        return 'en'
+    }
+    try {
+        $ui = [System.Globalization.CultureInfo]::CurrentUICulture.Name.ToLowerInvariant()
+        if ($ui.StartsWith('zh')) { return 'zh' }
+    } catch {}
+    return 'en'
+}
+$script:LogLang = Resolve-Language
+function T([string]$zh, [string]$en) {
+    if ($script:LogLang -eq 'zh') { return $zh }
+    return $en
+}
+
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
+$StateFile = Join-Path $env:TEMP 'workbuddy-migrate-state.json'
+$LogFile = Join-Path $env:TEMP 'workbuddy-migrate.log'
+
+function Log([string]$msg) {
+    $line = "[rollback] $msg"
+    Write-Host $line
+    Add-Content -LiteralPath $LogFile -Value $line -Encoding UTF8
+}
+function Fail([string]$msg) {
+    $line = "[rollback][ERROR] $msg"
+    Write-Host $line -ForegroundColor Red
+    Add-Content -LiteralPath $LogFile -Value $line -Encoding UTF8
+    exit 1
+}
+function Normalize-DirPath([string]$path) {
+    $raw = $path.Trim().Trim('"')
+    $full = [System.IO.Path]::GetFullPath($raw)
+    if ($full -match '^[A-Za-z]:$') { $full += '\' }
+    return $full.TrimEnd('\') -replace '^([A-Za-z]:)$', '$1\'
+}
+
+$Src = Normalize-DirPath $(if ([string]::IsNullOrWhiteSpace($Source)) { Join-Path $env:USERPROFILE '.workbuddy' } else { $Source })
+$srcParent = Split-Path -Parent $Src
+$srcLeaf = Split-Path -Leaf $Src
+
+Log (T "========== 预检 ==========" "========== Preflight ==========")
+
+$procs = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
+    $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*'
+})
+if ($procs.Count -gt 0) {
+    Fail (T "WorkBuddy 仍在运行（$($procs.Count) 个进程：$(($procs.ProcessName | Select-Object -Unique) -join ', ')）。请完全关闭后重新运行本脚本。" "WorkBuddy is still running ($($procs.Count) processes: $(($procs.ProcessName | Select-Object -Unique) -join ', ')). Close it completely and run this script again.")
+}
+$helpers = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
+    $_.ProcessName -like '*browser-extension-native-host*'
+})
+if ($helpers.Count -gt 0) {
+    Log (T "警告：browser-extension-native-host.exe 仍在运行；任何被锁定的文件都将被跳过并报告。" "WARNING: browser-extension-native-host.exe is still active; any locked file will be skipped and reported.")
+}
+Log (T "未检测到 WorkBuddy 核心进程。正常。" "No WorkBuddy core process detected. OK.")
+
+# Prefer the exact backup recorded by migrate.ps1; fall back to newest backup folder
+$Bak = $null
+if (Test-Path -LiteralPath $StateFile) {
+    try {
+        $state = Get-Content -LiteralPath $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($state.backup -and (Test-Path -LiteralPath $state.backup -PathType Container)) {
+            $candidate = Get-Item -LiteralPath $state.backup -Force
+            if ($candidate.LinkType) {
+                Log (T "警告：状态记录中的备份 '$($state.backup)' 是链接，已忽略。" "WARNING: recorded backup '$($state.backup)' is a link, ignoring it.")
+            } elseif ($candidate.Parent.FullName -eq $srcParent) {
+                $Bak = $candidate
+                Log (T "状态记录中的备份：$($Bak.FullName)" "Backup from state record: $($Bak.FullName)")
+            }
+        }
+    } catch {
+        Log (T "警告：无法读取状态记录：$($_.Exception.Message)" "WARNING: could not read state record: $($_.Exception.Message)")
+    }
+}
+if (-not $Bak) {
+    $baks = @(Get-ChildItem -LiteralPath $srcParent -Directory -Force -Filter "$srcLeaf.bak-*" -ErrorAction SilentlyContinue |
+              Where-Object { -not $_.LinkType } | Sort-Object Name -Descending)
+    if ($baks.Count -eq 0) {
+        Log (T "未找到 $srcLeaf.bak-* 备份文件夹（EnvOnly 模式或无需恢复）。" "No $srcLeaf.bak-* backup folder found (EnvOnly mode or nothing to restore).")
+        Log (T "仅移除用户环境变量；源文件夹保持不变。" "Only the user environment variables will be removed; source folder is left untouched.")
+    } else {
+        $Bak = $baks[0]
+        Log (T "待恢复的备份文件夹：$($Bak.FullName)" "Backup folder to restore: $($Bak.FullName)")
+    }
+}
+
+$restored = $true
+if ($Bak) {
+    # 1) Handle whatever currently sits at the original path
+    if (Test-Path -LiteralPath $Src) {
+        $item = Get-Item -LiteralPath $Src -Force
+        if ($item.LinkType -eq 'Junction') {
+            Log (T "正在移除 Junction：$Src（目标驱动器上的数据不会被删除）" "Removing junction at: $Src (target data on destination drive is NOT deleted)")
+            try {
+                [System.IO.Directory]::Delete($Src, $false)
+            } catch {
+                Fail (T "无法移除 Junction '$Src'（$($_.Exception.Message)）。状态记录已保留；未恢复任何内容。" "Failed to remove junction '$Src' ($($_.Exception.Message)). State record preserved; nothing was restored.")
+            }
+        } else {
+            Fail (T "$Src 处存在真实目录或非 Junction 链接（LinkType=$($item.LinkType)）。拒绝覆盖。状态记录已保留。" "A real directory or non-junction link exists at $Src (LinkType=$($item.LinkType)). Refusing to overwrite it. State record preserved.")
+        }
+    }
+
+    # 2) Restore the backup folder name
+    Log (T "正在将备份恢复到：$Src" "Restoring backup to: $Src")
+    try {
+        Rename-Item -LiteralPath $Bak.FullName -NewName $srcLeaf -ErrorAction Stop
+    } catch {
+        $restored = $false
+        Log (T "错误：无法将 '$($Bak.FullName)' 恢复为 '$srcLeaf'：$($_.Exception.Message)" "ERROR: could not restore '$($Bak.FullName)' -> '$srcLeaf': $($_.Exception.Message)")
+        Log (T "备份文件夹仍完整保存在 '$($Bak.FullName)'。状态记录已保留以便稍后重试。" "The backup folder is still intact at '$($Bak.FullName)'. State record preserved for a later retry.")
+    }
+}
+
+# 3) Remove env vars (only after a successful folder restore, or when no backup exists)
+if ($restored) {
+    Log (T "正在移除用户环境变量..." "Removing user environment variables...")
+    [Environment]::SetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', $null, 'User')
+    [Environment]::SetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', $null, 'User')
+} else {
+    Log (T "警告：由于文件夹恢复失败，环境变量未做更改。" "WARNING: environment variables were NOT changed because folder restore failed.")
+}
+
+# 4) Broadcast environment change
+try {
+    if (-not ('Win32WB.RollbackBroadcast' -as [type])) {
+        Add-Type -Namespace Win32WB -Name RollbackBroadcast -MemberDefinition @'
+[DllImport("user32.dll", SetLastError=true, CharSet=CharSet.Auto)]
+public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, IntPtr wParam, string lParam, uint fuFlags, uint uTimeout, out IntPtr lpdwResult);
+'@
+    }
+    $res = [IntPtr]::Zero
+    [void][Win32WB.RollbackBroadcast]::SendMessageTimeout([IntPtr]0xFFFF, 0x001A, [IntPtr]::Zero, 'Environment', 0x0002, 3000, [ref]$res)
+    Log (T "已发送 WM_SETTINGCHANGE 广播。" "WM_SETTINGCHANGE broadcast sent.")
+} catch {
+    Log (T "已跳过 WM_SETTINGCHANGE 广播（请重启 Windows 以使环境变量生效）。" "WM_SETTINGCHANGE broadcast skipped (restart Windows to apply).")
+}
+
+# 5) Clear state record only on full success
+if ($restored) {
+    if (Test-Path -LiteralPath $StateFile) {
+        Remove-Item -LiteralPath $StateFile -Force -ErrorAction SilentlyContinue
+    }
+    Log (T "========== 完成 ==========" "========== DONE ==========")
+    Write-Host (T "回滚完成。下次启动 WorkBuddy 时将再次从默认配置位置读取。" "Rollback finished. On next launch WorkBuddy will read from the default profile location again.")
+    Write-Host (T "目标驱动器上的复制数据有意保留未动。确认无误后请自行删除。" "The copied data on the destination drive was left untouched on purpose. Delete it yourself once confirmed.")
+} else {
+    Fail (T "回滚未完成。状态记录与备份文件夹已保留；请解决冲突后重试。" "Rollback did NOT complete. The state record and backup folder were preserved; resolve the conflict and retry.")
+}

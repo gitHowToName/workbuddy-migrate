@@ -1,1 +1,233 @@
-PCMKLlNZTk9QU0lTCiAgICBDbGVhbiB1cCAiPGxlYWY+LmJhay0qIiBiYWNrdXAgZm9sZGVycyBjcmVhdGVkIGJ5IGZ1bGwtbW9kZSBtaWdyYXRpb24uCgouREVTQ1JJUFRJT04KICAgIFNBRkVUWSBHVUFSRFJBSUxTIChhbGwgbXVzdCBwYXNzIGJlZm9yZSBhbnl0aGluZyBpcyB0b3VjaGVkKToKICAgICAgLSBXb3JrQnVkZHkgY29yZSBtdXN0IGJlIENPTVBMRVRFTFkgY2xvc2VkLgogICAgICAtIEFjdGl2ZSBjb25maWcgZW52IHZhciBtdXN0IHBvaW50IHRvIGEgaGVhbHRoeSBuZXcgZGF0YSBkaXJlY3RvcnkKICAgICAgICAoMTEgY3JpdGljYWwgaXRlbXMgcHJlc2VudCksIHNvIHRoZSBiYWNrdXAgaXMgbm8gbG9uZ2VyIG5lZWRlZC4KICAgICAgLSBPbmx5IHRhcmdldHMgZm9sZGVycyBuYW1lZCAiPGxlYWY+LmJhay0qIiBpbiB0aGUgc291cmNlIHBhcmVudCBmb2xkZXIsCiAgICAgICAgYW5kIHJlZnVzZXMgdG8gdG91Y2ggcmVwYXJzZSBwb2ludHMuCiAgICAgIC0gRGVmYXVsdHMgdG8gU0NBTiBvbmx5LiAtQ29uZmlybSBwbHVzIHR5cGluZyBZRVMgaXMgcmVxdWlyZWQgdG8gYWN0LgogICAgICAtIERlZmF1bHQgYWN0aW9uIG1vdmVzIHRvIFJlY3ljbGUgQmluOyAtUGVybWFuZW50IGltbWVkaWF0ZWx5IGRlbGV0ZXMKICAgICAgICAoaXJyZXZlcnNpYmxlLCByZXF1aXJlcyBZRVMpIGFuZCBlbWl0cyBsaXZlIFBST0dSRVNTfCBsaW5lcy4KCiAgICBQcm9ncmVzcyBmb3JtYXQ6CiAgICAgIFBST0dSRVNTfHBoYXNlPTxwaGFzZT58ZGVsZXRlZD08Y291bnQ+fHRvdGFsPTxjb3VudD58ZnJlZWQ9PGJ5dGVzPnxza2lwcGVkPTxjb3VudD58bmFtZT08ZmlsZT4KCi5OT1RFUwogICAgVmVyc2lvbjogMi4wIChoZWFsdGggZ3VhcmRyYWlscywgbGl2ZSBwcm9ncmVzcywgb3B0aW9uYWwgcGVybWFuZW50IGRlbGV0ZSkKIz4KCnBhcmFtKAogICAgW3N0cmluZ10kU291cmNlID0gJycsCiAgICBbc3dpdGNoXSRDb25maXJtLAogICAgW3N3aXRjaF0kUGVybWFuZW50LAogICAgW1ZhbGlkYXRlU2V0KCd6aCcsJ2VuJyldW3N0cmluZ10kTGFuZyA9ICcnCikKCmZ1bmN0aW9uIFJlc29sdmUtTGFuZ3VhZ2UgewogICAgaWYgKC1ub3QgW3N0cmluZ106OklzTnVsbE9yV2hpdGVTcGFjZSgkc2NyaXB0OkxhbmcpKSB7IHJldHVybiAkc2NyaXB0OkxhbmcuVG9Mb3dlckludmFyaWFudCgpIH0KICAgICRlbnZMYW5nID0gJGVudjpXT1JLQlVERFlfTUlHUkFURV9MQU5HCiAgICBpZiAoLW5vdCBbc3RyaW5nXTo6SXNOdWxsT3JXaGl0ZVNwYWNlKCRlbnZMYW5nKSkgewogICAgICAgIGlmICgkZW52TGFuZy5UcmltKCkuVG9Mb3dlckludmFyaWFudCgpLlN0YXJ0c1dpdGgoJ3poJykpIHsgcmV0dXJuICd6aCcgfQogICAgICAgIHJldHVybiAnZW4nCiAgICB9CiAgICB0cnkgewogICAgICAgICR1aSA9IFtTeXN0ZW0uR2xvYmFsaXphdGlvbi5DdWx0dXJlSW5mb106OkN1cnJlbnRVSUN1bHR1cmUuTmFtZS5Ub0xvd2VySW52YXJpYW50KCkKICAgICAgICBpZiAoJHVpLlN0YXJ0c1dpdGgoJ3poJykpIHsgcmV0dXJuICd6aCcgfQogICAgfSBjYXRjaCB7fQogICAgcmV0dXJuICdlbicKfQokc2NyaXB0OkxvZ0xhbmcgPSBSZXNvbHZlLUxhbmd1YWdlCmZ1bmN0aW9uIFQoW3N0cmluZ10kemgsIFtzdHJpbmddJGVuKSB7CiAgICBpZiAoJHNjcmlwdDpMb2dMYW5nIC1lcSAnemgnKSB7IHJldHVybiAkemggfQogICAgcmV0dXJuICRlbgp9CgokRXJyb3JBY3Rpb25QcmVmZXJlbmNlID0gJ1N0b3AnCltDb25zb2xlXTo6T3V0cHV0RW5jb2RpbmcgPSBbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpVVEY4CiRPdXRwdXRFbmNvZGluZyA9IFtTeXN0ZW0uVGV4dC5FbmNvZGluZ106OlVURjgKCmZ1bmN0aW9uIExvZyhbc3RyaW5nXSRtc2cpIHsgV3JpdGUtSG9zdCAiW2NsZWFudXBdICRtc2ciIH0KZnVuY3Rpb24gRmFpbChbc3RyaW5nXSRtc2cpIHsKICAgIFdyaXRlLUhvc3QgIltjbGVhbnVwXVtFUlJPUl0gJG1zZyIgLUZvcmVncm91bmRDb2xvciBSZWQKICAgIGV4aXQgMQp9CmZ1bmN0aW9uIEdldC1BY3RpdmVDb25maWdEaXIgewogICAgJHYxID0gW0Vudmlyb25tZW50XTo6R2V0RW52aXJvbm1lbnRWYXJpYWJsZSgnV09SS0JVRERZX0NPTkZJR19ESVInLCAnVXNlcicpCiAgICBpZiAoLW5vdCBbc3RyaW5nXTo6SXNOdWxsT3JXaGl0ZVNwYWNlKCR2MSkpIHsgcmV0dXJuICR2MSB9CiAgICByZXR1cm4gW0Vudmlyb25tZW50XTo6R2V0RW52aXJvbm1lbnRWYXJpYWJsZSgnQ09ERUJVRERZX0NPTkZJR19ESVInLCAnVXNlcicpCn0KZnVuY3Rpb24gRW1pdC1Qcm9ncmVzcyhbc3RyaW5nXSRQaGFzZSwgW2xvbmddJERlbGV0ZWQsIFtsb25nXSRUb3RhbCwgW2xvbmddJEZyZWVkLCBbbG9uZ10kU2tpcHBlZCwgW3N0cmluZ10kTmFtZSA9ICcnKSB7CiAgICAkc2FmZU5hbWUgPSAoJE5hbWUgLXJlcGxhY2UgJ1t8XScsICdfJykKICAgIFdyaXRlLU91dHB1dCAoIlBST0dSRVNTfHBoYXNlPXswfXxkZWxldGVkPXsxfXx0b3RhbD17Mn18ZnJlZWQ9ezN9fHNraXBwZWQ9ezR9fG5hbWU9ezV9IiAtZiAkUGhhc2UsICREZWxldGVkLCAkVG90YWwsICRGcmVlZCwgJFNraXBwZWQsICRzYWZlTmFtZSkKfQoKJFNyYyA9ICQoaWYgKFtzdHJpbmddOjpJc051bGxPcldoaXRlU3BhY2UoJFNvdXJjZSkpIHsgSm9pbi1QYXRoICRlbnY6VVNFUlBST0ZJTEUgJy53b3JrYnVkZHknIH0gZWxzZSB7ICRTb3VyY2UuVHJpbSgpLlRyaW0oJyInKSB9KQokc3JjUGFyZW50ID0gU3BsaXQtUGF0aCAtUGFyZW50ICRTcmMKJHNyY0xlYWYgPSBTcGxpdC1QYXRoIC1MZWFmICRTcmMKCkxvZyAoVCAiPT09PT09PT09PSDlronlhajmiqTmoI8gPT09PT09PT09PSIgIj09PT09PT09PT0gU2FmZXR5IGd1YXJkcmFpbHMgPT09PT09PT09PSIpCiRwcm9jcyA9IEAoR2V0LVByb2Nlc3MgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfCBXaGVyZS1PYmplY3QgewogICAgJF8uUHJvY2Vzc05hbWUgLWxpa2UgJypXb3JrQnVkZHkqJyAtb3IgJF8uUHJvY2Vzc05hbWUgLWxpa2UgJyp3b3JrYnVkZHkqJwp9KQppZiAoJHByb2NzLkNvdW50IC1ndCAwKSB7CiAgICBGYWlsIChUICJXb3JrQnVkZHkg5LuN5Zyo6L+Q6KGM77yIJCgkcHJvY3MuQ291bnQpIOS4qui/m+eoi++8miQoKCRwcm9jcy5Qcm9jZXNzTmFtZSB8IFNlbGVjdC1PYmplY3QgLVVuaXF1ZSkgLWpvaW4gJywgJynvvInjgILor7flrozlhajlhbPpl63lkI7ph43mlrDov5DooYzjgIIiICJXb3JrQnVkZHkgaXMgc3RpbGwgcnVubmluZyAoJCgkcHJvY3MuQ291bnQpIHByb2Nlc3NlczogJCgoJHByb2NzLlByb2Nlc3NOYW1lIHwgU2VsZWN0LU9iamVjdCAtVW5pcXVlKSAtam9pbiAnLCAnKSkuIENsb3NlIGl0IGNvbXBsZXRlbHkgYW5kIHJ1biBhZ2Fpbi4iKQp9CiRoZWxwZXJzID0gQChHZXQtUHJvY2VzcyAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB8IFdoZXJlLU9iamVjdCB7CiAgICAkXy5Qcm9jZXNzTmFtZSAtbGlrZSAnKmJyb3dzZXItZXh0ZW5zaW9uLW5hdGl2ZS1ob3N0KicKfSkKaWYgKCRoZWxwZXJzLkNvdW50IC1ndCAwKSB7CiAgICBMb2cgKFQgIuitpuWRiu+8mmJyb3dzZXItZXh0ZW5zaW9uLW5hdGl2ZS1ob3N0LmV4ZSDku43lnKjov5DooYzvvJvku7vkvZXooqvplIHlrprnmoTmlofku7bpg73lsIbooqvot7Pov4flubbmiqXlkYrjgIIiICJXQVJOSU5HOiBicm93c2VyLWV4dGVuc2lvbi1uYXRpdmUtaG9zdC5leGUgaXMgc3RpbGwgYWN0aXZlOyBhbnkgbG9ja2VkIGZpbGUgd2lsbCBiZSBza2lwcGVkIGFuZCByZXBvcnRlZC4iKQp9CgokdGFyZ2V0cyA9IEAoR2V0LUNoaWxkSXRlbSAtTGl0ZXJhbFBhdGggJHNyY1BhcmVudCAtRGlyZWN0b3J5IC1Gb3JjZSAtRmlsdGVyICIkc3JjTGVhZi5iYWstKiIgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfAogICAgICAgICAgICAgV2hlcmUtT2JqZWN0IHsgLW5vdCAkXy5MaW5rVHlwZSB9KQppZiAoJHRhcmdldHMuQ291bnQgLWVxIDApIHsKICAgIExvZyAoVCAi5pyq5om+5YiwICRzcmNMZWFmLmJhay0qIOWkh+S7veaWh+S7tuWkueOAguaXoOmcgOa4heeQhuOAgiIgIk5vICRzcmNMZWFmLmJhay0qIGJhY2t1cCBmb2xkZXJzIGZvdW5kLiBOb3RoaW5nIHRvIGNsZWFuLiIpCiAgICBleGl0IDAKfQoKJGFjdGl2ZSA9IEdldC1BY3RpdmVDb25maWdEaXIKaWYgKFtzdHJpbmddOjpJc051bGxPcldoaXRlU3BhY2UoJGFjdGl2ZSkpIHsKICAgIEZhaWwgKFQgIuacquaJvuWIsOa0u+WKqOmFjee9rueOr+Wig+WPmOmHj+OAgui/geenu+acqueUn+aViOaXtuaLkue7neWIoOmZpOWkh+S7veOAgiIgIk5vIGFjdGl2ZSBjb25maWcgZW52aXJvbm1lbnQgdmFyaWFibGUgZm91bmQuIFJlZnVzaW5nIHRvIGRlbGV0ZSBiYWNrdXBzIHdoaWxlIG1pZ3JhdGlvbiBpcyBub3QgYWN0aXZlLiIpCn0KJGFjdGl2ZUZ1bGwgPSBbU3lzdGVtLklPLlBhdGhdOjpHZXRGdWxsUGF0aCgkYWN0aXZlKQokc3JjRnVsbCA9IFtTeXN0ZW0uSU8uUGF0aF06OkdldEZ1bGxQYXRoKCRTcmMpCmlmICgkYWN0aXZlRnVsbCAtZXEgJHNyY0Z1bGwpIHsKICAgIEZhaWwgKFQgIua0u+WKqOmFjee9rueOr+Wig+WPmOmHj+aMh+WQkSAnJFNyYycg5pys6Lqr77yb6L+B56e75Ly85LmO5pyq55Sf5pWI44CC5ouS57ud5Yig6Zmk5aSH5Lu944CCIiAiQWN0aXZlIGNvbmZpZyBlbnYgdmFyIHBvaW50cyB0byAnJFNyYycgaXRzZWxmOyBtaWdyYXRpb24gZG9lcyBub3QgYXBwZWFyIGFjdGl2ZS4gUmVmdXNpbmcgdG8gZGVsZXRlIGJhY2t1cHMuIikKfQokY3JpdGljYWwgPSBAKCdzZXR0aW5ncy5qc29uJywgJ3dvcmtidWRkeS5kYicsICdhdXRoJywgJ3NraWxscycsICdwbHVnaW5zJywKICAgICAgICAgICAgICAnbWVtb3J5JywgJ3Nlc3Npb25zJywgJ3Byb2plY3RzJywgJ2NhY2hlJywgJ2JpbmFyaWVzJywgJ3VzZXItc3RhdGUuanNvbicpCiRtaXNzaW5nID0gQCgpCmZvcmVhY2ggKCRuYW1lIGluICRjcml0aWNhbCkgewogICAgaWYgKC1ub3QgKFRlc3QtUGF0aCAtTGl0ZXJhbFBhdGggKEpvaW4tUGF0aCAkYWN0aXZlRnVsbCAkbmFtZSkpKSB7CiAgICAgICAgJG1pc3NpbmcgKz0gJG5hbWUKICAgIH0KfQppZiAoJG1pc3NpbmcuQ291bnQgLWd0IDApIHsKICAgIEZhaWwgKFQgIua0u+WKqOaVsOaNruebruW9lSAnJGFjdGl2ZUZ1bGwnIOe8uuWwkeWFs+mUrumhue+8miQoJG1pc3NpbmcgLWpvaW4gJywgJynjgILmi5Lnu53liKDpmaTlpIfku73jgIIiICJBY3RpdmUgZGF0YSBkaXJlY3RvcnkgJyRhY3RpdmVGdWxsJyBpcyBtaXNzaW5nIGNyaXRpY2FsIGl0ZW1zOiAkKCRtaXNzaW5nIC1qb2luICcsICcpLiBSZWZ1c2luZyB0byBkZWxldGUgYmFja3Vwcy4iKQp9CmZvcmVhY2ggKCRiYWsgaW4gJHRhcmdldHMpIHsKICAgICRiYWtGdWxsID0gW1N5c3RlbS5JTy5QYXRoXTo6R2V0RnVsbFBhdGgoJGJhay5GdWxsTmFtZSkKICAgIGlmICgkYWN0aXZlRnVsbCAtZXEgJGJha0Z1bGwgLW9yICRhY3RpdmVGdWxsLlN0YXJ0c1dpdGgoKCRiYWtGdWxsICsgJ1wnKSwgW1N0cmluZ0NvbXBhcmlzb25dOjpPcmRpbmFsSWdub3JlQ2FzZSkpIHsKICAgICAgICBGYWlsIChUICLmtLvliqjphY3nva7njq/looPlj5jph4/mjIflkJHlpIfku73mlofku7blpLkgJyRiYWtGdWxsJyDlhoXjgILmi5Lnu53liKDpmaTlpIfku73jgIIiICJBY3RpdmUgY29uZmlnIGVudiB2YXIgcG9pbnRzIGluc2lkZSBhIGJhY2t1cCBmb2xkZXIgJyRiYWtGdWxsJy4gUmVmdXNpbmcgdG8gZGVsZXRlIGJhY2t1cHMuIikKICAgIH0KfQppZiAoVGVzdC1QYXRoIC1MaXRlcmFsUGF0aCAkU3JjKSB7CiAgICAkc3JjSXRlbSA9IEdldC1JdGVtIC1MaXRlcmFsUGF0aCAkU3JjIC1Gb3JjZQogICAgaWYgKC1ub3QgJHNyY0l0ZW0uTGlua1R5cGUpIHsKICAgICAgICBGYWlsIChUICInJFNyYycg5aSE5LuN5a2Y5Zyo55yf5a6e55uu5b2V44CC5Zyo56Gu6K6kIEp1bmN0aW9uIOWIh+aNouWujOaIkOWJjeaLkue7neWIoOmZpOWkh+S7veOAgiIgIkEgcmVhbCBkaXJlY3Rvcnkgc3RpbGwgZXhpc3RzIGF0ICckU3JjJy4gUmVmdXNpbmcgdG8gZGVsZXRlIGJhY2t1cHMgdW50aWwgdGhlIGp1bmN0aW9uIHN3aXRjaC1vdmVyIGlzIGNvbmZpcm1lZC4iKQogICAgfQogICAgaWYgKCRzcmNJdGVtLkxpbmtUeXBlIC1uZSAnSnVuY3Rpb24nKSB7CiAgICAgICAgRmFpbCAoVCAiJyRTcmMnIOaYryAkKCRzcmNJdGVtLkxpbmtUeXBlKe+8jOS4jeaYryBKdW5jdGlvbuOAguaLkue7neWIoOmZpOWkh+S7veOAgiIgIickU3JjJyBpcyBhICQoJHNyY0l0ZW0uTGlua1R5cGUpLCBub3QgYSBKdW5jdGlvbi4gUmVmdXNpbmcgdG8gZGVsZXRlIGJhY2t1cHMuIikKICAgIH0KICAgICRsaW5rVGFyZ2V0ID0gQCgkc3JjSXRlbS5UYXJnZXQpWzBdCiAgICAkbGlua1RhcmdldE5vcm0gPSAkbGlua1RhcmdldAogICAgaWYgKC1ub3QgW3N0cmluZ106OklzTnVsbE9yV2hpdGVTcGFjZSgkbGlua1RhcmdldE5vcm0pKSB7CiAgICAgICAgaWYgKCRsaW5rVGFyZ2V0Tm9ybS5TdGFydHNXaXRoKCdcXD9cVU5DXCcsIFtTdHJpbmdDb21wYXJpc29uXTo6T3JkaW5hbElnbm9yZUNhc2UpKSB7CiAgICAgICAgICAgICRsaW5rVGFyZ2V0Tm9ybSA9ICdcXCcgKyAkbGlua1RhcmdldE5vcm0uU3Vic3RyaW5nKDgpCiAgICAgICAgfSBlbHNlaWYgKCRsaW5rVGFyZ2V0Tm9ybS5TdGFydHNXaXRoKCdcXD9cJywgW1N0cmluZ0NvbXBhcmlzb25dOjpPcmRpbmFsSWdub3JlQ2FzZSkpIHsKICAgICAgICAgICAgJGxpbmtUYXJnZXROb3JtID0gJGxpbmtUYXJnZXROb3JtLlN1YnN0cmluZyg0KQogICAgICAgIH0KICAgICAgICAkbGlua1RhcmdldE5vcm0gPSBbU3lzdGVtLklPLlBhdGhdOjpHZXRGdWxsUGF0aCgkbGlua1RhcmdldE5vcm0pCiAgICB9CiAgICBpZiAoW3N0cmluZ106OklzTnVsbE9yV2hpdGVTcGFjZSgkbGlua1RhcmdldE5vcm0pIC1vcgogICAgICAgIC1ub3QgW3N0cmluZ106OkVxdWFscygkbGlua1RhcmdldE5vcm0sICRhY3RpdmVGdWxsLCBbU3RyaW5nQ29tcGFyaXNvbl06Ok9yZGluYWxJZ25vcmVDYXNlKSkgewogICAgICAgIEZhaWwgKFQgIickU3JjJyDlpITnmoQgSnVuY3Rpb24g5oyH5ZCRICckbGlua1RhcmdldCfvvIzogIzpnZ7mtLvliqjmlbDmja7nm67lvZUgJyRhY3RpdmVGdWxsJ+OAguaLkue7neWIoOmZpOWkh+S7veOAgiIgIkp1bmN0aW9uIGF0ICckU3JjJyBwb2ludHMgdG8gJyRsaW5rVGFyZ2V0Jywgbm90IHRvIHRoZSBhY3RpdmUgZGF0YSBkaXJlY3RvcnkgJyRhY3RpdmVGdWxsJy4gUmVmdXNpbmcgdG8gZGVsZXRlIGJhY2t1cHMuIikKICAgIH0KfQpMb2cgKFQgIua0u+WKqOaVsOaNruebruW9leWBpeW6t++8miRhY3RpdmVGdWxsIiAiQWN0aXZlIGRhdGEgZGlyZWN0b3J5IGhlYWx0aHk6ICRhY3RpdmVGdWxsIikKCkxvZyAoVCAi5om+5Yiw5Lul5LiL5aSH5Lu95paH5Lu25aS577yaIiAiRm91bmQgdGhlIGZvbGxvd2luZyBiYWNrdXAgZm9sZGVyczoiKQokdG90YWxCeXRlcyA9IFtsb25nXTAKZm9yZWFjaCAoJHQgaW4gJHRhcmdldHMpIHsKICAgICRieXRlcyA9IChHZXQtQ2hpbGRJdGVtIC1MaXRlcmFsUGF0aCAkdC5GdWxsTmFtZSAtUmVjdXJzZSAtRm9yY2UgLUZpbGUgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfCBNZWFzdXJlLU9iamVjdCAtUHJvcGVydHkgTGVuZ3RoIC1TdW0pLlN1bQogICAgaWYgKC1ub3QgJGJ5dGVzKSB7ICRieXRlcyA9IDAgfQogICAgJHRvdGFsQnl0ZXMgKz0gW2xvbmddJGJ5dGVzCiAgICBMb2cgKChUICIgIHswfSAgIFt7MTpOMn0gR0JdIiAiICB7MH0gICBbezE6TjJ9IEdCXSIpIC1mICR0LkZ1bGxOYW1lLCAoJGJ5dGVzIC8gMUdCKSkKfQpMb2cgKChUICLlkIjorqHvvJp7MH0g5Liq5paH5Lu25aS577yMezE6TjJ9IEdCIiAiVG90YWw6IHswfSBmb2xkZXIocyksIHsxOk4yfSBHQiIpIC1mICR0YXJnZXRzLkNvdW50LCAoJHRvdGFsQnl0ZXMgLyAxR0IpKQoKaWYgKC1ub3QgJENvbmZpcm0pIHsKICAgIExvZyAoVCAi5omr5o+P5qih5byP77ya5pyq5YGa5Lu75L2V5pu05pS544CC6K+35bimIC1Db25maXJt77yI5oiWIC1Db25maXJtIC1QZXJtYW5lbnTvvInph43mlrDov5DooYzku6XmiafooYzmuIXnkIbjgIIiICJTQ0FOTU9ERTogbm8gY2hhbmdlcyBtYWRlLiBSZS1ydW4gd2l0aCAtQ29uZmlybSAob3IgLUNvbmZpcm0gLVBlcm1hbmVudCkgdG8gY2xlYW4uIikKICAgIGV4aXQgMAp9CgpXcml0ZS1Ib3N0ICcnCmlmICgkUGVybWFuZW50KSB7CiAgICBXcml0ZS1Ib3N0IChUICLorablkYrvvJrmsLjkuYXliKDpmaTigJTigJTmraTmk43kvZzml6Dms5XmkqTplIDjgIIiICJXQVJOSU5HOiBQRVJNQU5FTlQgREVMRVRFIC0gVEhJUyBDQU5OT1QgQkUgVU5ET05FLiIpIC1Gb3JlZ3JvdW5kQ29sb3IgUmVkCn0gZWxzZSB7CiAgICBXcml0ZS1Ib3N0IChUICLorablkYrvvJrkuIrpnaLliJflh7rnmoTmlofku7blpLnlsIbooqvnp7voh7Plm57mlLbnq5njgIIiICJXQVJOSU5HOiBUaGUgZm9sZGVycyBsaXN0ZWQgYWJvdmUgd2lsbCBiZSBtb3ZlZCB0byB0aGUgUmVjeWNsZSBCaW4uIikgLUZvcmVncm91bmRDb2xvciBZZWxsb3cKICAgIFdyaXRlLUhvc3QgKFQgIuWug+S7rOWPr+S7peaBouWkje+8jOS9huWPquacieWcqOa4heepuuWbnuaUtuermeWQjiBDOiDnqbrpl7TmiY3kvJrlrozlhajph4rmlL7jgIIiICJUaGV5IGFyZSByZWNvdmVyYWJsZSwgYnV0IEM6IHNwYWNlIGlzIG9ubHkgZnVsbHkgZnJlZWQgYWZ0ZXIgeW91IGVtcHR5IGl0LiIpIC1Gb3JlZ3JvdW5kQ29sb3IgWWVsbG93Cn0KJGFuc3dlciA9IFJlYWQtSG9zdCAoVCAi6L6T5YWlIFlFU++8iOWkp+WGme+8ieS7pee7p+e7rSIgIlR5cGUgWUVTICh1cHBlcmNhc2UpIHRvIGNvbnRpbnVlIikKaWYgKCRhbnN3ZXIgLW5lICdZRVMnKSB7CiAgICBMb2cgKFQgIuW3suWPlua2iO+8jOacquWBmuS7u+S9leabtOaUueOAgiIgIkNhbmNlbGxlZC4gTm90aGluZyB3YXMgY2hhbmdlZC4iKQogICAgZXhpdCAwCn0KCiRhbGxGaWxlcyA9IEAoKQpmb3JlYWNoICgkdCBpbiAkdGFyZ2V0cykgewogICAgJGFsbEZpbGVzICs9IEAoR2V0LUNoaWxkSXRlbSAtTGl0ZXJhbFBhdGggJHQuRnVsbE5hbWUgLVJlY3Vyc2UgLUZvcmNlIC1GaWxlIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlKQp9CiR0b3RhbEZpbGVzID0gJGFsbEZpbGVzLkNvdW50CiRkZWxldGVkQ291bnQgPSAwCiRmcmVlZEJ5dGVzID0gW2xvbmddMAokc2tpcHBlZCA9IE5ldy1PYmplY3QgJ1N5c3RlbS5Db2xsZWN0aW9ucy5HZW5lcmljLkxpc3Rbc3RyaW5nXScKJHByb2dyZXNzUGhhc2UgPSBpZiAoJFBlcm1hbmVudCkgeyAnZGVsZXRlJyB9IGVsc2UgeyAncmVjeWNsZScgfQpFbWl0LVByb2dyZXNzICRwcm9ncmVzc1BoYXNlIDAgJHRvdGFsRmlsZXMgMCAwICcnCiRsYXN0RW1pdCA9IFtEYXRlVGltZV06OlV0Y05vdwoKZm9yZWFjaCAoJGZpbGUgaW4gJGFsbEZpbGVzKSB7CiAgICAkZG9uZSA9ICRmYWxzZQogICAgZm9yICgkYXR0ZW1wdCA9IDA7ICRhdHRlbXB0IC1sdCA0OyAkYXR0ZW1wdCsrKSB7CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgaWYgKCRmaWxlLklzUmVhZE9ubHkpIHsgJGZpbGUuSXNSZWFkT25seSA9ICRmYWxzZSB9CiAgICAgICAgICAgICRsZW4gPSAkZmlsZS5MZW5ndGgKICAgICAgICAgICAgaWYgKCRQZXJtYW5lbnQpIHsKICAgICAgICAgICAgICAgIFtTeXN0ZW0uSU8uRmlsZV06OkRlbGV0ZSgkZmlsZS5GdWxsTmFtZSkKICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgIEFkZC1UeXBlIC1Bc3NlbWJseU5hbWUgTWljcm9zb2Z0LlZpc3VhbEJhc2ljCiAgICAgICAgICAgICAgICBbTWljcm9zb2Z0LlZpc3VhbEJhc2ljLkZpbGVJTy5GaWxlU3lzdGVtXTo6RGVsZXRlRmlsZSgKICAgICAgICAgICAgICAgICAgICAkZmlsZS5GdWxsTmFtZSwKICAgICAgICAgICAgICAgICAgICBbTWljcm9zb2Z0LlZpc3VhbEJhc2ljLkZpbGVJTy5VSU9wdGlvbl06Ok9ubHlFcnJvckRpYWxvZ3MsCiAgICAgICAgICAgICAgICAgICAgW01pY3Jvc29mdC5WaXN1YWxCYXNpYy5GaWxlSU8uUmVjeWNsZU9wdGlvbl06OlNlbmRUb1JlY3ljbGVCaW4pCiAgICAgICAgICAgIH0KICAgICAgICAgICAgJGRlbGV0ZWRDb3VudCsrCiAgICAgICAgICAgICRmcmVlZEJ5dGVzICs9ICRsZW4KICAgICAgICAgICAgJGRvbmUgPSAkdHJ1ZQogICAgICAgICAgICBicmVhawogICAgICAgIH0gY2F0Y2ggewogICAgICAgICAgICBTdGFydC1TbGVlcCAtTWlsbGlzZWNvbmRzIDIwMAogICAgICAgIH0KICAgIH0KICAgIGlmICgtbm90ICRkb25lKSB7ICRza2lwcGVkLkFkZCgkZmlsZS5GdWxsTmFtZSkgfQogICAgJG5vdyA9IFtEYXRlVGltZV06OlV0Y05vdwogICAgaWYgKCgkZGVsZXRlZENvdW50ICUgMTAwIC1lcSAwKSAtb3IgKCRza2lwcGVkLkNvdW50IC1ndCAwKSAtb3IgKCgkbm93IC0gJGxhc3RFbWl0KS5Ub3RhbE1pbGxpc2Vjb25kcyAtZ2UgMjUwKSkgewogICAgICAgIEVtaXQtUHJvZ3Jlc3MgJHByb2dyZXNzUGhhc2UgKCRkZWxldGVkQ291bnQgKyAkc2tpcHBlZC5Db3VudCkgJHRvdGFsRmlsZXMgJGZyZWVkQnl0ZXMgJHNraXBwZWQuQ291bnQgJGZpbGUuTmFtZQogICAgICAgICRsYXN0RW1pdCA9ICRub3cKICAgIH0KfQoKZm9yZWFjaCAoJHQgaW4gJHRhcmdldHMpIHsKICAgICRkaXJzID0gQChHZXQtQ2hpbGRJdGVtIC1MaXRlcmFsUGF0aCAkdC5GdWxsTmFtZSAtUmVjdXJzZSAtRm9yY2UgLURpcmVjdG9yeSAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB8CiAgICAgICAgICAgICAgU29ydC1PYmplY3QgeyAkXy5GdWxsTmFtZS5MZW5ndGggfSAtRGVzY2VuZGluZykKICAgIGZvcmVhY2ggKCRkaXIgaW4gJGRpcnMpIHsKICAgICAgICB0cnkgeyBbU3lzdGVtLklPLkRpcmVjdG9yeV06OkRlbGV0ZSgkZGlyLkZ1bGxOYW1lLCAkZmFsc2UpIH0gY2F0Y2gge30KICAgIH0KICAgIHRyeSB7IFtTeXN0ZW0uSU8uRGlyZWN0b3J5XTo6RGVsZXRlKCR0LkZ1bGxOYW1lLCAkZmFsc2UpIH0gY2F0Y2gge30KfQpFbWl0LVByb2dyZXNzICdkb25lJyAkdG90YWxGaWxlcyAkdG90YWxGaWxlcyAkZnJlZWRCeXRlcyAkc2tpcHBlZC5Db3VudCAnJwoKTG9nICgoVCAi5bey5aSE55CGIHswfSDkuKrmlofku7bvvIh7MTpOMn0gR0LvvInjgIIiICJQcm9jZXNzZWQgezB9IGZpbGVzICh7MTpOMn0gR0IpLiIpIC1mICRkZWxldGVkQ291bnQsICgkZnJlZWRCeXRlcyAvIDFHQikpCmlmICgkc2tpcHBlZC5Db3VudCAtZ3QgMCkgewogICAgTG9nIChUICLlt7Lot7Pov4cgJCgkc2tpcHBlZC5Db3VudCkg5Liq6KKr6ZSB5a6a55qE5paH5Lu277yb6K+36YeN5ZCv5ZCO6YeN5paw6L+Q6KGM5riF55CG44CCIiAiU2tpcHBlZCAkKCRza2lwcGVkLkNvdW50KSBsb2NrZWQgZmlsZShzKTsgcmVib290IGFuZCBydW4gY2xlYW51cCBhZ2Fpbi4iKQogICAgJHNraXBwZWQgfCBTZWxlY3QtT2JqZWN0IC1GaXJzdCAyMCB8IEZvckVhY2gtT2JqZWN0IHsgTG9nIChUICIgIOW3sui3s+i/h++8miRfIiAiICBTS0lQUEVEOiAkXyIpIH0KfSBlbHNlaWYgKCRQZXJtYW5lbnQpIHsKICAgIExvZyAoVCAi5a6M5oiQ44CC5bey5rC45LmF5Yig6ZmkICQoJHRhcmdldHMuQ291bnQpIOS4quWkh+S7veaWh+S7tuWkueOAgiIgIkRvbmUuICQoJHRhcmdldHMuQ291bnQpIGJhY2t1cCBmb2xkZXIocykgcGVybWFuZW50bHkgZGVsZXRlZC4iKQp9IGVsc2UgewogICAgTG9nIChUICLlrozmiJDjgILlt7LlsIYgJCgkdGFyZ2V0cy5Db3VudCkg5Liq5aSH5Lu95paH5Lu25aS556e76Iez5Zue5pS256uZ77yb5riF56m65Zue5pS256uZ5Lul6YeK5pS+56m66Ze044CCIiAiRG9uZS4gJCgkdGFyZ2V0cy5Db3VudCkgYmFja3VwIGZvbGRlcihzKSBtb3ZlZCB0byBSZWN5Y2xlIEJpbjsgZW1wdHkgaXQgdG8gcmVjbGFpbSBzcGFjZS4iKQp9Cg==
+<#
+.SYNOPSIS
+    Clean up "<leaf>.bak-*" backup folders created by full-mode migration.
+
+.DESCRIPTION
+    SAFETY GUARDRAILS (all must pass before anything is touched):
+      - WorkBuddy core must be COMPLETELY closed.
+      - Active config env var must point to a healthy new data directory
+        (11 critical items present), so the backup is no longer needed.
+      - Only targets folders named "<leaf>.bak-*" in the source parent folder,
+        and refuses to touch reparse points.
+      - Defaults to SCAN only. -Confirm plus typing YES is required to act.
+      - Default action moves to Recycle Bin; -Permanent immediately deletes
+        (irreversible, requires YES) and emits live PROGRESS| lines.
+
+    Progress format:
+      PROGRESS|phase=<phase>|deleted=<count>|total=<count>|freed=<bytes>|skipped=<count>|name=<file>
+
+.NOTES
+    Version: 2.0 (health guardrails, live progress, optional permanent delete)
+#>
+
+param(
+    [string]$Source = '',
+    [switch]$Confirm,
+    [switch]$Permanent,
+    [ValidateSet('zh','en')][string]$Lang = ''
+)
+
+function Resolve-Language {
+    if (-not [string]::IsNullOrWhiteSpace($script:Lang)) { return $script:Lang.ToLowerInvariant() }
+    $envLang = $env:WORKBUDDY_MIGRATE_LANG
+    if (-not [string]::IsNullOrWhiteSpace($envLang)) {
+        if ($envLang.Trim().ToLowerInvariant().StartsWith('zh')) { return 'zh' }
+        return 'en'
+    }
+    try {
+        $ui = [System.Globalization.CultureInfo]::CurrentUICulture.Name.ToLowerInvariant()
+        if ($ui.StartsWith('zh')) { return 'zh' }
+    } catch {}
+    return 'en'
+}
+$script:LogLang = Resolve-Language
+function T([string]$zh, [string]$en) {
+    if ($script:LogLang -eq 'zh') { return $zh }
+    return $en
+}
+
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
+function Log([string]$msg) { Write-Host "[cleanup] $msg" }
+function Fail([string]$msg) {
+    Write-Host "[cleanup][ERROR] $msg" -ForegroundColor Red
+    exit 1
+}
+function Get-ActiveConfigDir {
+    $v1 = [Environment]::GetEnvironmentVariable('WORKBUDDY_CONFIG_DIR', 'User')
+    if (-not [string]::IsNullOrWhiteSpace($v1)) { return $v1 }
+    return [Environment]::GetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', 'User')
+}
+function Emit-Progress([string]$Phase, [long]$Deleted, [long]$Total, [long]$Freed, [long]$Skipped, [string]$Name = '') {
+    $safeName = ($Name -replace '[|]', '_')
+    Write-Output ("PROGRESS|phase={0}|deleted={1}|total={2}|freed={3}|skipped={4}|name={5}" -f $Phase, $Deleted, $Total, $Freed, $Skipped, $safeName)
+}
+
+$Src = $(if ([string]::IsNullOrWhiteSpace($Source)) { Join-Path $env:USERPROFILE '.workbuddy' } else { $Source.Trim().Trim('"') })
+$srcParent = Split-Path -Parent $Src
+$srcLeaf = Split-Path -Leaf $Src
+
+Log (T "========== 安全护栏 ==========" "========== Safety guardrails ==========")
+$procs = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
+    $_.ProcessName -like '*WorkBuddy*' -or $_.ProcessName -like '*workbuddy*'
+})
+if ($procs.Count -gt 0) {
+    Fail (T "WorkBuddy 仍在运行（$($procs.Count) 个进程：$(($procs.ProcessName | Select-Object -Unique) -join ', ')）。请完全关闭后重新运行。" "WorkBuddy is still running ($($procs.Count) processes: $(($procs.ProcessName | Select-Object -Unique) -join ', ')). Close it completely and run again.")
+}
+$helpers = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
+    $_.ProcessName -like '*browser-extension-native-host*'
+})
+if ($helpers.Count -gt 0) {
+    Log (T "警告：browser-extension-native-host.exe 仍在运行；任何被锁定的文件都将被跳过并报告。" "WARNING: browser-extension-native-host.exe is still active; any locked file will be skipped and reported.")
+}
+
+$targets = @(Get-ChildItem -LiteralPath $srcParent -Directory -Force -Filter "$srcLeaf.bak-*" -ErrorAction SilentlyContinue |
+             Where-Object { -not $_.LinkType })
+if ($targets.Count -eq 0) {
+    Log (T "未找到 $srcLeaf.bak-* 备份文件夹。无需清理。" "No $srcLeaf.bak-* backup folders found. Nothing to clean.")
+    exit 0
+}
+
+$active = Get-ActiveConfigDir
+if ([string]::IsNullOrWhiteSpace($active)) {
+    Fail (T "未找到活动配置环境变量。迁移未生效时拒绝删除备份。" "No active config environment variable found. Refusing to delete backups while migration is not active.")
+}
+$activeFull = [System.IO.Path]::GetFullPath($active)
+$srcFull = [System.IO.Path]::GetFullPath($Src)
+if ($activeFull -eq $srcFull) {
+    Fail (T "活动配置环境变量指向 '$Src' 本身；迁移似乎未生效。拒绝删除备份。" "Active config env var points to '$Src' itself; migration does not appear active. Refusing to delete backups.")
+}
+$critical = @('settings.json', 'workbuddy.db', 'auth', 'skills', 'plugins',
+              'memory', 'sessions', 'projects', 'cache', 'binaries', 'user-state.json')
+$missing = @()
+foreach ($name in $critical) {
+    if (-not (Test-Path -LiteralPath (Join-Path $activeFull $name))) {
+        $missing += $name
+    }
+}
+if ($missing.Count -gt 0) {
+    Fail (T "活动数据目录 '$activeFull' 缺少关键项：$($missing -join ', ')。拒绝删除备份。" "Active data directory '$activeFull' is missing critical items: $($missing -join ', '). Refusing to delete backups.")
+}
+foreach ($bak in $targets) {
+    $bakFull = [System.IO.Path]::GetFullPath($bak.FullName)
+    if ($activeFull -eq $bakFull -or $activeFull.StartsWith(($bakFull + '\'), [StringComparison]::OrdinalIgnoreCase)) {
+        Fail (T "活动配置环境变量指向备份文件夹 '$bakFull' 内。拒绝删除备份。" "Active config env var points inside a backup folder '$bakFull'. Refusing to delete backups.")
+    }
+}
+if (Test-Path -LiteralPath $Src) {
+    $srcItem = Get-Item -LiteralPath $Src -Force
+    if (-not $srcItem.LinkType) {
+        Fail (T "'$Src' 处仍存在真实目录。在确认 Junction 切换完成前拒绝删除备份。" "A real directory still exists at '$Src'. Refusing to delete backups until the junction switch-over is confirmed.")
+    }
+    if ($srcItem.LinkType -ne 'Junction') {
+        Fail (T "'$Src' 是 $($srcItem.LinkType)，不是 Junction。拒绝删除备份。" "'$Src' is a $($srcItem.LinkType), not a Junction. Refusing to delete backups.")
+    }
+    $linkTarget = @($srcItem.Target)[0]
+    $linkTargetNorm = $linkTarget
+    if (-not [string]::IsNullOrWhiteSpace($linkTargetNorm)) {
+        if ($linkTargetNorm.StartsWith('\\?\UNC\', [StringComparison]::OrdinalIgnoreCase)) {
+            $linkTargetNorm = '\\' + $linkTargetNorm.Substring(8)
+        } elseif ($linkTargetNorm.StartsWith('\\?\', [StringComparison]::OrdinalIgnoreCase)) {
+            $linkTargetNorm = $linkTargetNorm.Substring(4)
+        }
+        $linkTargetNorm = [System.IO.Path]::GetFullPath($linkTargetNorm)
+    }
+    if ([string]::IsNullOrWhiteSpace($linkTargetNorm) -or
+        -not [string]::Equals($linkTargetNorm, $activeFull, [StringComparison]::OrdinalIgnoreCase)) {
+        Fail (T "'$Src' 处的 Junction 指向 '$linkTarget'，而非活动数据目录 '$activeFull'。拒绝删除备份。" "Junction at '$Src' points to '$linkTarget', not to the active data directory '$activeFull'. Refusing to delete backups.")
+    }
+}
+Log (T "活动数据目录健康：$activeFull" "Active data directory healthy: $activeFull")
+
+Log (T "找到以下备份文件夹：" "Found the following backup folders:")
+$totalBytes = [long]0
+foreach ($t in $targets) {
+    $bytes = (Get-ChildItem -LiteralPath $t.FullName -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+    if (-not $bytes) { $bytes = 0 }
+    $totalBytes += [long]$bytes
+    Log ((T "  {0}   [{1:N2} GB]" "  {0}   [{1:N2} GB]") -f $t.FullName, ($bytes / 1GB))
+}
+Log ((T "合计：{0} 个文件夹，{1:N2} GB" "Total: {0} folder(s), {1:N2} GB") -f $targets.Count, ($totalBytes / 1GB))
+
+if (-not $Confirm) {
+    Log (T "扫描模式：未做任何更改。请带 -Confirm（或 -Confirm -Permanent）重新运行以执行清理。" "SCANMODE: no changes made. Re-run with -Confirm (or -Confirm -Permanent) to clean.")
+    exit 0
+}
+
+Write-Host ''
+if ($Permanent) {
+    Write-Host (T "警告：永久删除——此操作无法撤销。" "WARNING: PERMANENT DELETE - THIS CANNOT BE UNDONE.") -ForegroundColor Red
+} else {
+    Write-Host (T "警告：上面列出的文件夹将被移至回收站。" "WARNING: The folders listed above will be moved to the Recycle Bin.") -ForegroundColor Yellow
+    Write-Host (T "它们可以恢复，但只有在清空回收站后 C: 空间才会完全释放。" "They are recoverable, but C: space is only fully freed after you empty it.") -ForegroundColor Yellow
+}
+$answer = Read-Host (T "输入 YES（大写）以继续" "Type YES (uppercase) to continue")
+if ($answer -ne 'YES') {
+    Log (T "已取消，未做任何更改。" "Cancelled. Nothing was changed.")
+    exit 0
+}
+
+$allFiles = @()
+foreach ($t in $targets) {
+    $allFiles += @(Get-ChildItem -LiteralPath $t.FullName -Recurse -Force -File -ErrorAction SilentlyContinue)
+}
+$totalFiles = $allFiles.Count
+$deletedCount = 0
+$freedBytes = [long]0
+$skipped = New-Object 'System.Collections.Generic.List[string]'
+$progressPhase = if ($Permanent) { 'delete' } else { 'recycle' }
+Emit-Progress $progressPhase 0 $totalFiles 0 0 ''
+$lastEmit = [DateTime]::UtcNow
+
+foreach ($file in $allFiles) {
+    $done = $false
+    for ($attempt = 0; $attempt -lt 4; $attempt++) {
+        try {
+            if ($file.IsReadOnly) { $file.IsReadOnly = $false }
+            $len = $file.Length
+            if ($Permanent) {
+                [System.IO.File]::Delete($file.FullName)
+            } else {
+                Add-Type -AssemblyName Microsoft.VisualBasic
+                [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile(
+                    $file.FullName,
+                    [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs,
+                    [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin)
+            }
+            $deletedCount++
+            $freedBytes += $len
+            $done = $true
+            break
+        } catch {
+            Start-Sleep -Milliseconds 200
+        }
+    }
+    if (-not $done) { $skipped.Add($file.FullName) }
+    $now = [DateTime]::UtcNow
+    if (($deletedCount % 100 -eq 0) -or ($skipped.Count -gt 0) -or (($now - $lastEmit).TotalMilliseconds -ge 250)) {
+        Emit-Progress $progressPhase ($deletedCount + $skipped.Count) $totalFiles $freedBytes $skipped.Count $file.Name
+        $lastEmit = $now
+    }
+}
+
+foreach ($t in $targets) {
+    $dirs = @(Get-ChildItem -LiteralPath $t.FullName -Recurse -Force -Directory -ErrorAction SilentlyContinue |
+              Sort-Object { $_.FullName.Length } -Descending)
+    foreach ($dir in $dirs) {
+        try { [System.IO.Directory]::Delete($dir.FullName, $false) } catch {}
+    }
+    try { [System.IO.Directory]::Delete($t.FullName, $false) } catch {}
+}
+Emit-Progress 'done' $totalFiles $totalFiles $freedBytes $skipped.Count ''
+
+Log ((T "已处理 {0} 个文件（{1:N2} GB）。" "Processed {0} files ({1:N2} GB).") -f $deletedCount, ($freedBytes / 1GB))
+if ($skipped.Count -gt 0) {
+    Log (T "已跳过 $($skipped.Count) 个被锁定的文件；请重启后重新运行清理。" "Skipped $($skipped.Count) locked file(s); reboot and run cleanup again.")
+    $skipped | Select-Object -First 20 | ForEach-Object { Log (T "  已跳过：$_" "  SKIPPED: $_") }
+} elseif ($Permanent) {
+    Log (T "完成。已永久删除 $($targets.Count) 个备份文件夹。" "Done. $($targets.Count) backup folder(s) permanently deleted.")
+} else {
+    Log (T "完成。已将 $($targets.Count) 个备份文件夹移至回收站；清空回收站以释放空间。" "Done. $($targets.Count) backup folder(s) moved to Recycle Bin; empty it to reclaim space.")
+}
