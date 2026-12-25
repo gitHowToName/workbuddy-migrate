@@ -460,23 +460,35 @@ class WorkBuddyMoverApp:
         if close_app and not self._close_workbuddy():
             return
         self._begin_task(task_key, view=view)
-        threading.Thread(target=lambda: self._finish(worker_fn(self.queue)), daemon=True).start()
+
+        def task():
+            try:
+                rc = worker_fn(self.queue)
+            except Exception as exc:
+                self.queue.put(("log", "[ERROR] " + str(exc)))
+                rc = 1
+            self._finish(rc)
+
+        threading.Thread(target=task, daemon=True).start()
 
     def start_partial_migration(self, selected):
         if not selected:
             messagebox.showinfo(self._title(), t("app.partial_select_one"))
             return
         hint = t("app.partial_hint", count=len(selected), names="、".join(selected))
+        # 必须在主线程读取 Tk 变量，后台线程直接访问会触发 Tcl 线程错误
+        source, target = self._source(), self._target()
         self._run_tool(
             "app.task.partial",
             lambda q: self.runner.partial_migrate(
-                self._source(), self._target(), selected, "recommended", q),
+                source, target, selected, "recommended", q),
             confirm_text=hint,
         )
 
     def start_partial_rollback(self):
+        source = self._source()
         self._run_tool("app.task.partial_rollback",
-                       lambda q: self.runner.partial_rollback(self._source(), q),
+                       lambda q: self.runner.partial_rollback(source, q),
                        confirm_text=t("app.partial_rollback_confirm"))
 
     def start_archive(self, archive, delete_backup, permanent):
@@ -495,9 +507,10 @@ class WorkBuddyMoverApp:
                       else t("app.archive_mode_recycle"))
         else:
             desc += t("app.archive_desc_keep")
+        source = self._source()
         self._run_tool("app.task.archive",
                        lambda q: self.runner.archive_backup(
-                           self._source(), archive, delete_backup, permanent, q),
+                           source, archive, delete_backup, permanent, q),
                        confirm_text=t("app.archive_confirm", desc=desc))
 
     def start_restore_default(self):
@@ -515,16 +528,19 @@ class WorkBuddyMoverApp:
         if not active:
             messagebox.showerror(self._title(), t("app.junction_no_env"))
             return
+        source = self._source()
         self._run_tool(
             "app.task.junction",
-            lambda q: self.runner.enable_junction(self._source(), active, q),
-            confirm_text=t("app.junction_confirm", source=self._source(), active=active),
+            lambda q: self.runner.enable_junction(source, active, q),
+            confirm_text=t("app.junction_confirm", source=source, active=active),
         )
 
     def start_verify_links(self):
         """结果留在工具箱「自检与验证」面板，同时写入执行日志。"""
+        source, target = self._source(), self._target()
+
         def worker(msg_queue):
-            rc, out, err = self.runner.verify_links(self._source(), self._target())
+            rc, out, err = self.runner.verify_links(source, target)
             for line in (out + "\n" + err).splitlines():
                 if line.strip():
                     msg_queue.put(("log", line))
@@ -537,12 +553,15 @@ class WorkBuddyMoverApp:
     def start_selftest(self):
         """结果留在工具箱「自检与验证」面板，同时写入执行日志。"""
         def worker(msg_queue):
-            rc, out, err = self.runner.self_test(msg_queue)
-            for line in (out + "\n" + err).splitlines():
-                if line.strip():
-                    msg_queue.put(("log", line))
-                    msg_queue.put(("check_line", line))
-            return rc
+            # self_test 是流式调用，逐行推送 ("log", line) 并返回退出码；
+            # 这里只做镜像，把同一行同步送到自检面板，避免重复打印或错误解包。
+            class CheckMirror:
+                def put(self, item):
+                    msg_queue.put(item)
+                    if isinstance(item, tuple) and item and item[0] == "log":
+                        msg_queue.put(("check_line", item[1]))
+
+            return self.runner.self_test(CheckMirror())
 
         self._run_tool("app.task.selftest", worker, close_app=False,
                        view="tools_check")
@@ -662,6 +681,7 @@ class WorkBuddyMoverApp:
         try:
             while True:
                 kind, value = self.queue.get_nowait()
+                phase = None
                 if kind == "log":
                     text = str(value)
                     self._log(text)
@@ -704,7 +724,17 @@ class WorkBuddyMoverApp:
                     self._end_task(value)
         except queue.Empty:
             pass
-        self.root.after(100, self._poll_queue)
+        except Exception as exc:
+            # 单条消息处理异常不能让队列轮询永久停止，否则界面会卡在「运行中」
+            try:
+                self._log("[ERROR] " + str(exc))
+            except Exception:
+                pass
+        finally:
+            try:
+                self.root.after(100, self._poll_queue)
+            except Exception:
+                pass
 
 
 def main():
