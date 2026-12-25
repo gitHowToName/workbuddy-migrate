@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Roll back the WorkBuddy directory migration.
 

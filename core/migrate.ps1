@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Migrate the WorkBuddy user-data directory from the user profile to another drive.
 

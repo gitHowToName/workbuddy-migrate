@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Migrate selected top-level subdirectories of the WorkBuddy data folder.
 

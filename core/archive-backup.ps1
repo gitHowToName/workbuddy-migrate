@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Archive the old WorkBuddy data folder into a compressed package, optionally
     deleting the original backup ONLY after the archive passes integrity checks.

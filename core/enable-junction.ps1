@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Redirect the legacy %USERPROFILE%\.workbuddy path to the new WorkBuddy
     data directory using an NTFS Junction, for components that hardcode the

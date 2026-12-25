@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Clean up "<leaf>.bak-*" backup folders created by full-mode migration.
 

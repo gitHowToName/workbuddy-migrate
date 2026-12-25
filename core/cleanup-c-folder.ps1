@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Move the OLD profile WorkBuddy data folder to the Recycle Bin, or permanently
     delete it, only after confirming the migration is active and healthy.

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Sandboxed self-test for the WorkBuddy migration engine behaviour.
 
@@ -120,16 +120,31 @@ function End-Group([string]$name) {
 
 # ---------- Helpers under test (mirroring the migration engine contract) ----------
 
+function Convert-NtPath([string]$p) {
+    if ([string]::IsNullOrWhiteSpace($p)) { return '' }
+    $p = $p.Trim().Trim('"')
+    if ($p.StartsWith('\\?\UNC\', [StringComparison]::OrdinalIgnoreCase)) {
+        return '\\' + $p.Substring(8)
+    }
+    if ($p.StartsWith('\\?\', [StringComparison]::OrdinalIgnoreCase)) {
+        return $p.Substring(4)
+    }
+    return $p
+}
+
 function Normalize-DirPath([string]$p) {
     if ([string]::IsNullOrWhiteSpace($p)) { return '' }
-    $p = $p.Trim()
+    $p = Convert-NtPath $p
     # Never degrade a drive root "X:\" (or bare "X:") to "X:"
     if ($p -match '^[A-Za-z]:$') { return ($p + '\') }
     if (-not [System.IO.Path]::IsPathRooted($p)) {
-        $p = [System.IO.Path]::GetFullPath($p)
+        # .NET GetFullPath uses the process CWD, which PowerShell Push-Location
+        # does not update. Resolve against PowerShell's current provider path.
+        $p = Join-Path (Get-Location).ProviderPath $p
     }
-    if ($p -match '^[A-Za-z]:\\+$') { return $p.Substring(0, 3) }
-    return $p.TrimEnd('\', '/')
+    $full = [System.IO.Path]::GetFullPath($p)
+    if ($full -match '^[A-Za-z]:\\+$') { return $full.Substring(0, 3) }
+    return $full.TrimEnd('\', '/')
 }
 
 if (-not ('Win32WB.SelfTest' -as [type])) {
@@ -154,28 +169,29 @@ function Test-IsReparsePoint([string]$path) {
 function Get-FinalPath([string]$path) {
     if ([string]::IsNullOrWhiteSpace($path)) { return '' }
     $h = [Win32WB.SelfTest]::CreateFile($path, 0x80, 0x7, [IntPtr]::Zero, 3, 0x20000000, [IntPtr]::Zero)
-    if ($h -eq [IntPtr]::Zero -or $h.ToInt64() -eq -1) { return '' }
-    try {
-        $sb = New-Object System.Text.StringBuilder 1024
-        $len = [Win32WB.SelfTest]::GetFinalPathNameByHandleW($h, $sb, [uint32]$sb.Capacity, 0)
-        if ($len -eq 0) { return '' }
-        $result = $sb.ToString()
-        if ($result.StartsWith('\\?\UNC\', [StringComparison]::OrdinalIgnoreCase)) {
-            return '\\' + $result.Substring(8)
+    if ($h -ne [IntPtr]::Zero -and $h.ToInt64() -ne -1) {
+        try {
+            $sb = New-Object System.Text.StringBuilder 1024
+            $len = [Win32WB.SelfTest]::GetFinalPathNameByHandleW($h, $sb, [uint32]$sb.Capacity, 0)
+            if ($len -gt 0) { return (Convert-NtPath $sb.ToString()) }
+        } finally {
+            [void][Win32WB.SelfTest]::CloseHandle($h)
         }
-        if ($result.StartsWith('\\?\', [StringComparison]::OrdinalIgnoreCase)) {
-            return $result.Substring(4)
-        }
-        return $result
-    } finally {
-        [void][Win32WB.SelfTest]::CloseHandle($h)
     }
+    # Some sandboxed / AV-protected environments deny directory handles.
+    # Fall back to the stored reparse target only when it actually exists,
+    # matching verify-links.ps1, while dangling junctions still return ''.
+    $fallback = Get-LinkTarget $path
+    if (-not [string]::IsNullOrWhiteSpace($fallback) -and (Test-Path -LiteralPath $fallback -PathType Container)) {
+        return (Convert-NtPath $fallback)
+    }
+    return ''
 }
 
 function Get-LinkTarget([string]$path) {
     try {
         $item = Get-Item -LiteralPath $path -Force -ErrorAction Stop
-        if ($item.Target) { return (@($item.Target) -join ', ') }
+        if ($item.Target) { return (Convert-NtPath (@($item.Target) -join ', ')) }
     } catch {}
     return ''
 }
@@ -287,11 +303,11 @@ function Compare-TreeStrict([string]$source, [string]$dest) {
     if ($sDirs.EnumFailed -or $dDirs.EnumFailed) {
         return [pscustomobject]@{ Ok = $false; EnumError = $true; Errors = $errList.ToArray() }
     }
-    foreach ($k in $sDirs.Keys) {
-        if (-not $dDirs.ContainsKey($k)) { $errList.Add("Missing dir in dest: $k") }
+    foreach ($k in $sDirs.Map.Keys) {
+        if (-not $dDirs.Map.ContainsKey($k)) { $errList.Add("Missing dir in dest: $k") }
     }
-    foreach ($k in $dDirs.Keys) {
-        if (-not $sDirs.ContainsKey($k)) { $errList.Add("Extra dir in dest: $k") }
+    foreach ($k in $dDirs.Map.Keys) {
+        if (-not $sDirs.Map.ContainsKey($k)) { $errList.Add("Extra dir in dest: $k") }
     }
     return [pscustomobject]@{ Ok = ($errList.Count -eq 0); EnumError = $false; Errors = $errList.ToArray() }
 }
@@ -414,7 +430,16 @@ try {
 $Sandbox = ''
 try {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
-    $Sandbox = Join-Path $env:TEMP ('wb-migrate-selftest-' + $stamp)
+    # %TEMP% may be a short 8.3 path (e.g. WANGBI~1) while Get-ChildItem and
+    # GetFullPath return the long form. Resolve to the long path once so every
+    # path comparison inside the sandbox uses the same canonical spelling.
+    $tempRoot = $env:TEMP
+    try {
+        $tempItem = Get-Item -LiteralPath $tempRoot -Force -ErrorAction Stop
+        if (-not [string]::IsNullOrWhiteSpace($tempItem.FullName)) { $tempRoot = $tempItem.FullName }
+    } catch {}
+    $script:TempRootLong = Normalize-DirPath $tempRoot
+    $Sandbox = Join-Path $tempRoot ('wb-migrate-selftest-' + $stamp)
     if (Test-Path -LiteralPath $Sandbox) {
         $Sandbox = $Sandbox + '-' + (Get-Random -Minimum 100 -Maximum 999)
     }
@@ -429,7 +454,7 @@ try {
     Assert ((Normalize-DirPath "$Sandbox\sub\") -eq "$Sandbox\sub") (T "已移除末尾反斜杠" "trailing backslash removed")
     Assert ((Normalize-DirPath "$Sandbox\sub\\\") -eq "$Sandbox\sub") (T "已移除多个末尾反斜杠" "multiple trailing backslashes removed")
     Assert ((Normalize-DirPath "$Sandbox\a\..\b") -eq "$Sandbox\b") (T "已折叠 .. 路径段" "dot-dot segments collapsed")
-    Assert ($Sandbox.StartsWith(((Normalize-DirPath $env:TEMP) + '\'), [StringComparison]::OrdinalIgnoreCase)) (T "沙箱位于系统临时目录下" "sandbox lives under system temp")
+    Assert ($Sandbox.StartsWith(($script:TempRootLong + '\'), [StringComparison]::OrdinalIgnoreCase)) (T "沙箱位于系统临时目录下" "sandbox lives under system temp")
     Push-Location -LiteralPath $Sandbox
     try {
         Assert ((Normalize-DirPath 'rel\child') -eq (Join-Path $Sandbox 'rel\child')) (T "相对路径已转换为绝对路径" "relative path converted to absolute")
@@ -452,7 +477,7 @@ try {
     $li = Get-Item -LiteralPath $linkDir -Force
     Assert ($li.LinkType -eq 'Junction') (T "LinkType 为 Junction" "LinkType is Junction")
     Assert ((Get-LinkTarget $linkDir) -eq $targetDir) (T "Get-Item .Target 解析为目标目录" "Get-Item .Target resolves to target directory")
-    Assert ((Normalize-DirPath (Get-FinalPath $linkDir)) -eq (Normalize-DirPath $targetDir)) (T "GetFinalPathNameByHandle 解析为目标" "GetFinalPathNameByHandle resolves to target")
+    Assert ((Normalize-DirPath (Get-FinalPath $linkDir)) -eq (Normalize-DirPath $targetDir)) (T "链接最终路径解析为目标" "Link final path resolves to target")
     Write-TestFile (Join-Path $linkDir 'through.txt') 'written-via-link'
     Assert ([System.IO.File]::ReadAllText((Join-Path $targetDir 'through.txt')) -eq 'written-via-link') (T "通过 Junction 写入的数据落在目标目录中" "write through junction lands in target")
     Write-TestFile (Join-Path $targetDir 'reverse.txt') 'written-via-target'
@@ -640,7 +665,7 @@ try {
     $envCbBefore = [Environment]::GetEnvironmentVariable('CODEBUDDY_CONFIG_DIR', 'User')
     $p = Invoke-WriteProbe $g8
     Assert ($p.Ok -eq $true) (T "可写目录上的写入探测成功" "write probe succeeds on writable directory")
-    Assert ($p.ProbePath -match '^\.verify-probe-.*\.txt$') (T "探测文件使用 .verify-probe-<timestamp>.txt 命名模式" "probe uses .verify-probe-<timestamp>.txt pattern")
+    Assert ([System.IO.Path]::GetFileName($p.ProbePath) -match '^\.verify-probe-\d{8}-\d{6}-\d{3}\.txt$') (T "探测文件使用 .verify-probe-<timestamp>.txt 命名模式" "probe uses .verify-probe-<timestamp>.txt pattern")
     Assert ($p.Created -eq $true) (T "探测文件确已创建" "probe file was actually created")
     Assert ($p.Cleaned -eq $true) (T "探测文件已清理" "probe file was cleaned up")
     Assert ((@(Get-ChildItem -LiteralPath $g8 -Force).Count) -eq 0) (T "无探测文件残留" "no probe leftovers remain")

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Move the migrated WorkBuddy data directory back to its default location,
     undoing the migration performed by migrate.ps1.

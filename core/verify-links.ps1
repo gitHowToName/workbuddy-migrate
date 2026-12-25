@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Verify directory links and on-disk state after WorkBuddy migration.
 
@@ -106,13 +106,14 @@ function Convert-NtPath([string]$p) {
 function Normalize-DirPath([string]$p) {
     if ([string]::IsNullOrWhiteSpace($p)) { return '' }
     $p = Convert-NtPath $p
-    if (-not [System.IO.Path]::IsPathRooted($p)) {
-        $p = [System.IO.Path]::GetFullPath($p)
-    }
-    # Never degrade a drive root "X:\" to "X:"
-    if ($p -match '^[A-Za-z]:\\+$') { return $p.Substring(0, 3) }
+    # Never degrade a drive root "X:\" (or bare "X:") to "X:"
     if ($p -match '^[A-Za-z]:$') { return ($p + '\') }
-    return $p.TrimEnd('\', '/')
+    if (-not [System.IO.Path]::IsPathRooted($p)) {
+        $p = Join-Path (Get-Location).ProviderPath $p
+    }
+    $full = [System.IO.Path]::GetFullPath($p)
+    if ($full -match '^[A-Za-z]:\\+$') { return $full.Substring(0, 3) }
+    return $full.TrimEnd('\', '/')
 }
 
 if (-not ('Win32WB.VerifyLinks' -as [type])) {
